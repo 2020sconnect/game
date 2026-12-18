@@ -94,7 +94,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
 .tr .bars{display:flex;gap:0 10px;font-size:12px;flex-wrap:wrap}
 </style>
 <div id="wrap">
-  <header><h1>ねこ軍団基地</h1><div class="pills"><button id="snd" style="min-height:34px;padding:2px 10px;border-radius:999px;font-size:13px;background:#ffcf33">おと：オン</button><span id="pN"></span><span id="pX"></span></div></header>
+  <header><h1>ねこ軍団基地</h1><div class="pills"><button id="bgmB" style="min-height:34px;padding:2px 10px;border-radius:999px;font-size:13px;background:#9fe3ff">BGM：オン</button><button id="snd" style="min-height:34px;padding:2px 10px;border-radius:999px;font-size:13px;background:#ffcf33">おと：オン</button><span id="pN"></span><span id="pX"></span></div></header>
 
   <section id="home">
     <div id="base">
@@ -989,8 +989,9 @@ addEventListener('pointerdown',()=>{try{ac()}catch(e){}},true);
 function tone(f,d,type,vol,to,delay){const a=ac();if(!a)return;try{const t0=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t0+d);g.gain.setValueAtTime(vol||.06,t0);g.gain.exponentialRampToValueAtTime(.0005,t0+d);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
 function noise(d,vol,freq,delay){const a=ac();if(!a)return;try{const t0=a.currentTime+(delay||0),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=freq||1500;g.gain.value=vol||.1;src.connect(f).connect(g).connect(a.destination);src.start(t0)}catch(e){}}
 function once(k,ms){const n=performance.now();if(n-(sndLast[k]||0)<ms)return false;sndLast[k]=n;return true}
+$('bgmB').addEventListener('click',e=>{e.stopPropagation();G.bgm=G.bgm===false;save();pills();if(bgmOn()){const a=ac();if(a&&!bgm.name)playBGM($('battle').hidden?'home':'battle')}});
 $('snd').addEventListener('click',e=>{e.stopPropagation();G.snd=G.snd===false;save();pills();if(G.snd!==false)SFX.up()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b.id!=='snd'&&!b.classList.contains('u')&&!b.closest('#ban'))SFX.tap()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b.id!=='snd'&&b.id!=='bgmB'&&!b.classList.contains('u')&&!b.closest('#ban'))SFX.tap()},true);
 const SFX={
   tap:()=>tone(700,.05,'square',.035),
   spawn:()=>{tone(420,.09,'triangle',.08,900)},
@@ -998,7 +999,7 @@ const SFX={
   base:()=>{if(once('base',90)){noise(.14,.12,700);tone(140,.12,'square',.04,70)}},
   die:()=>{if(once('die',60))tone(520,.18,'square',.04,140)},
   coin:()=>{if(once('coin',70)){tone(1320,.05,'square',.03);tone(1760,.08,'square',.03,0,.05)}},
-  wave:()=>{if(once('wave',110))tone(240,.28,'sawtooth',.04,720)},
+  wave:()=>{if(once('wave',110)){tone(140,.4,'sawtooth',.07,55);noise(.35,.12,1400);tone(900,.18,'square',.035,2200);tone(1800,.12,'sine',.03,3600,.05)}},
   boss:()=>{tone(110,.9,'sawtooth',.1,50);noise(.8,.15,400);tone(82,.9,'square',.06,41,.1)},
   cannon:()=>{tone(90,.6,'sine',.25,35);noise(.6,.22,900);tone(600,.4,'sawtooth',.05,100)},
   win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i<3?.16:.5,'square',.07,0,i*.14)),
@@ -1012,8 +1013,35 @@ const SFX={
   evolve:()=>{tone(300,.7,'triangle',.08,1400);[1047,1319,1568,2093].forEach((f,i)=>tone(f,.3,'square',.05,0,.6+i*.1))},
   up:()=>{tone(660,.08,'square',.06);tone(990,.14,'square',.06,0,.08)}
 };
-function pills(){$('snd').textContent=G.snd===false?'おと：オフ':'おと：オン';$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
-function show(id){$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
+
+// ---------- BGM ----------
+const SONGS={
+  home:{bpm:112,vol:.028,lead:'square',
+    mel:[72,0,76,0,79,0,76,0,74,0,77,0,81,0,77,0,76,0,79,0,84,0,79,0,77,76,74,0,72,0,0,0,72,0,76,79,81,0,79,76,77,0,74,0,71,0,74,0,72,0,76,0,79,77,76,74,72,0,0,0,0,0,0,0],
+    bass:[48,0,0,0,55,0,0,0,50,0,0,0,57,0,0,0,52,0,0,0,55,0,0,0,53,0,0,0,48,0,0,0,53,0,0,0,57,0,0,0,50,0,0,0,55,0,0,0,48,0,0,0,52,0,0,0,53,0,55,0,48,0,0,0],
+    drum:'k-h-s-h-k-h-s-h-'},
+  battle:{bpm:150,vol:.03,lead:'square',
+    mel:[69,72,76,72,74,76,77,76,72,0,69,0,71,72,74,0,76,79,81,79,77,76,74,72,71,72,74,76,69,0,0,0,81,0,79,0,77,0,76,0,74,76,77,79,76,0,72,0,74,0,72,0,71,0,68,0,69,71,72,74,69,0,0,0],
+    bass:[45,45,57,45,45,45,57,45,41,41,53,41,43,43,55,43,45,45,57,45,41,41,53,41,43,43,55,43,45,0,45,0],
+    drum:'khsh khsh khsh kkshkhsh khsh khsh kss '.replace(/ /g,'h')},
+  boss:{bpm:166,vol:.032,lead:'sawtooth',
+    mel:[74,0,74,77,76,74,73,0,74,0,77,81,80,77,76,0,79,77,76,74,73,74,76,77,74,0,70,0,69,0,73,0,86,0,84,0,82,81,79,0,77,79,81,82,81,0,77,0,76,77,79,77,76,74,73,76,74,0,0,74,62,0,0,0],
+    bass:[38,38,50,38,38,38,50,38,34,34,46,34,33,33,45,33,31,31,43,31,33,33,45,33,38,38,50,38,37,37,49,37],
+    drum:'kshskshskkshkshs'}
+};
+const bgm={name:null,step:0,next:0,timer:null,gain:null};
+function bgmOn(){return G.snd!==false&&G.bgm!==false}
+function bgmGainNode(){const a=AC;if(!a)return null;if(!bgm.gain){bgm.gain=a.createGain();bgm.gain.connect(a.destination)}bgm.gain.gain.value=bgmOn()?1:0;return bgm.gain}
+function bnote(m,t,d,type,vol){if(!m)return;const a=AC,g0=bgmGainNode();if(!a||!g0)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(g0);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function bdrum(ch,t,vol){const a=AC,g0=bgmGainNode();if(!a||!g0||ch==='-')return;try{if(ch==='k'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.14);g.gain.setValueAtTime(vol*4,t);g.gain.exponentialRampToValueAtTime(.0005,t+.15);o.connect(g).connect(g0);o.start(t);o.stop(t+.17);return}
+  const d=ch==='s'?.1:.03,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;f.type=ch==='s'?'bandpass':'highpass';f.frequency.value=ch==='s'?1800:7000;g.gain.value=vol*(ch==='s'?2.2:.9);src.connect(f).connect(g).connect(g0);src.start(t)}catch(e){}}
+function schedBGM(){const a=AC;if(!a||!bgm.name)return;const S=SONGS[bgm.name],dt=60/S.bpm/2;if(bgm.next<a.currentTime-.3)bgm.next=a.currentTime+.05;
+  while(bgm.next<a.currentTime+.3){const i=bgm.step;if(bgmOn()){bnote(S.mel[i%S.mel.length],bgm.next,dt*.85,S.lead,S.vol);bnote(S.bass[i%S.bass.length],bgm.next,dt*.9,'triangle',S.vol*1.6);bdrum(S.drum[i%S.drum.length],bgm.next,S.vol)}bgm.next+=dt;bgm.step++}}
+function playBGM(name){if(bgm.name===name)return;bgm.name=name;bgm.step=0;const a=ac();if(!a)return;bgm.next=a.currentTime+.08;if(!bgm.timer)bgm.timer=setInterval(schedBGM,60)}
+function stopBGM(){bgm.name=null}
+addEventListener('pointerdown',()=>{if(!bgm.name&&!bgm.started){bgm.started=1;playBGM($('battle').hidden?'home':(boss?'boss':'battle'))}},true);
+function pills(){$('bgmB').textContent=G.bgm===false?'BGM：オフ':'BGM：オン';if(bgm.gain)bgm.gain.gain.value=bgmOn()?1:0;$('snd').textContent=G.snd===false?'おと：オフ':'おと：オン';$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
+function show(id){if(bgm.started)playBGM('home');$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}if(e.target.closest('.bk'))show('base')});
 const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ'];
 let tipI=0,tipT=0,talkT=0;
@@ -1121,13 +1149,13 @@ function spawnCat(i){const id=line[i],d=BYID[id];if(!run||!d||money<d.cost||cds[
 function spawnEn(id){units.push(mk(ENEMIES[id],'en',ENX+20))}
 function hurt(u,dmg){u.hp-=dmg;SFX.hit();for(let i=0;i<4;i++)fx.push({x:u.x+(Math.random()-.5)*10,y:GY-u.d.size*(.8+Math.random()),vx:(Math.random()-.5)*60,vy:-40-Math.random()*40,life:.35,c:'#fff',r:2+Math.random()*2});if(!u.halved&&u.hp<u.max/2&&u.hp>0){u.halved=1;u.kb=.3}}
 
-function start(s,xl,k){
+function start(s,xl,k){bgm.started=1;playBGM('battle');
   xpLv=xl||0;sKind=k||'x';st=xpLv?-1:s;CUR=xpLv?(sKind==='e'?EVST:sKind==='n'?NST:XST)[xpLv-1]:STAGES[s];const S=CUR;units=[];fx=[];waves=[];money=0;wl=Math.min(G.wal||0,WAL.cost.length);earnN=0;cds=G.line.map(()=>0);can=0;beam=0;boss=false;elapsed=0;earn=0;ojiT=14+Math.random()*10;
   {const ch=Math.round(3000+600*S.m);catB={hp:ch,max:ch}}enB={hp:S.base,max:S.base};timers=S.wave.map(w=>w[1]*.6);
   $('home').hidden=true;$('battle').hidden=false;$('ov').hidden=true;buildUnits();size();
   $('stg').textContent=xpLv?S.name:'ステージ'+(st+1)+' '+S.name;run=true;hud();scrollTo(0,0);
 }
-function endGame(win){SFX[win?'win':'lose']();
+function endGame(win){stopBGM();SFX[win?'win':'lose']();
   run=false;
   let nibo=earnN,xp=Math.round(earn);
   if(xpLv&&sKind==='e'){
@@ -1182,7 +1210,7 @@ function update(dt){
   const ramp=Math.max(.55,1-elapsed/240);
   S.wave.forEach((w,i)=>{timers[i]-=dt;if(timers[i]<=0){timers[i]=w[1]*ramp*(.8+Math.random()*.4);if(i<2||elapsed>20)spawnEn(w[0])}});
   ojiT-=dt;if(ojiT<=0){ojiT=(22+Math.random()*18)*ramp;spawnEn('oji')}
-  if(!boss&&enB.hp<enB.max*.6){boss=true;spawnEn(S.boss);SFX.boss();shake=.6;for(const u of units)if(u.side==='cat'){u.kb=.9;u.burstN=0}fx.push({txt:'ボスがあらわれた！',x:WW/2,y:70,vx:0,vy:0,life:1.6,max:1.6,c:'#e63946'});const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');for(let i=0;i<3;i++)spawnEn('inu')}
+  if(!boss&&enB.hp<enB.max*.6){boss=true;spawnEn(S.boss);SFX.boss();playBGM('boss');shake=.6;for(const u of units)if(u.side==='cat'){u.kb=.9;u.burstN=0}fx.push({txt:'ボスがあらわれた！',x:WW/2,y:70,vx:0,vy:0,life:1.6,max:1.6,c:'#e63946'});const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');for(let i=0;i<3;i++)spawnEn('inu')}
   for(const u of units){
     u.t+=dt;u.atk=Math.max(0,u.atk-dt*3);let sl=1;if(u.slow>0){u.slow-=dt;sl=.35;if(Math.random()<dt*4)fx.push({x:u.x+(Math.random()-.5)*u.d.size,y:GY-u.d.size*(.5+Math.random()*1.2),vx:0,vy:-20,life:.5,c:'#bfe8ff',r:2.5})}
     const dir=u.side==='cat'?-1:1;
