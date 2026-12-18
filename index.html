@@ -309,19 +309,19 @@ const $=id=>document.getElementById(id);
 const cv=$('c'),cx=cv.getContext('2d'),field=$('field');
 const WW=480,WH=280,GY=236,CATX=446,ENX=34;
 const CATS=[
-  {id:'neko',desc:'いちばんのきほん。安くてすぐ出せる。たくさん出して敵を止めよう。',name:'ねこ',r:'N',cost:75,hp:130,atk:12,range:22,spd:34,rate:1,cd:2.5,size:17,col:'#ffb347'},
-  {id:'kabe',desc:'とてもかたい。前に出して敵の足を止めるのがとくい。',name:'かべねこ',r:'N',cost:150,hp:650,atk:3,range:18,spd:24,rate:1.5,cd:6,size:21,col:'#b8c0cc'},
+  {id:'neko',fx:{2:{crit:.25}},desc:'いちばんのきほん。安くてすぐ出せる。たくさん出して敵を止めよう。',name:'ねこ',r:'N',cost:75,hp:130,atk:12,range:22,spd:34,rate:1,cd:2.5,size:17,col:'#ffb347'},
+  {id:'kabe',fx:{2:{kb:.4}},desc:'とてもかたい。前に出して敵の足を止めるのがとくい。',name:'かべねこ',r:'N',cost:150,hp:650,atk:3,range:18,spd:24,rate:1.5,cd:6,size:21,col:'#b8c0cc'},
   {id:'ken',desc:'けんでこうげきする。こうげきが強く、足もそこそこ速い。',name:'けんねこ',r:'N',cost:300,hp:280,atk:48,range:26,spd:42,rate:1.2,cd:7,size:19,col:'#ffffff'},
-  {id:'yumi',desc:'遠くから矢でうつ。うしろから味方を助けよう。',name:'ゆみねこ',r:'N',cost:450,hp:190,atk:38,range:140,spd:26,rate:2,cd:9,size:19,col:'#7dd98c',shot:'#8a5a2b'},
+  {id:'yumi',fx:{2:{slow:.4,range:170}},desc:'遠くから矢でうつ。うしろから味方を助けよう。',name:'ゆみねこ',r:'N',cost:450,hp:190,atk:38,range:140,spd:26,rate:2,cd:9,size:19,col:'#7dd98c',shot:'#8a5a2b'},
   {id:'big',desc:'大きな体で、まわりの敵をまとめてこうげき。',name:'きょだいねこ',r:'N',cost:900,hp:2000,atk:130,range:44,spd:18,rate:2.2,cd:25,size:36,col:'#b86bff',area:1},
-  {id:'ninja',desc:'とても足が速い。すばやく何回もこうげきする。',name:'にんじゃねこ',r:'R',cost:240,hp:210,atk:38,range:22,spd:72,rate:.7,cd:6,size:17,col:'#4a4a5e',ink:'#fff'},
+  {id:'ninja',fx:{1:{crit:.3},2:{crit:.3,spd:110}},desc:'とても足が速い。すばやく何回もこうげきする。',name:'にんじゃねこ',r:'R',cost:240,hp:210,atk:38,range:22,spd:72,rate:.7,cd:6,size:17,col:'#4a4a5e',ink:'#fff'},
   {id:'chef',desc:'フライパンでたたく。わりとかたくて使いやすい。',name:'コックねこ',r:'R',cost:280,hp:420,atk:32,range:24,spd:32,rate:1.1,cd:7,size:19,col:'#ffe2c4'},
-  {id:'maho',desc:'遠くの敵を、まほうでまとめてこうげき。',name:'まほうねこ',r:'R',cost:520,hp:230,atk:46,range:115,spd:28,rate:2,cd:10,size:19,col:'#c9a2ff',area:1,shot:'#ffcf33'},
+  {id:'maho',fx:{2:{stun:.3}},desc:'遠くの敵を、まほうでまとめてこうげき。',name:'まほうねこ',r:'R',cost:520,hp:230,atk:46,range:115,spd:28,rate:2,cd:10,size:19,col:'#c9a2ff',area:1,shot:'#ffcf33'},
   {id:'oji',desc:'くねくねおじさんが味方になった！ かたくてたよりになる。',name:'みかたおじさん',r:'SR',cost:400,hp:760,atk:42,range:26,spd:30,rate:1.3,cd:9,size:22,col:'#ffd2b0',tall:1},
   {id:'robo',desc:'鉄の体でとてもかたい。パンチも強い。',name:'ロボねこ',r:'SR',cost:600,hp:1300,atk:58,range:30,spd:22,rate:1.6,cd:12,size:22,col:'#a8b4c4'},
-  {id:'tenshi',desc:'こうげきした敵を、ときどきふっとばす。',name:'てんしねこ',r:'SR',cost:500,hp:340,atk:44,range:60,spd:36,rate:1.4,cd:10,size:19,col:'#fffbe8',kb:.35},
-  {id:'dragon',desc:'火をはいて、前の敵をまとめてこうげき。',name:'ドラゴンねこ',r:'SR',cost:1100,hp:1600,atk:115,range:90,spd:24,rate:2.4,cd:18,size:26,col:'#5ad17a',area:1},
-  {id:'samurai',desc:'こうげき力がさいきょう。どんな敵もいっとうりょうだん。',name:'サムライねこ',r:'UR',cost:1300,hp:1500,atk:280,range:34,spd:38,rate:1.6,cd:18,size:22,col:'#ffe0b0'},
+  {id:'tenshi',fx:{2:{revive:1}},desc:'こうげきした敵を、ときどきふっとばす。',name:'てんしねこ',r:'SR',cost:500,hp:340,atk:44,range:60,spd:36,rate:1.4,cd:10,size:19,col:'#fffbe8',kb:.35},
+  {id:'dragon',fx:{2:{slow:.35}},desc:'火をはいて、前の敵をまとめてこうげき。',name:'ドラゴンねこ',r:'SR',cost:1100,hp:1600,atk:115,range:90,spd:24,rate:2.4,cd:18,size:26,col:'#5ad17a',area:1},
+  {id:'samurai',fx:{2:{wave:0}},desc:'こうげき力がさいきょう。どんな敵もいっとうりょうだん。',name:'サムライねこ',r:'UR',cost:1300,hp:1500,atk:280,range:34,spd:38,rate:1.6,cd:18,size:22,col:'#ffe0b0'},
   {id:'uchu',desc:'いちばん遠くまでとどく光線で、まとめてこうげき。',name:'うちゅうねこ',r:'UR',cost:1500,hp:950,atk:130,range:200,spd:20,rate:2.6,cd:22,size:22,col:'#ffffff',area:1,shot:'#4cd98a'},
   {id:'ruby',desc:'ほのおのまほうをあやつるまじょ。火の玉でまとめてこうげきし、ときどき敵をおそくする。',name:'ほのおのまじょ ルビィ',r:'SSR',cost:1600,hp:1400,atk:170,range:110,spd:30,rate:2,cd:20,size:22,col:'#e63946',area:1,slow:.35,shot:'#ff7a3d',tall:1,hu:{hair:'pony',hc:'#ff6b3d',eye:'#c0392b',oc:'#e63946',ac:'#2b2140',dress:1,cape:'#3a2140',shoe:'#2b2140',item:'staff',hat:'witch'}},
   {id:'ciel',desc:'こおりのくにのおひめさま。こおりのまほうでまとめてこうげきし、よく敵をおそくする。',name:'こおりのひめ シエル',r:'SSR',cost:1500,hp:1600,atk:120,range:100,spd:28,rate:2,cd:20,size:22,col:'#9fe3ff',area:1,slow:.6,shot:'#9fe3ff',tall:1,hu:{hair:'long',hc:'#9fe3ff',eye:'#3a7bd5',oc:'#e8f6ff',ac:'#7fc8ff',dress:1,shoe:'#7fc8ff',item:'ice',hat:'tiara'}},
@@ -361,6 +361,7 @@ const CATS=[
   {id:'santa',desc:'イベント「サンタねこの試練」でもらえる。プレゼントばくだんでまとめてこうげきし、敵をふっとばす。',name:'サンタねこ',r:'EV',cost:1100,hp:2800,atk:150,range:80,spd:28,rate:2.2,cd:18,size:22,col:'#ffffff',area:1,kb:.3,shot:'#e63946'},
   {id:'raijin',desc:'イベント「らいじんねこの試練」でもらえる。かみなりで遠くの敵をまとめてこうげきし、しびれさせる。',name:'らいじんねこ',r:'EV',cost:1300,hp:2200,atk:170,range:100,spd:160,rate:2.2,cd:20,size:22,col:'#8fd3ff',area:1,stun:.35,bolt:1},
   {id:'bukko',desc:'シリアルコードでしかもらえない限定キャラ。巨大ハンマーで、まわりの敵にこうげき力100000の一撃をたたきこむ！',name:'ぶっ壊し君',r:'LIM',cost:500,hp:5000,atk:100000,range:32,spd:70,rate:3,cd:30,size:24,col:'#ff9f43',area:1,leaveAt:.5},
+  {id:'shinka',desc:'しんかするたびに新しい力にめざめるねこ。第2けいたいで範囲攻撃とふっとばし、第3けいたいで波動攻撃・会心の一撃・超スピードを手に入れる！',name:'しんかねこ',r:'UR',cost:600,hp:900,atk:80,range:40,spd:30,rate:1.5,cd:12,size:20,col:'#9fe3ff',fx:{1:{area:1,kb:.3},2:{area:1,kb:.3,wave:0,crit:.3,spd:60}},evn:['しんかねこ・ブレイブ','しんかねこ・レジェンド']},
   {id:'purun',formRate:{2:1.4},evn:['ゼリーの王子ぷるん','王子から下ろされしゼリーぷるん'],wave:2,desc:'ぷにぷにの体でとてもかたい。まとめてこうげきして、ときどきふっとばす。',name:'ぷるん',r:'UR',cost:1200,hp:2800,atk:95,range:40,spd:30,rate:1.5,cd:20,size:24,col:'#4cc3ff',area:1,kb:.3}
 ];
 const LVT=d=>enB?enB.max*d.leaveAt:0;
@@ -543,6 +544,7 @@ const EVO={
  santa:[{c:'#ffe0e3',p:[['cape','#e63946'],['lantern','#ffcf33']]},{c:'#c4233c',p:['light',['cape','#2e8b57'],['crown'],['staff','#ffffff']]}],
  raijin:[{c:'#4c7bff',p:[['horns','#ffcf33'],['gauntlet','#ffcf33']]},{c:'#2b2b3a',p:['dark',['cape','#ffcf33'],['horns','#ffcf33'],['orb','#ffe066']]}],
  otasuke:[{c:'#ffe066',p:[['visor','#4cc3ff'],['gauntlet','#e63946']]},{c:'#ffffff',p:['light','angel',['cape','#4c7bff'],['crown']]}],
+ shinka:[{c:'#4cd98a',p:[['cape','#4c7bff'],['helmet','#c0c8d4'],['sword'],['shield','#4c7bff']]},{c:'#ffcf33',p:['light','angel',['crown'],['armor','#4c7bff'],['greatsword','#9fe3ff']]}],
  bukko:[{c:'#ff7043',p:[['armor','#c0c8d4'],['gauntlet']]},{c:'#c4233c',p:['dark',['armor','#2b2140'],['horns','#ffcf33']]}],
  makaron:[{c:'#c9f0d8',p:[['tophat','#ff8fc7'],['cape','#ffb3d9'],['staff','#ff8fc7']]},{c:'#ff8fc7',p:['light','fairy',['crown','#c9f0d8'],['orb','#ffe066']]}],
  donut:[{c:'#c98a5a',p:[['headband','#ff5d8f'],['scarf','#ffcf33'],['gauntlet','#ffb3d9']]},{c:'#7a4a2a',p:['fire','jet',['crown'],['gauntlet','#ffcf33']]}],
@@ -795,6 +797,7 @@ function drawCatShape(c,d,r,t,atk,talk){
   if(d.id==='santa'){c.fillStyle='#e63946';c.strokeStyle=O;c.lineWidth=Math.max(1.2,r*.05);c.beginPath();c.moveTo(-r*.7,-r*.45);c.quadraticCurveTo(0,-r*1.4,r*.6,-r*1.1);c.lineTo(r*.6,-r*.45);c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.fillRect(-r*.75,-r*.55,r*1.45,r*.16);c.beginPath();c.arc(r*.65,-r*1.1,r*.13,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(-r*.15,r*.35,r*.5,r*.25,0,0,Math.PI);c.fill()}
   if(d.id==='raijin'){c.fillStyle='#ffcf33';for(const s of[-1,1]){c.beginPath();c.moveTo(s*r*.25-r*.1,-r*.55);c.lineTo(s*r*.3,-r*.95);c.lineTo(s*r*.25+r*.12,-r*.55);c.closePath();c.fill();c.stroke()}}
   if(d.id==='bukko'){c.fillStyle='#ffcf33';c.strokeStyle=O;c.lineWidth=Math.max(1.2,r*.05);c.beginPath();c.arc(0,-r*.4,r*.85,Math.PI,0);c.closePath();c.fill();c.stroke();c.fillRect(-r*1.0,-r*.45,r*2.0,r*.12);c.strokeRect(-r*1.0,-r*.45,r*2.0,r*.12);c.fillStyle='#e63946';c.fillRect(-r*.1,-r*1.2,r*.2,r*.75)}
+  if(d.id==='shinka'){c.fillStyle='#fffaf0';c.strokeStyle=O;c.lineWidth=Math.max(1.2,r*.05);c.beginPath();c.moveTo(-r*.7,-r*.45);c.lineTo(-r*.5,-r*.7);c.lineTo(-r*.3,-r*.5);c.lineTo(-r*.1,-r*.75);c.lineTo(r*.1,-r*.5);c.lineTo(r*.3,-r*.72);c.lineTo(r*.5,-r*.48);c.lineTo(r*.7,-r*.45);c.quadraticCurveTo(0,-r*1.3,-r*.7,-r*.45);c.fill();c.stroke();c.fillStyle='#ffcf33';c.beginPath();c.arc(-r*.1,-r*.95,r*.08,0,7);c.fill()}
   if(d.id==='tsukiusa'){c.fillStyle='#fff';c.strokeStyle=O;for(const s of[-1,1]){c.save();c.translate(s*r*.3,-r*.55);c.rotate(s*.15+Math.sin(t*5)*.05);c.beginPath();c.ellipse(0,-r*.55,r*.17,r*.55,0,0,7);c.fill();c.stroke();c.fillStyle='#ffc2d1';c.beginPath();c.ellipse(0,-r*.55,r*.08,r*.4,0,0,7);c.fill();c.fillStyle='#fff';c.restore()}c.fillStyle='#ffe066';c.beginPath();c.arc(r*.45,-r*.35,r*.16,Math.PI*.3,Math.PI*1.7);c.arc(r*.52,-r*.38,r*.12,Math.PI*1.7,Math.PI*.3,true);c.fill()}
   if(d.id==='blackhole'){c.fillStyle='#ffe066';for(const ex of[-.38,.12]){c.beginPath();c.arc(r*ex*.8,-r*.12,r*.05,0,7);c.fill()}}
   if(d.id==='taiko'||d.id==='kingyo'){c.fillStyle=d.id==='taiko'?'#e63946':'#fff';c.fillRect(-r*.8,-r*.45,r*1.6,r*.18)}
@@ -981,7 +984,7 @@ function paintIcons(root){root.querySelectorAll('canvas[data-id]').forEach(cn=>i
 function pills(){$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
 function show(id){$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}if(e.target.closest('.bk'))show('base')});
-const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ'];
+const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ'];
 let tipI=0,tipT=0,talkT=0;
 function tip(n){tipI=(tipI+(n||1))%TIPS.length;$('bubble').textContent=TIPS[tipI];tipT=0;talkT=1.2}
 $('bubble').onclick=()=>tip();$('catCv').onclick=()=>tip();$('bubble').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')tip()};
@@ -1082,7 +1085,7 @@ function buildUnits(){
 $('wallet').onclick=()=>{if(wl<WAL.cost.length&&money>=WAL.cost[wl]){money-=WAL.cost[wl];wl++;hud()}};
 $('cannon').onclick=()=>{if(can>=1&&run){can=0;beam=.8;shake=.3;for(const u of units)if(u.side==='en'){hurt(u,150*CUR.m+60*G.clear);u.kb=.35}}};
 
-function mk(d,side,x,l,e){const m=side==='en'?(d.noScale?1:CUR.m):mult(l||1)*(1+.3*(e||0));return{d,side,x,ev:e||0,mm:m,rm:(d.formRate&&d.formRate[e||0])||1,hp:d.hp*m,max:d.hp*m,dmg:d.atk*m,cd:.3,t:Math.random()*5,atk:0,kb:0,halved:0}}
+function mk(d,side,x,l,e){if(side==='cat'&&d.fx&&e){let D=Object.assign({},d);for(let k=1;k<=e;k++)if(d.fx[k])Object.assign(D,d.fx[k]);d=D}const m=side==='en'?(d.noScale?1:CUR.m):mult(l||1)*(1+.3*(e||0));return{d,side,x,ev:e||0,mm:m,rm:(d.formRate&&d.formRate[e||0])||1,hp:d.hp*m,max:d.hp*m,dmg:d.atk*m,cd:.3,t:Math.random()*5,atk:0,kb:0,halved:0}}
 function spawnCat(i){const id=line[i],d=BYID[id];if(!run||!d||money<d.cost||cds[i]>0||d.leaveAt&&enB.hp<=LVT(d))return;money-=d.cost;cds[i]=cdOf(d);units.push(mk(d,'cat',CATX-18,lv(id),ev(id)));if(d.summon){for(const dx of[-14,-30])units.push(mk(MINI[d.summon],'cat',CATX-18+dx,lv(id),ev(id)));fx.push({txt:'しょうかん！',x:CATX-30,y:GY-70,vx:0,vy:-30,life:.9,max:.9,c:'#b86bff'})}hud()}
 function spawnEn(id){units.push(mk(ENEMIES[id],'en',ENX+20))}
 function hurt(u,dmg){u.hp-=dmg;for(let i=0;i<4;i++)fx.push({x:u.x+(Math.random()-.5)*10,y:GY-u.d.size*(.8+Math.random()),vx:(Math.random()-.5)*60,vy:-40-Math.random()*40,life:.35,c:'#fff',r:2+Math.random()*2});if(!u.halved&&u.hp<u.max/2&&u.hp>0){u.halved=1;u.kb=.3}}
@@ -1273,13 +1276,14 @@ function frame(now){
 // ---------- long press info ----------
 function rangeL(r){return r<30?'ちかい':r<80?'ふつう':r<160?'とおい':'とてもとおい'}
 function spdL(v){return v<25?'おそい':v<45?'ふつう':'はやい'}
+function fxT(f){return Object.entries(f).map(([k,v])=>k==='area'?'範囲攻撃':k==='kb'?Math.round(v*100)+'%でふっとばし':k==='wave'?'波動攻撃':k==='crit'?Math.round(v*100)+'%で会心の一撃':k==='spd'?'足が速くなる':k==='slow'?Math.round(v*100)+'%でおそくする':k==='stun'?Math.round(v*100)+'%で止める':k==='revive'?'1回ふっかつ':k==='range'?'しゃていがのびる':'').filter(Boolean).join('・')}
 function info(id){
-  const d=BYID[id];if(!d)return;const l=lv(id),m=pw(id,l);
+  let d=BYID[id];if(!d)return;if(d.fx&&ev(id)){const D=Object.assign({},d);for(let k=1;k<=ev(id);k++)if(d.fx[k])Object.assign(D,d.fx[k]);d=D}const l=lv(id),m=pw(id,l);
   $('infoC').innerHTML='<div class="hd"><canvas width="128" height="128" data-id="'+id+'"></canvas><div><h3>'+dName(id)+'</h3><span class="rr" style="background:'+(d.r==='EV'?'#2ec4b6':d.r==='LIM'?'#e63946':d.r==='LR'?'linear-gradient(90deg,#2b2140,#b86bff)':'var(--'+d.r+')')+'">'+RNAME[d.r]+'</span> <b>'+(l?'Lv'+l:'まだ持っていない')+'</b></div></div>'
    +'<p>'+d.desc+'</p><dl>'+'<dt>けいたい</dt><dd>'+EVF[ev(id)]+(evMax(id)<2?'（Lv'+EVLV[evMax(id)]+'＋にぼし'+EVC[evMax(id)]+'でしんか）':'')+(evMax(id)>0?'<br>パワーアップ画面で切りかえできる':'')+'</dd>'+(d.wave!=null?'<dt>波動攻撃</dt><dd>'+(ev(id)>=d.wave?'あり！こうげきのたびに、敵をつらぬく波が遠くまでとどく（城には当たらない）':'第'+(d.wave+1)+'けいたいでつかえる')+'</dd>':'')
    +'<dt>こうげき</dt><dd><span class="tag" style="background:'+(d.area?'#e63946':'#5b7cff')+'">'+(d.area?'範囲攻撃':'単体攻撃')+'</span> '+(d.area?'とどく敵ぜんぶ':'いちばん前の1体')+'</dd>'
    +(d.kb||d.slow||d.stun||d.crit||d.summon||d.vsGhost||d.revive||d.multiWave||d.leaveAt?'<dt>とくせい</dt><dd>'+[d.kb?Math.round(d.kb*100)+'%で敵をふっとばす':'',d.slow?Math.round(d.slow*100)+'%で敵の動きをおそくする':'',d.stun?Math.round(d.stun*100)+'%で敵をしびれさせて止める':'',d.crit?Math.round(d.crit*100)+'%で会心の一撃（ダメージ2倍）':'',d.summon?'出撃すると'+MINI[d.summon].name+'を2体よび出す':'',d.vsGhost?'おばけの敵に'+d.vsGhost+'倍ダメージ':'',d.revive?'やられても1回だけふっかつ（体力半分）':'',d.multiWave?'威力'+d.multiWave.dmg+'のいかれ波動を'+d.multiWave.n+'回連続で出す（100%ふっとばす・城にも当たる）':'',d.spd>=120?'移動速度が超はやい':'',d.leaveAt?'敵の城は半分までしかけずれない。半分以下になると帰って、出せなくなる':''].filter(Boolean).join('<br>')+'</dd>':'')
-   +'<dt>たいりょく</dt><dd>'+Math.round(d.hp*m)+'</dd><dt>こうげき力</dt><dd>'+Math.round(d.atk*m)+'</dd>'
+   +(d.fx?'<dt>しんかボーナス</dt><dd>'+[1,2].filter(k=>d.fx[k]).map(k=>'第'+(k+1)+'けいたい：'+fxT(d.fx[k])).join('<br>')+(evMax(id)?'<br><b>いま：'+['なし','第2の力','第3の力'][ev(id)]+'</b>':'')+'</dd>':'')+'<dt>たいりょく</dt><dd>'+Math.round(d.hp*m)+'</dd><dt>こうげき力</dt><dd>'+Math.round(d.atk*m)+'</dd>'
    +'<dt>しゃてい</dt><dd>'+rangeL(d.range)+'（'+d.range+'）</dd><dt>足のはやさ</dt><dd>'+spdL(d.spd)+'</dd>'
    +'<dt>ねだん</dt><dd>'+d.cost+'円</dd><dt>再生産</dt><dd>'+cdOf(d).toFixed(1)+'びょう</dd></dl><small>タップでとじる</small>';
   paintIcons($('infoC'));$('info').hidden=false;
