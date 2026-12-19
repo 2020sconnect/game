@@ -72,6 +72,22 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #hbtn button{flex:1;border-radius:10px;font-weight:800;font-size:14px;background:var(--yel);box-shadow:0 3px 0 #e0b400}
 #hbtn #cbtn{background:var(--pk2);box-shadow:0 3px 0 #f3a9c6}
 #hbtn #zbtn{background:#d8ecff;box-shadow:0 3px 0 #9cc4ee}
+#hbtn #tbtn{background:#d9f5d0;box-shadow:0 3px 0 #9fd98a}
+#hbtn{gap:4px}#hbtn button{font-size:13px}
+button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
+.trl{font-size:11px;color:var(--sub);font-weight:800;text-align:center;margin:6px 0 4px}
+.trr{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.trv{width:3px;height:14px;background:#9fd98a;margin:2px auto;border-radius:2px}
+.tn{background:#fff8e6;border-radius:12px;padding:3px 2px;text-align:center;font-size:10px;width:72px;cursor:pointer;line-height:1.3}
+.tn canvas{display:block;margin:0 auto}
+.tn.me{background:#ffe3ef;outline:3px solid var(--pink);width:104px;font-size:12px}
+.tn.gone{opacity:.6}
+.tn.unk{color:#b89aa8;display:flex;align-items:center;justify-content:center;min-height:64px;cursor:default;background:#f6f0f2}
+.tg{display:inline-block;background:#d9f5d0;border-radius:6px;padding:0 4px;font-size:9px;font-weight:800;color:#3a7a2a}
+.fam{border-left:3px solid #9fd98a;padding-left:8px;margin:6px 0 6px 4px}
+.cpl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0}
+.cpl .hrt{font-size:18px}
+.kids{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px 10px}
 #zk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .card.no{opacity:.7}
 .card.mix{background:linear-gradient(135deg,#ffe3ef,#fff3a6,#d8ecff)}
@@ -113,6 +129,8 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 .hb2 button{height:32px;padding:0 9px;border-radius:10px;font-weight:800;font-size:12px;background:var(--yel);box-shadow:0 2px 0 #e0b400}
 .hb2 button.nd{background:var(--pk2);box-shadow:0 2px 0 #f3a9c6}
 .hb2 button.cool{opacity:.5}
+.hb2 button.fv{background:#fff;box-shadow:0 2px 0 #ffe08a}
+.hb2 button.fv.on{background:#ffd93d;box-shadow:0 2px 0 #e0b400}
 .hb2 button.pr,.hb2 button.ac{background:#fff;box-shadow:0 2px 0 #ffc2d9}
 .hb2 button.on{background:var(--pink);color:#fff;box-shadow:0 2px 0 #d13a78}
 .hb2 button.ev{background:linear-gradient(90deg,#ffd93d,#ff9ec4);animation:glow .6s infinite alternate}
@@ -196,6 +214,7 @@ body.salt{filter:grayscale(1) contrast(1.1)}
    <button id="gbtn">ガチャ</button>
    <button id="cbtn">おせわ</button>
    <button id="zbtn">ずかん</button>
+   <button id="tbtn">かけいず</button>
   </div>
  </div>
  <div id="gacha" class="modal" hidden>
@@ -291,12 +310,21 @@ body.salt{filter:grayscale(1) contrast(1.1)}
    <button class="mclose">とじる</button>
   </div>
  </div>
+ <div id="tree" class="modal" hidden>
+  <div class="mbox">
+   <h3 id="trt">かけいず🌳</h3>
+   <div id="trb"></div>
+   <div class="mrow" style="margin-top:8px"><button id="trall" style="background:#d9f5d0;color:var(--ink);box-shadow:0 4px 0 #9fd98a">🌳 いちぞくぜんぶ</button></div>
+   <button class="mclose">とじる</button>
+  </div>
+ </div>
  <div id="zkd" class="modal" hidden>
   <div class="mbox" style="text-align:center">
    <canvas id="zdi"></canvas>
    <h3 id="zdn" style="margin:4px 0"></h3>
    <div id="zdr"></div>
    <div id="zdt" style="text-align:left"></div>
+   <div id="zdm" style="text-align:left;font-size:13px;line-height:1.7;background:#eef8ff;border-radius:12px;padding:8px 10px;margin:0 0 8px"></div>
    <div id="zdl" style="text-align:left"></div>
    <button class="mclose">もどる</button>
   </div>
@@ -626,7 +654,7 @@ $('aki').onclick=akita;
 
 /* ===== 育成ハムスター ===== */
 const SP=[
- {n:'ノーマル',col:'#b9a08c',r:1},
+ {n:'ジャンガリアン',col:'#b9a08c',r:1},
  {n:'パールホワイト',col:'#fbfbfd',r:1},
  {n:'サファイア',col:'#c4c6d6',r:2},
  {n:'プディング',col:'#ffd27a',r:2},
@@ -649,12 +677,17 @@ const SP=[
  {n:'ひまわりネズミ',col:'#ffe27a',r:7,kind:'m1',secret:1,deco:'🌻'},
  {n:'ゆめいろネズミ',col:'#d9c8ff',r:7,kind:'m2',secret:1,deco:'⭐'},
  {n:'まっしろネズミ',col:'#fdfdff',r:7,kind:'m3',secret:1},
- {n:'まっくろネズミ',col:'#2a2a30',r:7,kind:'m4',secret:1}
+ {n:'まっくろネズミ',col:'#2a2a30',r:7,kind:'m4',secret:1},
+ {n:'ほしぞらハム',col:'#5a5ab0',r:7,kind:'star',secret:1,deco:'🌟'},
+ {n:'にじいろネズミ',col:'#ffb3d1',r:7,kind:'m6',secret:1,deco:'🌈'},
+ {n:'ハリネズミ',col:'#c9a88a',r:7,kind:'hari',secret:1},
+ {n:'オコジョ',col:'#f8f8ff',r:7,kind:'okojo',secret:1,big:1.2}
 ];
 /* 掛け合わせ：[親A, 親B, 生まれるレア] */
 const MIX=[[1,3,10],[2,1,11],[0,6,12],[8,1,13],[9,6,14],[9,8,15]];
 const mixOf=(a,b)=>{const r=MIX.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a));return r?r[2]:null};
 Object.assign(STRIPE,{'#ecd3b4':'#b08a64','#b9c8ec':'#5f6fa8','#8a5a3c':'#3e2618','#ffd6e4':'#ff8fb5','#ffc93d':'#c98a00','#fff0a8':'#ff8fc8'});
+Object.assign(STRIPE,{'#5a5ab0':'#2a2a6a','#ffb3d1':'#d96f98','#c9a88a':'#6a4a3a','#f8f8ff':'#c8c8d8'});
 Object.assign(STRIPE,{'#d9b48a':'#7a5a40','#ecc9a0':'#e3b98c','#f0b060':'#c98030','#a89a90':'#4a3a34','#ffd93d':'#e0a000','#f2a540':'#b86a10','#b8b8c4':'#8a8a98','#a08a78':'#5a4638','#ffe27a':'#d9a830','#c9883e':'#8a5a2a','#fdfdff':'#d8d8e0','#2a2a30':'#111116','#d9c8ff':'#9a7ad9'});
 const NAMES=['もち','だいふく','きなこ','ぽてと','むぎ','こむぎ','あんず','ぷりん','まめ','くるみ','ころ','ちゃちゃ','ここあ','みるく','はな','ひまり','そら','ぴの','もも','わらび'];
 let H={coins:30,hams:[],gauge:0,seen:[]};
@@ -668,12 +701,12 @@ function loveHud(){
  lb.classList.toggle('off',!ok);lb.classList.toggle('full',ok&&H.gauge>=100);
 }
 function addCoins(k){if(!k)return;H.coins+=k;hsave();coinHud();try{$('coin').animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],350)}catch(e){}}
-function rollSp(min=1){const y=Math.random();{let acc=0;for(const[kd,p]of[['m1',1/200],['m2',1/300],['m3',1/250],['m4',1/250],['chin',.01],['kinka',1/150],['momo',1/75],['gold',.1]]){acc+=p;if(y<acc)return SP.findIndex(s=>s.kind===kd)}}const x=Math.random()*100;let r=x<2?5:x<10?4:x<30?3:x<60?2:1;r=Math.max(r,min);const l=SP.map((s,i)=>i).filter(i=>SP[i].r===r&&!SP[i].mix&&!SP[i].kind);return l[Math.random()*l.length|0]}
+function rollSp(min=1){const y=Math.random();{let acc=0;for(const[kd,p]of[['m1',1/200],['m2',1/300],['m3',1/250],['m4',1/250],['star',1/250],['m6',1/300],['hari',1/250],['okojo',1/250],['chin',.01],['kinka',1/150],['momo',1/75],['gold',.1]]){acc+=p;if(y<acc)return SP.findIndex(s=>s.kind===kd)}}const x=Math.random()*100;let r=x<2?5:x<10?4:x<30?3:x<60?2:1;r=Math.max(r,min);const l=SP.map((s,i)=>i).filter(i=>SP[i].r===r&&!SP[i].mix&&!SP[i].kind);return l[Math.random()*l.length|0]}
 function newHam(sp,baby){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),sp,sex:Math.random()<.5?'m':'f',name:NAMES[Math.random()*NAMES.length|0],lv:1,exp:0,love:0,baby:!!baby}}
 function drawHam(g,x,y,s,h,fly){
  const S=SP[h.sp]||{col:'#ddd3dc'};trait(h);
  if(h.evo){const gr=g.createRadialGradient(x,y,s*.2,x,y,s*.78);gr.addColorStop(0,'rgba(255,217,61,.6)');gr.addColorStop(1,'rgba(255,217,61,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,s*.78,0,7);g.fill()}
- if(S.kind==='chin')drawChin(g,x,y,s,S.col);else if(S.kind==='momo')drawMomo(g,x,y,s,S.col,fly);else if(/^m\d$/.test(S.kind||''))drawMouse(g,x,y,s,S.col);else if(S.kind==='kinka')drawKinka(g,x,y,s,S.col,fly);else{blk(g,x-s/2,y-s/2,s,S.col);if(h.spot)drawSpot(g,x,y,s,h);drawFace(g,x,y,s,h,S.col)}
+ if(S.kind==='chin')drawChin(g,x,y,s,S.col);else if(S.kind==='momo')drawMomo(g,x,y,s,S.col,fly);else if(/^m\d$/.test(S.kind||''))drawMouse(g,x,y,s,S.kind==='m6'?`hsl(${performance.now()/12%360|0},90%,78%)`:S.col);else if(S.kind==='kinka')drawKinka(g,x,y,s,S.col,fly);else if(S.kind==='hari')drawHari(g,x,y,s,S.col);else if(S.kind==='okojo')drawOkojo(g,x,y,s,S.col);else{blk(g,x-s/2,y-s/2,s,S.col);if(h.spot)drawSpot(g,x,y,s,h);drawFace(g,x,y,s,h,S.col);if(S.kind==='star')drawStars(g,x,y,s)}
  if(h.evo){g.font=`${s*.3}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('✨',x-s*.48,y-s*.05)}
  if(S.deco){g.font=`${s*.42}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(S.deco,x+s*.34,y-s*.38)}
  const k=s/2-1.5;
@@ -724,6 +757,46 @@ function drawKinkaOld(g,x,y,s,col,eat){
  const hy=eat?y+k*.42:y+k*.56;
  for(const sx of[-1,1]){const hx=x+sx*(eat?k*.2:k*.32);g.fillStyle='#d9a070';g.strokeStyle='rgba(110,70,40,.6)';g.lineWidth=Math.max(1,k*.025);g.beginPath();g.ellipse(hx,hy,k*.13,k*.1,0,0,7);g.fill();g.stroke();
   for(let f=-1.5;f<=1.5;f++){g.beginPath();g.arc(hx+f*k*.06,hy-k*.085,k*.035,0,7);g.fill()}}
+ g.restore();
+}
+
+/* ほしぞらハム・ハリネズミ・オコジョ */
+function drawStars(g,x,y,s){
+ const k=s/2-1.5,t=performance.now()/400;g.save();
+ for(const[a,b,r,ph]of[[-.6,-.35,.13,0],[.55,-.45,.1,1.3],[-.2,-.6,.08,2.1],[.7,.1,.09,3],[-.75,.15,.07,4.2],[.25,-.2,.06,5]]){
+  const tw=.55+.45*Math.sin(t+ph);g.globalAlpha=tw;g.fillStyle=ph%2?'#fff6a8':'#fff';g.beginPath();
+  for(let i=0;i<10;i++){const an=i*Math.PI/5-Math.PI/2,rr=(i%2?.42:1)*k*r*1.6;g.lineTo(x+a*k+Math.cos(an)*rr,y+b*k+Math.sin(an)*rr)}g.closePath();g.fill()}
+ g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(.8,s*.02);
+ for(const sx of[-1,1]){g.beginPath();g.arc(x+sx*k*.36,y-k*.08,Math.max(1.4,s*.065)*1.5,0,7);g.stroke()}
+ g.restore();
+}
+function drawHari(g,x,y,s,col){
+ const k=s/2-1.5;g.save();g.lineJoin='round';
+ g.fillStyle='#6a4a3a';g.strokeStyle='#4a3020';g.lineWidth=Math.max(1,k*.03);g.beginPath();
+ for(let i=0;i<=22;i++){const an=Math.PI*1.02+i/22*Math.PI*.96,r=k*(i%2?.78:1.02);g.lineTo(x+Math.cos(an)*r,y+k*.1+Math.sin(an)*r*.95)}
+ g.lineTo(x+k*.9,y+k*.55);g.lineTo(x-k*.9,y+k*.55);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#9a7a5a';for(let i=0;i<14;i++){const an=Math.PI*1.1+i/13*Math.PI*.8,r=k*.62;g.beginPath();g.arc(x+Math.cos(an)*r,y+k*.1+Math.sin(an)*r*.95,k*.05,0,7);g.fill()}
+ g.fillStyle='#f5e6d6';g.strokeStyle='rgba(110,80,60,.5)';g.beginPath();g.ellipse(x,y+k*.35,k*.62,k*.5,0,0,7);g.fill();g.stroke();
+ for(const sx of[-1,1]){g.fillStyle='#e8c8b0';g.beginPath();g.arc(x+sx*k*.45,y-k*.08,k*.13,0,7);g.fill()}
+ g.fillStyle='#1a1010';for(const sx of[-1,1]){g.beginPath();g.arc(x+sx*k*.26,y+k*.22,Math.max(1.3,k*.09),0,7);g.fill()}
+ g.fillStyle='#fff';for(const sx of[-1,1]){g.beginPath();g.arc(x+sx*k*.26+k*.03,y+k*.19,Math.max(.6,k*.03),0,7);g.fill()}
+ g.fillStyle='rgba(255,110,160,.45)';for(const sx of[-1,1]){g.beginPath();g.ellipse(x+sx*k*.45,y+k*.42,k*.11,k*.07,0,0,7);g.fill()}
+ g.fillStyle='#2a1a1a';g.beginPath();g.arc(x,y+k*.42,Math.max(1.2,k*.08),0,7);g.fill();
+ g.restore();
+}
+function drawOkojo(g,x,y,s,col){
+ const k=s/2-1.5;g.save();g.lineCap='round';g.lineWidth=Math.max(1,k*.035);g.strokeStyle='rgba(120,120,140,.5)';
+ g.strokeStyle=col;g.lineWidth=k*.2;g.beginPath();g.moveTo(x+k*.5,y+k*.6);g.quadraticCurveTo(x+k*1.1,y+k*.55,x+k*1.05,y+k*.05);g.stroke();
+ g.strokeStyle='#1a1a1e';g.lineWidth=k*.22;g.beginPath();g.moveTo(x+k*1.07,y+k*.18);g.lineTo(x+k*1.03,y-k*.08);g.stroke();
+ g.lineWidth=Math.max(1,k*.035);g.strokeStyle='rgba(120,120,140,.5)';
+ g.fillStyle=col;g.beginPath();g.ellipse(x+k*.05,y+k*.45,k*.55,k*.42,0,0,7);g.fill();g.stroke();
+ g.beginPath();g.ellipse(x-k*.05,y+k*.02,k*.32,k*.5,0,0,7);g.fill();
+ for(const sx of[-1,1]){g.fillStyle=col;g.beginPath();g.arc(x+sx*k*.4,y-k*.55,k*.15,0,7);g.fill();g.stroke();g.fillStyle='#ffd0e0';g.beginPath();g.arc(x+sx*k*.4,y-k*.53,k*.07,0,7);g.fill()}
+ g.fillStyle=col;g.beginPath();g.ellipse(x,y-k*.25,k*.5,k*.4,0,0,7);g.fill();g.stroke();
+ g.fillStyle='#1a1a1e';for(const sx of[-1,1]){g.beginPath();g.arc(x+sx*k*.22,y-k*.28,Math.max(1.3,k*.08),0,7);g.fill()}
+ g.fillStyle='#fff';for(const sx of[-1,1]){g.beginPath();g.arc(x+sx*k*.22+k*.03,y-k*.31,Math.max(.6,k*.03),0,7);g.fill()}
+ g.fillStyle='#ff9ec4';g.beginPath();g.arc(x,y-k*.12,Math.max(1,k*.06),0,7);g.fill();
+ g.fillStyle='rgba(255,110,160,.4)';for(const sx of[-1,1]){g.beginPath();g.ellipse(x+sx*k*.36,y-k*.1,k*.1,k*.06,0,0,7);g.fill()}
  g.restore();
 }
 function drawMouse(g,x,y,s,col){
@@ -789,7 +862,7 @@ function hamIcon(cvs,h,size){
 const SEX=h=>h.sex==='m'?'<span style="color:#2f6fe8">♂オス</span>':'<span style="color:#e8203f">♀メス</span>';
 const BLUE='#2f6fe8',RED='#e8203f';
 /* なまえ：ハムスターは〇ハム、モモンガは〇ンガ、チンチラは〇チラ、キンカジューは〇ジュウ */
-function nm(h){const k=(SP[h.sp]||{}).kind,n=h.name||'';if(/^m\d$/.test(k||''))return n;return n+(k==='momo'?'ンガ':k==='chin'?'チラ':k==='kinka'?'ジュウ':'ハム')}
+function nm(h){const k=(SP[h.sp]||{}).kind,n=h.name||'';if(k&&!['gold','star','momo','chin','kinka'].includes(k))return n;return n+(k==='momo'?'ンガ':k==='chin'?'チラ':k==='kinka'?'ジュウ':'ハム')}
 const pairOK=()=>H.hams.some(h=>h.sex==='m'&&h.lv>=3)&&H.hams.some(h=>h.sex==='f'&&h.lv>=3);
 
 /* ガチャ */
@@ -830,12 +903,16 @@ function renderCare(){
  const now=Date.now();
  L.innerHTML=H.hams.map(h=>{
   const cd=h.cd||{},cool=k=>cd[k]>now,mx=h.lv>=maxLv(h),bt=(a,t,c='')=>`<button class="${c}" data-a="${a}" data-id="${h.id}">${t}</button>`;
-  return `<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${nm(h)}</b> ${SEX(h)}${H.ace===h.id?' <span class="acetag">エース</span>':''}<small>${h.evo?'スーパー':''}${SP[h.sp].n} ${'★'.repeat(SP[h.sp].r)}</small><small>特性：${trOf(h).nm}</small><small>Lv${h.lv}/${maxLv(h)}・${stg(h)}・${'♥'.repeat(Math.min(5,1+(h.love/5|0)))}</small><div class="xb"><i style="width:${mx?100:h.exp/(h.lv+1)*100}%"></i></div></div><div class="hb2">${bt('feed','ごはん🪙2')}${bt('treat',(H.seeds||0)>0?'おやつ🌻1':'おやつ🪙5')}${bt('brush',cool('brush')?'ブラシ⏳':'ブラシ','nd'+(cool('brush')?' cool':''))}${bt('play',cool('play')?'あそぶ⏳':'あそぶ','nd'+(cool('play')?' cool':''))}${bt('pet','なでる','nd')}${h.lv>=3?bt('pair',isPair(h)?'ペア中♥':'ペアにする','pr'+(isPair(h)?' on':'')):''}${h.lv>=5&&!h.baby?bt('ace',H.ace===h.id?'エース中⭐':'エースにする','ac'+(H.ace===h.id?' on':'')):''}${h.lv>=10&&!h.evo?bt('evo','しんか🪙50','ev'):''}</div></div>`;
+  return `<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${h.fav?'⭐':''}${nm(h)}</b> ${SEX(h)}${H.ace===h.id?' <span class="acetag">エース</span>':''}<small>${h.evo?'スーパー':''}${SP[h.sp].n} ${'★'.repeat(SP[h.sp].r)}</small><small>特性：${trOf(h).nm}</small><small>Lv${h.lv}/${maxLv(h)}・${stg(h)}・${'♥'.repeat(Math.min(5,1+(h.love/5|0)))}</small><div class="xb"><i style="width:${mx?100:h.exp/(h.lv+1)*100}%"></i></div></div><div class="hb2">${bt('feed','ごはん🪙2')}${bt('treat',(H.seeds||0)>0?'おやつ🌻1':'おやつ🪙5')}${bt('brush',cool('brush')?'ブラシ⏳':'ブラシ','nd'+(cool('brush')?' cool':''))}${bt('play',cool('play')?'あそぶ⏳':'あそぶ','nd'+(cool('play')?' cool':''))}${bt('pet','なでる','nd')}${h.lv>=3?bt('pair',isPair(h)?'ペア中♥':'ペアにする','pr'+(isPair(h)?' on':'')):''}${h.lv>=5&&!h.baby?bt('ace',H.ace===h.id?'エース中⭐':'エースにする','ac'+(H.ace===h.id?' on':'')):''}${h.lv>=10&&!h.evo?bt('evo','しんか🪙50','ev'):''}${bt('fav',h.fav?'⭐おきにいり':'☆おきにいり','fv'+(h.fav?' on':''))}${bt('tree','かけいず🌳','tr')}</div></div>`;
  }).join('');
  L.querySelectorAll('canvas').forEach(c=>hamIcon(c,H.hams.find(h=>h.id===c.dataset.i),48));
 }
 $('hlist').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;const h=H.hams.find(x=>x.id===b.dataset.id);if(!h)return;
+ if(b.dataset.a==='tree'){openTree(b.dataset.id);return}
+ if(b.dataset.a==='fav'){
+  if(!h.fav&&H.hams.filter(x=>x.fav).length>=4){snd(200,.1,'square',.05);b.textContent='おきにいりは4ひきまで';return}
+  h.fav=!h.fav;hsave();snd(h.fav?1200:600,.1,'sine',.12);if(h.fav)vib(15);renderCare();return}
  if(b.dataset.a==='pair'){H.pair=H.pair||{};H.pair[h.sex]=H.pair[h.sex]===h.id?null:h.id;hsave();snd(900,.08,'sine',.12);renderCare();return}
  const act=b.dataset.a,now=Date.now();h.cd=h.cd||{};
  if(act==='ace'){H.ace=H.ace===h.id?null:h.id;H.aceC=0;hsave();aceHud();snd(900,.08,'sine',.12);renderCare();return}
@@ -892,6 +969,7 @@ function dokiReveal(){
  if(!dk||dk.done)return;dk.done=true;clearTimeout(dk.bt);clearTimeout(dk.auto);
  const hy=mixOf(dk.m.sp,dk.f.sp),rare=hy!=null&&Math.random()<.6;
  const b=newHam(rare?hy:(Math.random()<.5?dk.m:dk.f).sp,true),isNew=!H.seen.includes(b.sp);if(isNew)H.seen.push(b.sp);
+ b.pa=dk.m.id;b.ma=dk.f.id;b.gen=Math.max(dk.m.gen||1,dk.f.gen||1)+1;
  H.hams.push(b);H.gauge=0;hsave();spawnCage();loveHud();
  if(['momo','chin'].includes(SP[b.sp].kind))setTimeout(()=>momoCheck(b),2500);
  $('dkh').hidden=true;$('dkt').textContent=rare?'レアあかちゃん！！✨':'うまれた！';$('dkmsg').textContent='';$('dkb').style.width='100%';
@@ -1101,7 +1179,7 @@ function cdraw(){
    g.strokeStyle='#3a1f2b';g.lineWidth=1.2;for(const sx of[-1,1]){g.beginPath();g.moveTo(x+sx*hh*.36-e*.7,y-hh*.08);g.lineTo(x+sx*hh*.36+e*.7,y-hh*.08);g.stroke()}
   }
   g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';
-  {const bx=x+s*.5,by=y-s*.42;g.fillStyle=m.h.sex==='m'?BLUE:RED;g.beginPath();g.arc(bx,by,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText(m.h.sex==='m'?'♂':'♀',bx,by+.5)}
+  {const bx=x+s*.5,by=y-s*.42;g.fillStyle=m.h.sex==='m'?BLUE:RED;g.beginPath();g.arc(bx,by,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText(m.h.sex==='m'?'♂':'♀',bx,by+.5);if(m.h.fav){g.font='11px sans-serif';g.fillText('⭐',x-s*.5,y-s*.42)}}
  }
  /* ごはん皿 */
  const ox=BOWL();
@@ -1254,9 +1332,9 @@ function checkMany(){if(H.hams.length<=MAXH||!$('bye').hidden||dokiOn)return;ope
 function openBye(){
  byeSel=new Set();$('byemain').hidden=false;$('byeend').hidden=true;
  const n=H.hams.length;
- $('byest').innerHTML=`ハムスターが<b>${n}ぴき</b>になって、ケージがぎゅうぎゅう…🐹🐹🐹<br>みんながのびのびくらせるように、<b>${n-MAXH}ぴき</b>の新しいおうちをさがしてあげよう。ゆずる子をタップしてえらんでね。`;
+ $('byest').innerHTML=`ハムスターが<b>${n}ぴき</b>になって、ケージがぎゅうぎゅう…🐹🐹🐹<br>みんながのびのびくらせるように、<b>${n-MAXH}ぴき</b>の新しいおうちをさがしてあげよう。ゆずる子をタップしてえらんでね。<br><small>⭐おきにいりの子はおうちにのこるよ</small>`;
  const L=$('byel');L.innerHTML='';
- [...H.hams].sort((a,b)=>a.lv-b.lv||a.love-b.love).forEach(h=>{
+ [...H.hams].filter(h=>!h.fav).sort((a,b)=>a.lv-b.lv||a.love-b.love).forEach(h=>{
   const d=document.createElement('div');d.className='card r'+SP[h.sp].r;d.dataset.id=h.id;
   const c=document.createElement('canvas');hamIcon(c,h,44);d.append(c);
   d.insertAdjacentHTML('beforeend',`<div><b>${nm(h)}</b> ${SEX(h)}</div><div style="font-size:10px">Lv${h.lv}${isPair(h)?'・ペア':''}</div>`);
@@ -1273,24 +1351,25 @@ $('byel').onclick=e=>{const d=e.target.closest('.card');if(!d)return;const id=d.
 const pick=a=>a[Math.random()*a.length|0];
 function giveAway(kind){
  const gone=H.hams.filter(h=>byeSel.has(h.id));if(!gone.length)return;
+ H.anc=H.anc||{};gone.forEach(h=>{H.anc[h.id]={id:h.id,name:h.name,sp:h.sp,sex:h.sex,pa:h.pa,ma:h.ma,gen:h.gen,lv:h.lv,gone:1}});
  H.hams=H.hams.filter(h=>!byeSel.has(h.id));
  if(H.pair)for(const k of['m','f'])if(byeSel.has(H.pair[k]))H.pair[k]=null;
  if(byeSel.has(H.ace)){H.ace=null;aceHud()}
  const gain=gone.length*(kind==='f'?3:5);H.coins+=gain;hsave();coinHud();spawnCage();
- const nm=gone.slice(0,3).map(h=>nm(h)).join('、')+(gone.length>3?`たち${gone.length}ぴき`:'');
+ const nms=gone.slice(0,3).map(h=>nm(h)).join('、')+(gone.length>3?`たち${gone.length}ぴき`:'');
  const W=$('byew');W.innerHTML='';gone.slice(0,10).forEach((h,i)=>{const c=document.createElement('canvas');hamIcon(c,h,46);c.style.animationDelay=i*80+'ms';W.append(c)});
  if(kind==='f'){
   $('byeh').textContent='お友達のところへ';
   $('byet').innerHTML=pick([
-   `お友達が「わぁ、${nm}かわいい！大事にするね！」と、うれしそうにつれて帰ったよ。<br>ときどき写真を送ってくれるって📷`,
-   `${nm}は、お友達のおうちの広いケージへ。<br>「また会いにきてね！」って、手をふってくれたよ。`,
-   `お友達の子どもが${nm}をそっとだっこ。<br>「今日からよろしくね」…${nm}も、ほっぺをふくらませてごきげんだよ。`]);
+   `お友達が「わぁ、${nms}かわいい！大事にするね！」と、うれしそうにつれて帰ったよ。<br>ときどき写真を送ってくれるって📷`,
+   `${nms}は、お友達のおうちの広いケージへ。<br>「また会いにきてね！」って、手をふってくれたよ。`,
+   `お友達の子どもが${nms}をそっとだっこ。<br>「今日からよろしくね」…${nms}も、ほっぺをふくらませてごきげんだよ。`]);
  }else{
   $('byeh').textContent='里親さんのもとへ';
   $('byet').innerHTML=pick([
-   `里親さんの家族がむかえにきたよ。「${nm}、今日からうちの子だよ」<br>…さみしいけど、しあわせになってね。`,
-   `${nm}は、やさしいおばあちゃんのおうちへ。<br>しばらくして、「まいにちひまわりのたねをたべて元気です」とお手紙がとどいたよ✉️`,
-   `里親さんからお手紙：「${nm}をゆずってくれてありがとう。家族みんな、毎日えがおになっています」✉️`]);
+   `里親さんの家族がむかえにきたよ。「${nms}、今日からうちの子だよ」<br>…さみしいけど、しあわせになってね。`,
+   `${nms}は、やさしいおばあちゃんのおうちへ。<br>しばらくして、「まいにちひまわりのたねをたべて元気です」とお手紙がとどいたよ✉️`,
+   `里親さんからお手紙：「${nms}をゆずってくれてありがとう。家族みんな、毎日えがおになっています」✉️`]);
  }
  const who=kind==='f'?pick(['girl','boy']):($('byet').textContent.includes('おばあちゃん')?'granma':pick(['mama','papa']));
  drawPerson($('byep'),who,96);
@@ -1567,7 +1646,11 @@ const TR=[
  ['seed','ひみつのたね','エースのとき、たねを早くもってくる'],
  ['coin','ゆめのおくりもの','エースのとき、列を消すとコイン+2',2],
  ['love','まっしろ','エースのとき、なかよしゲージが1.5倍。ルビーのような赤い目。しろくろハウスが大好き'],
- ['seed','まっくろ','エースのとき、たねを早くもってくる。しろくろハウスが大好き']
+ ['seed','まっくろ','エースのとき、たねを早くもってくる。しろくろハウスが大好き'],
+ ['love','きらきら星','エースのとき、なかよしゲージが1.5倍。体に星がまたたく'],
+ ['all','にじのきせき','エースのとき、コイン+1・たねが早い・ゲージ1.5倍・けいけんちも増える。体の色がくるくる変わる'],
+ ['seed','チクチク','エースのとき、たねを早くもってくる。こわいとまるくなるよ'],
+ ['coin','すばやいハンター','エースのとき、列を消すとコイン+2。まっしろで、しっぽの先だけ黒い',2]
 ];
 function trOf(h){const t=TR[h.sp]||TR[0];return{fx:t[0],nm:t[1],d:t[2],v:t[3]}}
 function hasTr(h,f){const x=trOf(h).fx;return x===f||x==='all'}
@@ -1596,7 +1679,7 @@ const rchip=r=>`<span class="rl${r>=5?' rb':''}" style="background:${RCL[r]};col
 function rateText(i){
  const sp=SP[i];
  if(sp.mix){const r=MIX.find(m=>m[2]===i);return`でかた：かけあわせ（${SP[r[0]].n} × ${SP[r[1]].n}）`}
- const RT={m1:1/200,m2:1/300,m3:1/250,m4:1/250,chin:.01,kinka:1/150,momo:1/75,gold:.1};
+ const RT={m1:1/200,m2:1/300,m3:1/250,m4:1/250,star:1/250,m6:1/300,hari:1/250,okojo:1/250,chin:.01,kinka:1/150,momo:1/75,gold:.1};
  if(sp.kind)return'でかた：ガチャで'+Math.round(1/RT[sp.kind])+'回に1回くらい';
  const spec=Object.values(RT).reduce((a,b)=>a+b,0),TP={1:.4,2:.3,3:.2,4:.08,5:.02},n=SP.filter(s=>s.r===sp.r&&!s.mix&&!s.kind).length,p=(1-spec)*TP[sp.r]/n;
  return'でかた：ガチャでやく'+(p*100).toFixed(p<.02?1:0)+'%';
@@ -1626,7 +1709,8 @@ function openZd(i){
  else if(sp.secret)$('zdt').innerHTML='シークレット。とてもまれにしか会えないよ…';
  else if(sp.mix){const r=MIX.find(m=>m[2]===i);$('zdt').innerHTML=`まだ会ったことがないよ。<br>ヒント：${SP[r[0]].n} × ？？？ のかけあわせ`}
  else $('zdt').innerHTML='まだ会ったことがないよ。<br>'+rateText(i);
- $('zdl').innerHTML=mine.length?'<p class="msub" style="text-align:left;margin:0 0 4px">うちの子（ひとりずつちがうよ）</p>'+mine.map(h=>`<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${nm(h)}</b> ${SEX(h)}<small>Lv${h.lv}・${stg(h)}</small><small>ぼうし：${h.baby?'なし（あかちゃんは哺乳瓶）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}</small><small>${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}${h.spot?'・ぶちもようあり':''}</small></div><div></div></div>`).join(''):'<div class="empty">うちにはまだいないよ</div>';
+ {const mm=$('zdm');mm.innerHTML=have?`<b>📖 まめちしき</b><br>${MAME[i]||''}`:'📖 この子に会うと、まめちしきが読めるよ';}
+ $('zdl').innerHTML=mine.length?'<p class="msub" style="text-align:left;margin:0 0 4px">うちの子（ひとりずつちがうよ）</p>'+mine.map(h=>`<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${h.fav?'⭐':''}${nm(h)}</b> ${SEX(h)}<small>Lv${h.lv}・${stg(h)}</small><small>ぼうし：${h.baby?'なし（あかちゃんは哺乳瓶）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}</small><small>${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}${h.spot?'・ぶちもようあり':''}</small></div><div class="hb"><button class="tr" data-tree="${h.id}">かけいず🌳</button></div></div>`).join(''):'<div class="empty">うちにはまだいないよ</div>';
  $('zdl').querySelectorAll('canvas').forEach(c=>hamIcon(c,H.hams.find(h=>h.id===c.dataset.i),48));
  $('zkd').hidden=false;
 }
@@ -1693,6 +1777,81 @@ function drawKinka(g,x,y,s,col,M){
 /* あそんだ人数（GitHubのページで、スマホ1台につき1回だけ数える） */
 (()=>{const U='https://abacus.jasoncameron.dev/',K='2020sconnect-game/piccocham-players',live=location.hostname.endsWith('github.io');let first=false;try{first=live&&!localStorage.getItem('pc_counted')}catch(e){}
 fetch(U+(first?'hit/':'get/')+K).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(first)try{localStorage.setItem('pc_counted','1')}catch(e){}const el=$('players');el.textContent='これまでに '+(d.value|0).toLocaleString()+' 人があそんだよ！';el.hidden=false}).catch(()=>{})})();
+/* ずかんのまめちしき（ほんとうの動物のおはなし） */
+const MAME=[
+ 'ジャンガリアンハムスターは、カザフスタンやシベリアの草原がふるさと。体長は7〜10cmくらいで、背中の黒いすじが目じるし。寒いところの子は、冬になると毛が白っぽく変わることもあるよ。',
+ 'パールホワイトは、ジャンガリアンの毛色のひとつ。まっ白な毛に、背中のすじがうっすら見えるのが特徴だよ。',
+ 'サファイアも、ジャンガリアンの毛色のひとつ。青っぽい灰色の毛が、宝石のサファイアみたいだからこの名前になったよ。',
+ 'プディングは、ジャンガリアンの毛色のひとつ。クリーム色〜黄色で、プリンみたいな色だからこの名前。背中のすじはほとんど見えないよ。',
+ 'キャンベルハムスターは、ジャンガリアンとそっくりだけど、べつの種類。ロシアやモンゴルなどにすんでいて、毛色の種類がとても多いよ。',
+ 'ロボロフスキーは、ハムスターのなかでいちばん小さいなかま（体長7cmくらい）。とてもすばしっこくて、目の上の白い「まゆげ」がチャームポイント。',
+ 'キンクマは、ゴールデンハムスターのうち、クマみたいな金色っぽい茶色の毛の子のこと。おっとりした性格の子が多くて、人になれやすいと言われているよ。',
+ 'チャイニーズハムスターは、中国の北のほうなどにすむハムスター。ハムスターにしてはしっぽが長めで、体もほっそり。ちょっとネズミににているよ。',
+ 'さくらハムは、ピッコチャムだけのハムスター。ほんもののハムスターのあかちゃんは、生まれたときは毛がなくて、ピンク色なんだよ🌸',
+ 'ひまわりハムは、ピッコチャムだけのハムスター。ハムスターはひまわりのたねが大好きだけど、あぶらが多いから、あげすぎには気をつけようね🌻',
+ 'ミルクティーハムは、かけあわせで生まれるハムスター。ほんもののハムスターも、パパとママの毛色によって、あかちゃんの毛色がいろいろに変わるよ。',
+ 'ブルームーンハムは、かけあわせで生まれるハムスター。ハムスターは夜に元気になる「夜行性」。お月さまが出るころにいちばん活発だよ🌙',
+ 'チョコハムは、かけあわせで生まれるハムスター。ほんもののハムスターにチョコレートをあげるのはダメ！体にわるいんだよ🍫',
+ 'いちごミルクハムは、かけあわせで生まれるハムスター。ハムスターのほおぶくろは、肩のあたりまでのびて、たねをたくさんつめこめるよ🍓',
+ 'ゴールデンハムは、かけあわせで生まれるハムスター。ハムスターの前歯は一生のびつづけるので、かじり木などでけずっているんだよ👑',
+ 'にじいろハムは、かけあわせでしか会えないまぼろしのハムスター。ハムスターは色を見分けるのがにがてで、においとヒゲで世界を感じているよ🌈',
+ 'ゴールデンハムスターは、シリアがふるさとで「シリアンハムスター」とも呼ばれるよ。体長15〜18cmと大きめ。なわばり意識が強いから、ほんとうは1ぴきずつ飼うのが基本。',
+ 'チンチラは、南アメリカのアンデス山脈の高い山にすむ動物。1つの毛あなから何十本も毛が生えていて、とってもふわふわ。水あびのかわりに「すなあび」で体をきれいにするよ。',
+ 'モモンガは、前足と後ろ足のあいだに「飛膜」というまくがあって、木から木へスーッと空をとぶよ。日本の森にもすんでいる夜行性の動物だよ。',
+ 'キンカジューは、中南米の森にすむアライグマのなかま。しっぽで木の枝にくるっとつかまれるよ。くだものやはちみつが大好きで「ハニーベア」とも呼ばれているよ。',
+ 'ひまわりネズミは、ピッコチャムのシークレット。ほんもののネズミも、ひまわりのたねやくだものを、前足でじょうずにもって食べるよ。',
+ 'ゆめいろネズミは、ピッコチャムのシークレット。ネズミやハムスターも、ねているときにゆめを見ているかもしれない…と考えられているよ⭐',
+ 'まっしろネズミのモデルは「はつかねずみ」の白い子。はつかねずみは、おなかの中にあかちゃんがいる期間が約20日（はつか）なのが名前のゆらいと言われるよ。白い毛で赤い目の子は「アルビノ」だよ。',
+ 'まっくろネズミ。はつかねずみには、白・黒・茶色・ぶちなど、いろいろな毛色の子がいるよ。とても耳がよくて、人には聞こえない高い音でおしゃべりしているんだよ。',
+ 'ほしぞらハムは、ピッコチャムのシークレット。ほんもののハムスターは、ひと晩で回し車を何kmも走ることがあるんだって。星空の下をかけまわっているのかも🌟',
+ 'にじいろネズミは、ピッコチャムのシークレット。体の色がくるくる変わるのはゲームだけのひみつ。ほんもののネズミは、ヒゲで道のはばや形をはかっているよ。',
+ 'ハリネズミの背中には、数千本の針があるよ。こわいときはボールみたいにまるくなって身を守るんだ。名前にネズミとつくけれど、じつはモグラに近いなかまだよ。',
+ 'オコジョは、イタチのなかま。日本の高い山にもすんでいて「山の妖精」とも呼ばれるよ。冬はまっ白、夏は茶色に毛が生えかわるけど、しっぽの先はいつも黒いんだ。'
+];
+/* かけいず */
+function hget(id){return id?(H.hams.find(h=>h.id===id)||(H.anc||{})[id]||null):null}
+function allKnown(){return H.hams.concat(Object.values(H.anc||{}))}
+function kidsOf(id){return allKnown().filter(h=>h.pa===id||h.ma===id)}
+function tnode(h,cls='',sz=46){
+ if(!h)return'<div class="tn unk">？</div>';
+ return `<div class="tn ${cls}${h.gone?' gone':''}" data-t="${h.id}"><canvas data-ti="${h.id}" data-sz="${sz}"></canvas><b>${h.fav?'⭐':''}${nm(h)}</b><br>${h.sex==='m'?'<span style="color:#2f6fe8">♂</span>':'<span style="color:#e8203f">♀</span>'}${(h.gen||1)>1?` <span class="tg">${h.gen}だいめ</span>`:''}${h.gone?'<br>おひっこし':''}</div>`;
+}
+function paintTree(el){el.querySelectorAll('canvas[data-ti]').forEach(c=>{const h=hget(c.dataset.ti);if(h)hamIcon(c,h,+c.dataset.sz)})}
+function openTree(id){
+ const h=hget(id);if(!h){openFamily();return}
+ const P=hget(h.pa),M=hget(h.ma),kids=kidsOf(h.id),gk=kids.flatMap(k=>kidsOf(k.id)).filter((v,i,a)=>a.indexOf(v)===i);
+ let o='';
+ if(h.pa){
+  {const gp=[P&&P.pa,P&&P.ma,M&&M.pa,M&&M.ma];if(gp.some(Boolean))o+=`<div class="trl">おじいちゃん・おばあちゃん</div><div class="trr">${gp.map(i=>i?tnode(hget(i)):'<div class="tn unk">🎰</div>').join('')}</div><div class="trv"></div>`;}
+  o+=`<div class="trl">パパ・ママ</div><div class="trr">${tnode(P)}<div class="hrt" style="align-self:center;font-size:18px">💗</div>${tnode(M)}</div><div class="trv"></div>`;
+ }else o+=`<div class="trl">${h.baby||(h.gen||1)>1?'パパ・ママのきろくがないよ':'ガチャからきた子だよ🎰'}</div>`;
+ o+=`<div class="trr">${tnode(h,'me',72)}</div>`;
+ if(kids.length)o+=`<div class="trv"></div><div class="trl">こども ${kids.length}ぴき</div><div class="trr">${kids.slice(0,16).map(k=>tnode(k)).join('')}</div>`;
+ else o+=`<div class="trl" style="margin-top:8px">まだこどもはいないよ</div>`;
+ if(gk.length)o+=`<div class="trv"></div><div class="trl">まご ${gk.length}ぴき</div><div class="trr">${gk.slice(0,16).map(k=>tnode(k)).join('')}</div>`;
+ $('trt').textContent=nm(h)+'のかけいず🌳';const B=$('trb');B.innerHTML=o;paintTree(B);
+ $('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;snd(880,.06,'sine',.1);
+}
+function openFamily(){
+ const all=allKnown(),pairs={};
+ all.forEach(h=>{if(h.pa&&h.ma){const k=h.pa+'|'+h.ma;(pairs[k]=pairs[k]||[]).push(h)}});
+ const done=new Set;
+ const fam=(k,d)=>{
+  if(done.has(k)||d>12)return'';done.add(k);const[pa,ma]=k.split('|'),kids=pairs[k];
+  let o=`<div class="fam"><div class="cpl">${tnode(hget(pa),'',40)}<span class="hrt">💗</span>${tnode(hget(ma),'',40)}</div><div class="kids">${kids.map(c=>tnode(c,'',40)).join('')}</div>`;
+  kids.forEach(c=>Object.keys(pairs).filter(q=>q.split('|').includes(c.id)).forEach(q=>o+=fam(q,d+1)));
+  return o+'</div>';
+ };
+ const roots=Object.keys(pairs).filter(k=>k.split('|').every(id=>{const p=hget(id);return!p||!p.pa}));
+ let o=roots.map(k=>fam(k,0)).join('')+Object.keys(pairs).map(k=>fam(k,0)).join('');
+ const maxG=Math.max(1,...all.map(h=>h.gen||1));
+ $('trt').textContent='いちぞくのかけいず🌳';
+ $('trb').innerHTML=o?`<p class="msub" style="margin:0 0 6px">いちばん新しいのは <b>${maxG}だいめ</b>！ハムスターをタップすると、その子のかけいずが見られるよ</p>`+o:'<div class="empty">Lv3のオスとメスをなかよくさせて、あかちゃんが生まれると、ここにかけいずができていくよ🌳</div>';
+ paintTree($('trb'));$('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;
+}
+$('trb').onclick=e=>{const n=e.target.closest('.tn[data-t]');if(n)openTree(n.dataset.t)};
+$('trall').onclick=openFamily;$('tbtn').onclick=openFamily;
+$('zdl').onclick=e=>{const b=e.target.closest('[data-tree]');if(b)openTree(b.dataset.tree)};
 /* はじめてのひとへ：チュートリアル */
 const TUT=[
  [null,'ようこそ！🐹','「ピッコチャム」は、ハムスターのブロックをならべて消すパズルと、ハムスターのおせわがいっしょになったゲームだよ。'],
@@ -1701,6 +1860,7 @@ const TUT=[
  ['#aki','あきたボタン','つかれたら「あきた」で自動で消してくれるよ。でも、たよりすぎると…ハムスターがおこるかも？💢'],
  ['#gbtn','ガチャ','コインでハムガチャ！いろんなハムスターをおうちにむかえよう。<br>さいしょに🪙30あるから、<b>3回まわせるよ</b>。'],
  ['#cbtn','おせわ','ごはんやなでなでで育てよう。Lv3のオスとメスがなかよくなると、<b>あかちゃん</b>が生まれるよ。'],
+ ['#tbtn','かけいず','あかちゃんが生まれると、パパ・ママ・おじいちゃん…とかけいずがのびていくよ🌳 何だいめまでつなげられるかな？'],
  ['#zbtn','ずかん','あつめたハムスターはずかんにのるよ。<b>🌈レインボーにかがやくウルトラレア</b>や、なぞのシークレットをさがそう！'],
  ['#cage','おうち','ハムスターたちがくらすケージだよ。タップすると上から見られるよ。'],
  [null,'さあ、はじめよう！','わからなくなったら、左上の「？」でいつでもこの説明が見られるよ。']
