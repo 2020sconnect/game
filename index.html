@@ -1142,7 +1142,7 @@ function evolve(id){setTimeout(()=>SFX.evolve(),50);const e=evMax(id);if(e>=3||l
   $('mT').textContent='しんか！';$('mOk').hidden=true;$('res').innerHTML='<div class="cap" style="--cc:#ffcf33;margin:20px auto;grid-column:1/-1"></div>';$('modal').hidden=false;
   setTimeout(()=>{$('mT').textContent=dName(id)+' に しんかした！';$('res').innerHTML=card(BYID[id]).replace('<small>','<small class="tag">'+EVF[ev(id)]+'</small><small>');paintIcons($('res'));$('mOk').hidden=false},950);render()}
 // ---------- present code ----------
-const CODES={'676767':{nibo:100000},'117072':{xp:100000},'310013':{cat:'otasuke'},'112535':{cat:'bukko'},'181818':{xp:1000000}};
+const CODES={'565644':{nibo:100000000},'676767':{nibo:100000},'117072':{xp:100000},'310013':{cat:'otasuke'},'112535':{cat:'bukko'},'181818':{xp:1000000}};
 $('codeIn').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,6);if(v!==e.target.value)e.target.value=v;$('codeMsg').textContent=''});
 $('codeF').addEventListener('submit',e=>{e.preventDefault();const v=$('codeIn').value,m=$('codeMsg');
   if(!/^\d{6}$/.test(v)){m.style.color='#e63946';m.textContent='6けたの数字を入れてね';return}
