@@ -748,8 +748,12 @@ function accBottle(g,x,y,k,rot){
 function hamIcon(cvs,h,size){
  const d=devicePixelRatio||1;cvs.width=size*d;cvs.height=size*d;cvs.style.width=size+'px';cvs.style.height=size+'px';
  const g=cvs.getContext('2d');g.setTransform(d,0,0,d,0,0);drawHam(g,size/2,size/2+size*.05,size*(h.baby?.6:.82),h);
+ if(h.sex){const w=Math.max(2.5,size*.06);g.strokeStyle=h.sex==='m'?BLUE:RED;g.lineWidth=w;g.beginPath();g.roundRect(w/2,w/2,size-w,size-w,size*.18);g.stroke()}
 }
-const SEX=h=>h.sex==='m'?'<span style="color:#5b8def">♂</span>':'<span style="color:#ff5c9a">♀</span>';
+const SEX=h=>h.sex==='m'?'<span style="color:#2f6fe8">♂オス</span>':'<span style="color:#e8203f">♀メス</span>';
+const BLUE='#2f6fe8',RED='#e8203f';
+/* なまえ：ハムスターは〇ハム、モモンガは〇ンガ、チンチラは〇チラ、キンカジューは〇ジュウ */
+function nm(h){const k=(SP[h.sp]||{}).kind,n=h.name||'';if(/^m\d$/.test(k||''))return n;return n+(k==='momo'?'ンガ':k==='chin'?'チラ':k==='kinka'?'ジュウ':'ハム')}
 const pairOK=()=>H.hams.some(h=>h.sex==='m'&&h.lv>=3)&&H.hams.some(h=>h.sex==='f'&&h.lv>=3);
 
 /* ガチャ */
@@ -764,7 +768,7 @@ function pull(k){
  res.forEach((o,i)=>{
   const sp=SP[o.h.sp],d=document.createElement('div');d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'');d.style.animationDelay=i*90+'ms';
   const c=document.createElement('canvas');hamIcon(c,o.h,52);d.append(c);
-  d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${o.h.name} ${SEX(o.h)}</div>`);
+  d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${nm(o.h)} ${SEX(o.h)}</div>`);
   G.append(d);
   setTimeout(()=>snd(600+sp.r*150,.12,'triangle',.12),i*90);
  });
@@ -788,7 +792,7 @@ function renderCare(){
  const now=Date.now();
  L.innerHTML=H.hams.map(h=>{
   const cd=h.cd||{},cool=k=>cd[k]>now,mx=h.lv>=maxLv(h),bt=(a,t,c='')=>`<button class="${c}" data-a="${a}" data-id="${h.id}">${t}</button>`;
-  return `<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${h.name}</b> ${SEX(h)}${H.ace===h.id?' <span class="acetag">エース</span>':''}<small>${h.evo?'スーパー':''}${SP[h.sp].n} ${'★'.repeat(SP[h.sp].r)}</small><small>特性：${trOf(h).nm}</small><small>Lv${h.lv}/${maxLv(h)}・${stg(h)}・${'♥'.repeat(Math.min(5,1+(h.love/5|0)))}</small><div class="xb"><i style="width:${mx?100:h.exp/(h.lv+1)*100}%"></i></div></div><div class="hb2">${bt('feed','ごはん🪙2')}${bt('treat',(H.seeds||0)>0?'おやつ🌻1':'おやつ🪙5')}${bt('brush',cool('brush')?'ブラシ⏳':'ブラシ','nd'+(cool('brush')?' cool':''))}${bt('play',cool('play')?'あそぶ⏳':'あそぶ','nd'+(cool('play')?' cool':''))}${bt('pet','なでる','nd')}${h.lv>=3?bt('pair',isPair(h)?'ペア中♥':'ペアにする','pr'+(isPair(h)?' on':'')):''}${h.lv>=5&&!h.baby?bt('ace',H.ace===h.id?'エース中⭐':'エースにする','ac'+(H.ace===h.id?' on':'')):''}${h.lv>=10&&!h.evo?bt('evo','しんか🪙50','ev'):''}</div></div>`;
+  return `<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${nm(h)}</b> ${SEX(h)}${H.ace===h.id?' <span class="acetag">エース</span>':''}<small>${h.evo?'スーパー':''}${SP[h.sp].n} ${'★'.repeat(SP[h.sp].r)}</small><small>特性：${trOf(h).nm}</small><small>Lv${h.lv}/${maxLv(h)}・${stg(h)}・${'♥'.repeat(Math.min(5,1+(h.love/5|0)))}</small><div class="xb"><i style="width:${mx?100:h.exp/(h.lv+1)*100}%"></i></div></div><div class="hb2">${bt('feed','ごはん🪙2')}${bt('treat',(H.seeds||0)>0?'おやつ🌻1':'おやつ🪙5')}${bt('brush',cool('brush')?'ブラシ⏳':'ブラシ','nd'+(cool('brush')?' cool':''))}${bt('play',cool('play')?'あそぶ⏳':'あそぶ','nd'+(cool('play')?' cool':''))}${bt('pet','なでる','nd')}${h.lv>=3?bt('pair',isPair(h)?'ペア中♥':'ペアにする','pr'+(isPair(h)?' on':'')):''}${h.lv>=5&&!h.baby?bt('ace',H.ace===h.id?'エース中⭐':'エースにする','ac'+(H.ace===h.id?' on':'')):''}${h.lv>=10&&!h.evo?bt('evo','しんか🪙50','ev'):''}</div></div>`;
  }).join('');
  L.querySelectorAll('canvas').forEach(c=>hamIcon(c,H.hams.find(h=>h.id===c.dataset.i),48));
 }
@@ -833,7 +837,7 @@ function startDoki(){
  dk={m:pm||ms[Math.random()*ms.length|0],f:pf||fs[Math.random()*fs.length|0],taps:0,done:false};
  hamIcon($('dkm'),dk.m,72);hamIcon($('dkf'),dk.f,72);
  $('dkt').textContent='ドキドキタイム';
- $('dkmsg').textContent=`${dk.m.name}♂と${dk.f.name}♀が見つめあってる…ハートをタップしておうえんしよう！`;
+ $('dkmsg').textContent=`${nm(dk.m)}♂と${nm(dk.f)}♀が見つめあってる…ハートをタップしておうえんしよう！`;
  if(mixOf(dk.m.sp,dk.f.sp)!=null)$('dkmsg').textContent+=' ✨なにか特別なことが起きそう…';
  $('dkb').style.width='0%';$('dkres').innerHTML='';$('dkok').hidden=true;$('dkh').hidden=false;$('dkh').style.animationDuration='.7s';
  $('doki').hidden=false;
@@ -855,7 +859,7 @@ function dokiReveal(){
  $('dkh').hidden=true;$('dkt').textContent=rare?'レアあかちゃん！！✨':'うまれた！';$('dkmsg').textContent='';$('dkb').style.width='100%';
  const c=document.createElement('canvas');hamIcon(c,b,96);
  const R=$('dkres');R.innerHTML='';R.append(c);
- R.insertAdjacentHTML('beforeend',`<div>${isNew?'<b style="color:#ff5c9a">NEW！</b> ':''}<b>${b.name}</b> ${SEX(b)}</div><p class="msub">${SP[b.sp].n} ${'★'.repeat(SP[b.sp].r)}・あかちゃん</p>`);
+ R.insertAdjacentHTML('beforeend',`<div>${isNew?'<b style="color:#ff5c9a">NEW！</b> ':''}<b>${nm(b)}</b> ${SEX(b)}</div><p class="msub">${SP[b.sp].n} ${'★'.repeat(SP[b.sp].r)}・あかちゃん</p>`);
  $('dkok').hidden=false;
  if(rare)setTimeout(()=>[0,1,2,3,4,5,6].forEach(j=>setTimeout(()=>snd(784*Math.pow(1.12,j),.18,'sine',.14),j*70)),600);
  setTimeout(checkComp,1200);
@@ -865,7 +869,7 @@ function dokiReveal(){
 function isPair(h){return!!(H.pair&&H.pair[h.sex]===h.id)}
 function pairInfo(){
  const P=H.pair||{},m=H.hams.find(h=>h.id===P.m),f=H.hams.find(h=>h.id===P.f);
- $('pairinfo').innerHTML=m&&f?`ペア：<b>${m.name}</b>♂ × <b>${f.name}</b>♀${mixOf(m.sp,f.sp)!=null?' ✨なにか生まれそう…':''}`:'Lv3以上の♂と♀を「ペアにする」でえらぶと、その2ひきから赤ちゃんが生まれるよ。掛け合わせでレアが出ることも！';
+ $('pairinfo').innerHTML=m&&f?`ペア：<b>${nm(m)}</b>♂ × <b>${nm(f)}</b>♀${mixOf(m.sp,f.sp)!=null?' ✨なにか生まれそう…':''}`:'Lv3以上の♂と♀を「ペアにする」でえらぶと、その2ひきから赤ちゃんが生まれるよ。掛け合わせでレアが出ることも！';
 }
 /* ずかん */
 function openZukanOld(){
@@ -898,7 +902,7 @@ function homeClear(n,all,a){
   gainExp(ace,1,true);
   if(ace.lv>=5){H.aceC=(H.aceC||0)+n;
    if(H.aceC>=aceNeed(ace)){H.aceC=0;const j=tray.findIndex(p=>!p);if(j>=0)tray[j]={c:[[0,0]],col:'seed'};else acePend=true;
-    setTimeout(()=>{show(ace.name+'がたねをもってきた！🌻',1400);snd(1320,.15,'sine',.14)},700)}}
+    setTimeout(()=>{show(nm(ace)+'がたねをもってきた！🌻',1400);snd(1320,.15,'sine',.14)},700)}}
   hsave();aceHud();
  }
  maybeLetter();
@@ -911,7 +915,7 @@ function gainExp(h,v,quiet){
  let up=false;h.exp+=v*(hasTr(h,'exp')&&!quiet?2:1);
  while(h.lv<maxLv(h)&&h.exp>=h.lv+1){h.exp-=h.lv+1;h.lv++;up=true;if(h.lv>=3)h.baby=false}
  if(h.lv>=maxLv(h))h.exp=0;
- if(up){[0,1,2].forEach(j=>setTimeout(()=>snd(880*Math.pow(1.26,j),.15,'sine',.14),j*70));if(quiet)setTimeout(()=>show(h.name+' Lv'+h.lv+'！',1100),1600)}
+ if(up){[0,1,2].forEach(j=>setTimeout(()=>snd(880*Math.pow(1.26,j),.15,'sine',.14),j*70));if(quiet)setTimeout(()=>show(nm(h)+' Lv'+h.lv+'！',1100),1600)}
  return up;
 }
 function aceHam(){return H.ace?H.hams.find(h=>h.id===H.ace):null}
@@ -921,13 +925,13 @@ function aceHud(){
  const a=aceHam(),el=$('ace');if(!a){el.hidden=true;return}
  el.hidden=false;hamIcon($('acec'),a,32);
  $('acg').style.width=(a.lv>=5?Math.min(100,(H.aceC||0)/aceNeed(a)*100):0)+'%';
- $('acl').textContent=a.lv>=5?'エース '+a.name:'Lv5でかつやく';
+ $('acl').textContent=a.lv>=5?'エース '+nm(a):'Lv5でかつやく';
 }
 function evolve(h){
  $('dkt').textContent='しんか！✨';
  hamIcon($('dkm'),{...h,evo:false},72);hamIcon($('dkf'),h,72);
  $('dkh').hidden=true;$('dkb').style.width='100%';$('dkres').innerHTML='';
- $('dkmsg').textContent=`${h.name}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
+ $('dkmsg').textContent=`${nm(h)}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
  $('dkok').hidden=false;$('doki').hidden=false;
  [0,1,2,3,4,5,6].forEach(j=>setTimeout(()=>snd(523*Math.pow(1.12,j),.2,'sine',.15),j*80));vib([30,40,30,40]);
 }
@@ -1059,7 +1063,7 @@ function cdraw(){
    g.strokeStyle='#3a1f2b';g.lineWidth=1.2;for(const sx of[-1,1]){g.beginPath();g.moveTo(x+sx*hh*.36-e*.7,y-hh*.08);g.lineTo(x+sx*hh*.36+e*.7,y-hh*.08);g.stroke()}
   }
   g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';
-  g.fillStyle=m.h.sex==='m'?'#5b8def':'#ff5c9a';g.fillText(m.h.sex==='m'?'♂':'♀',x+s*.5,y-s*.42);
+  {const bx=x+s*.5,by=y-s*.42;g.fillStyle=m.h.sex==='m'?BLUE:RED;g.beginPath();g.arc(bx,by,7,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText(m.h.sex==='m'?'♂':'♀',bx,by+.5)}
  }
  /* ごはん皿 */
  const ox=BOWL();
@@ -1185,7 +1189,7 @@ function tvDraw(){
   m.dx=x;m.dy=y;
   if(m.h.evo){const gr=g.createRadialGradient(x,y,s*.15,x,y,s*.8);gr.addColorStop(0,'rgba(255,217,61,.6)');gr.addColorStop(1,'rgba(255,217,61,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,s*.8,0,7);g.fill()}
   if(SP[m.h.sp].kind==='kinka')drawHam(g,x,y,s,m.h,m);else tvHam(x,y,a,s,m.h,m.glide?'fly':m.st);
-  g.font='800 9px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(90,33,64,.75)';g.fillText(m.h.name,x,y+s*.55);
+  g.font='800 9px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=m.h.sex==='m'?BLUE:RED;g.fillText(nm(m.h),x,y+s*.55);
   if(SAY[m.st]&&m.st!=='sleep'&&tvF%180<90){
    g.font='800 10px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';
    const t=SAY[m.st],tw=g.measureText(t).width+10,ly=y-s*.7;
@@ -1203,7 +1207,7 @@ tv.addEventListener('click',e=>{if(tvDragged){tvDragged=false;return}
  if(!hit)return;
  hit.h.love++;hsave();hit.hop=20;if(hit.st==='sleep'){hit.st='walk';hit.t=60}
  if(SP[hit.h.sp].kind==='momo'){hit.glide=true;tvGo(hit,TW*(.1+Math.random()*.8),TH*(.1+Math.random()*.8),'walk',40);snd(1200,.12,'sine',.06)}
- tvLab.push({x:hit.dx,y:hit.dy-16,l:1,t:hit.h.name+' ♥'});snd(1000,.08,'sine',.1);vib(8);
+ tvLab.push({x:hit.dx,y:hit.dy-16,l:1,t:nm(hit.h)+' ♥'});snd(1000,.08,'sine',.1);vib(8);
 });
 
 /* 50ぴきをこえたら：お友達にゆずる・里親にだす */
@@ -1217,7 +1221,7 @@ function openBye(){
  [...H.hams].sort((a,b)=>a.lv-b.lv||a.love-b.love).forEach(h=>{
   const d=document.createElement('div');d.className='card r'+SP[h.sp].r;d.dataset.id=h.id;
   const c=document.createElement('canvas');hamIcon(c,h,44);d.append(c);
-  d.insertAdjacentHTML('beforeend',`<div><b>${h.name}</b> ${SEX(h)}</div><div style="font-size:10px">Lv${h.lv}${isPair(h)?'・ペア':''}</div>`);
+  d.insertAdjacentHTML('beforeend',`<div><b>${nm(h)}</b> ${SEX(h)}</div><div style="font-size:10px">Lv${h.lv}${isPair(h)?'・ペア':''}</div>`);
   L.append(d);
  });
  byeCount();$('bye').hidden=false;snd(440,.2,'triangle',.12);
@@ -1235,7 +1239,7 @@ function giveAway(kind){
  if(H.pair)for(const k of['m','f'])if(byeSel.has(H.pair[k]))H.pair[k]=null;
  if(byeSel.has(H.ace)){H.ace=null;aceHud()}
  const gain=gone.length*(kind==='f'?3:5);H.coins+=gain;hsave();coinHud();spawnCage();
- const nm=gone.slice(0,3).map(h=>h.name).join('、')+(gone.length>3?`たち${gone.length}ぴき`:'');
+ const nm=gone.slice(0,3).map(h=>nm(h)).join('、')+(gone.length>3?`たち${gone.length}ぴき`:'');
  const W=$('byew');W.innerHTML='';gone.slice(0,10).forEach((h,i)=>{const c=document.createElement('canvas');hamIcon(c,h,46);c.style.animationDelay=i*80+'ms';W.append(c)});
  if(kind==='f'){
   $('byeh').textContent='お友達のところへ';
@@ -1359,7 +1363,7 @@ function maybeLetter(force){
  H.lastLetter=Date.now();H.seeds=(H.seeds||0)+amt;hsave();coinHud();
  drawPerson($('ltp'),G.who,80);hamIcon($('lth'),{sp:G.sp,baby:false},72);
  $('lth3').textContent=amt>=100?'🎉 すごいお手紙！！':'✉️ とつぜんのお手紙';
- $('ltt').innerHTML=`${P.lb}より：<br>「${G.name}は元気にしてるよ！${pick(['まいにち回し車でくるくるしてるよ','ほっぺにたねをいっぱいつめてたよ','うちの子とすっかりなかよしだよ','ちょっと大きくなったみたい','おなかを出して寝てたよ'])}。お礼にひまわりのたねを<b>${amt}こ</b>おくるね🌻」`;
+ $('ltt').innerHTML=`${P.lb}より：<br>「${nm(G)}は元気にしてるよ！${pick(['まいにち回し車でくるくるしてるよ','ほっぺにたねをいっぱいつめてたよ','うちの子とすっかりなかよしだよ','ちょっと大きくなったみたい','おなかを出して寝てたよ'])}。お礼にひまわりのたねを<b>${amt}こ</b>おくるね🌻」`;
  $('lts').innerHTML=Array.from({length:Math.min(amt,40)},(_,i)=>`<span style="display:inline-block;animation:pop .4s ${i*40}ms both">🌻</span>`).join('');
  $('ltn').textContent=`ひまわりのたね +${amt}（おやつや、パズルのおたすけに使えるよ）`;
  $('letter').hidden=false;
@@ -1584,7 +1588,7 @@ function openZd(i){
  else if(sp.secret)$('zdt').innerHTML='シークレット。とてもまれにしか会えないよ…';
  else if(sp.mix){const r=MIX.find(m=>m[2]===i);$('zdt').innerHTML=`まだ会ったことがないよ。<br>ヒント：${SP[r[0]].n} × ？？？ のかけあわせ`}
  else $('zdt').innerHTML='まだ会ったことがないよ。<br>'+rateText(i);
- $('zdl').innerHTML=mine.length?'<p class="msub" style="text-align:left;margin:0 0 4px">うちの子（ひとりずつちがうよ）</p>'+mine.map(h=>`<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${h.name}</b> ${SEX(h)}<small>Lv${h.lv}・${stg(h)}</small><small>ぼうし：${h.baby?'なし（あかちゃんは哺乳瓶）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}</small><small>${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}${h.spot?'・ぶちもようあり':''}</small></div><div></div></div>`).join(''):'<div class="empty">うちにはまだいないよ</div>';
+ $('zdl').innerHTML=mine.length?'<p class="msub" style="text-align:left;margin:0 0 4px">うちの子（ひとりずつちがうよ）</p>'+mine.map(h=>`<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${nm(h)}</b> ${SEX(h)}<small>Lv${h.lv}・${stg(h)}</small><small>ぼうし：${h.baby?'なし（あかちゃんは哺乳瓶）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}</small><small>${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}${h.spot?'・ぶちもようあり':''}</small></div><div></div></div>`).join(''):'<div class="empty">うちにはまだいないよ</div>';
  $('zdl').querySelectorAll('canvas').forEach(c=>hamIcon(c,H.hams.find(h=>h.id===c.dataset.i),48));
  $('zkd').hidden=false;
 }
