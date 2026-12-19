@@ -52,6 +52,11 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #lovebar .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9ec4,#ff5c9a);transition:width .4s}
 #lovebar b{min-width:62px;text-align:right;font-size:11px}
 #lovebar.off{opacity:.55}
+#lovebar{touch-action:none;user-select:none}
+#lovebar.sw{animation:lbsw .3s ease-out}
+@keyframes lbsw{from{transform:translateY(10px);opacity:.2}}
+.lgd{display:flex;flex-direction:column;gap:2px;align-items:center}.lgd i{width:5px;height:5px;border-radius:50%;background:#ffc2d9}.lgd i.on{background:var(--pink)}.lgd span{display:none}
+#lgn{white-space:nowrap}
 #players{text-align:center;font-size:11px;color:var(--sub);font-weight:800;margin:-6px 0 -4px}
 #players[hidden]{display:none}
 #lovebar.full .lb i{animation:glow .5s infinite alternate}
@@ -243,7 +248,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
   </div>
  </header>
  <div id="players" hidden></div>
- <div id="lovebar" class="off"><span>♂♀なかよし</span><div class="lb"><i id="lg2"></i></div><b id="lgp"></b></div>
+ <div id="lovebar" class="off"><span id="lgd" class="lgd"></span><span id="lgn">🐹ハムスター</span><div class="lb"><i id="lg2"></i></div><b id="lgp"></b></div>
  <div id="bw">
   <canvas id="board"></canvas>
   <div id="combo"></div>
@@ -767,9 +772,11 @@ function hsave(){try{localStorage.setItem('pc_home',JSON.stringify(H))}catch(e){
 function coinHud(){$('cn').textContent=H.coins;$('sd').textContent=H.seeds||0;$('g1').disabled=H.coins<10;$('g10').disabled=H.coins<90;loveHud()}
 function loveHud(){
  const ok=pairOK(),lb=$('lovebar');
- $('lg2').style.width=(ok?H.gauge:0)+'%';
- $('lgp').textContent=ok?(H.gauge>=100?'ドキドキ！':(H.gauge|0)+'%'):'Lv3の♂♀で';
- lb.classList.toggle('off',!ok);lb.classList.toggle('full',ok&&H.gauge>=100);
+ const G=groups();if(!G.includes(H.gsel))H.gsel='ham';
+ $('lgn').textContent=GN[H.gsel]+(G.length>1?' ⇅':'');$('lgd').innerHTML=G.length>1?G.map(g=>`<i class="${g===H.gsel?'on':''}"></i>`).join('')+'<span>⇅</span>':'';
+ $('lg2').style.width=(ok?gv():0)+'%';
+ $('lgp').textContent=ok?(gv()>=100?'ドキドキ！':(gv()|0)+'%'):'Lv3の♂♀で';
+ lb.classList.toggle('off',!ok);lb.classList.toggle('full',ok&&gv()>=100);
 }
 function addCoins(k){if(!k)return;H.coins+=k;hsave();coinHud();try{$('coin').animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],350)}catch(e){}}
 function rollSp(min=1){const y=Math.random();{let acc=0;for(const[kd,p]of[['m1',1/200],['m2',1/300],['m3',1/250],['m4',1/250],['star',1/250],['m6',1/300],['hari',1/250],['okojo',1/250],['chin',.01],['kinka',1/150],['momo',1/75],['gold',.1]]){acc+=p;if(y<acc)return SP.findIndex(s=>s.kind===kd)}}const x=Math.random()*100;let r=x<2?5:x<10?4:x<30?3:x<60?2:1;r=Math.max(r,min);const l=SP.map((s,i)=>i).filter(i=>SP[i].r===r&&!SP[i].mix&&!SP[i].kind);return l[Math.random()*l.length|0]}
@@ -934,7 +941,15 @@ const SEX=h=>h.sex==='m'?'<span style="color:#2f6fe8">♂オス</span>':'<span s
 const BLUE='#2f6fe8',RED='#e8203f';
 /* なまえ：ハムスターは〇ハム、モモンガは〇ンガ、チンチラは〇チラ、キンカジューは〇ジュウ */
 function nm(h){const k=(SP[h.sp]||{}).kind,n=h.name||'';if(k&&!['gold','star','momo','chin','kinka'].includes(k))return n;return n+(k==='momo'?'ンガ':k==='chin'?'チラ':k==='kinka'?'ジュウ':'ハム')}
-const pairOK=()=>H.hams.some(h=>h.sex==='m'&&h.lv>=3)&&H.hams.some(h=>h.sex==='f'&&h.lv>=3);
+/* なかよしゲージは種類ごと（上下スワイプで切りかえ） */
+const GN={ham:'🐹ハムスター',chin:'🐭チンチラ',kinka:'🐒キンカジュー',momo:'🌙モモンガ',mouse:'🐁ネズミ',hari:'🦔ハリネズミ',okojo:'❄️オコジョ'};
+function grp(h){const k=(SP[h.sp]||{}).kind;return k==='chin'?'chin':k==='kinka'?'kinka':k==='momo'?'momo':/^m\d$/.test(k||'')?'mouse':k==='hari'?'hari':k==='okojo'?'okojo':'ham'}
+H.gg=H.gg||{ham:H.gauge||0};
+H.pairs=H.pairs||{};if(H.pair){for(const sx of['m','f']){const x=H.hams.find(h=>h.id===H.pair[sx]);if(x){const g=grp(x);(H.pairs[g]=H.pairs[g]||{})[sx]=x.id}}delete H.pair}
+H.gsel=H.gsel||'ham';
+function groups(){const a=['ham'];for(const k of Object.keys(GN))if(k!=='ham'&&H.hams.some(h=>grp(h)===k))a.push(k);return a}
+const pairOK=(g=H.gsel)=>H.hams.some(h=>grp(h)===g&&h.sex==='m'&&h.lv>=3)&&H.hams.some(h=>grp(h)===g&&h.sex==='f'&&h.lv>=3);
+const gv=(g=H.gsel)=>H.gg[g]||0;
 
 /* ガチャ */
 function pull(k){
@@ -955,8 +970,8 @@ function openCare(){renderCare();$('care').hidden=false}
 $('cbtn').onclick=openCare;
 function renderCare(){
  const ok=pairOK();
- $('lg').style.width=(ok?H.gauge:0)+'%';
- $('lgt').textContent=ok?`なかよし中…列を消したりごはんをあげるとたまるよ（${H.gauge|0}%）`:'Lv3以上のオスとメスがそろうと、ゲージがたまって赤ちゃんが生まれるよ';
+ $('lg').style.width=(ok?gv():0)+'%';
+ $('lgt').textContent=ok?`${GN[H.gsel]}のなかよし中…列を消したりごはんをあげるとたまるよ（${gv()|0}%）`:'Lv3以上のオスとメスがそろうと、ゲージがたまって赤ちゃんが生まれるよ';
  pairInfo();
  const L=$('hlist');
  if(!H.hams.length){L.innerHTML='<div class="empty">まだハムスターがいないよ。ガチャでむかえてね</div>';return}
@@ -974,7 +989,7 @@ $('hlist').onclick=e=>{
  if(b.dataset.a==='fav'){
   if(!h.fav&&H.hams.filter(x=>x.fav).length>=4){snd(200,.1,'square',.05);b.textContent='おきにいりは4ひきまで';return}
   h.fav=!h.fav;hsave();snd(h.fav?1200:600,.1,'sine',.12);if(h.fav)vib(15);renderCare();return}
- if(b.dataset.a==='pair'){H.pair=H.pair||{};H.pair[h.sex]=H.pair[h.sex]===h.id?null:h.id;hsave();snd(900,.08,'sine',.12);renderCare();return}
+ if(b.dataset.a==='pair'){const P=H.pairs[grp(h)]=H.pairs[grp(h)]||{};P[h.sex]=P[h.sex]===h.id?null:h.id;hsave();snd(900,.08,'sine',.12);renderCare();return}
  const act=b.dataset.a,now=Date.now();h.cd=h.cd||{};
  if(act==='ace'){H.ace=H.ace===h.id?null:h.id;H.aceC=0;hsave();aceHud();snd(900,.08,'sine',.12);renderCare();return}
  if(act==='evo'){
@@ -991,26 +1006,32 @@ $('hlist').onclick=e=>{
  h.love+=C.l||0;
  const up=C.x?gainExp(h,C.x):false;
  if(!up)snd({feed:700,treat:820,brush:1100,play:640,pet:1000}[act],.08,act==='play'?'triangle':'sine',.11);
- vib(8);if(C.g)gaugeAdd(C.g);aceHud();
+ vib(8);if(C.g)gaugeAdd(C.g,grp(h));aceHud();
  const m=mob.find(m=>m.h===h);if(m){m.hop=24;if(m.st==='sleep'){m.st='idle';m.t=40}hfx.push({x:m.hx||m.x,y:(m.hy||CH/2)-12,l:1})}
  if(act==='pet'&&m&&SP[h.sp].kind==='momo')momoFly(m);
  hsave();renderCare();
 };
-function gaugeAdd(v){
- if(!pairOK()||dokiOn||H.hams.length>=60)return;
- {const a=aceHam();H.gauge=Math.min(100,H.gauge+v*(a&&hasTr(a,'love')?1.5:1))}
+function gaugeAdd(v,g=H.gsel){
+ if(!pairOK(g)||dokiOn||H.hams.length>=60)return;
+ {const a=aceHam();H.gg[g]=Math.min(100,gv(g)+v*(a&&hasTr(a,'love')?1.5:1))}
  hsave();loveHud();if(!$('care').hidden)renderCare();
- if(H.gauge>=100)setTimeout(startDoki,700);
+ if(gv(g)>=100)setTimeout(()=>startDoki(g),700);
 }
-$('lovebar').onclick=openCare;
+{let sy=null,sw=false;const lb=$('lovebar');
+ lb.addEventListener('pointerdown',e=>{sy=e.clientY;sw=false;try{lb.setPointerCapture(e.pointerId)}catch(_){}});
+ lb.addEventListener('pointermove',e=>{if(sy==null||sw)return;const dy=e.clientY-sy;if(Math.abs(dy)>22){sw=true;gSwitch(dy<0?1:-1)}});
+ lb.addEventListener('pointerup',()=>{if(!sw&&sy!=null)openCare();sy=null});lb.addEventListener('pointercancel',()=>{sy=null});}
+function gSwitch(d){const G=groups();if(G.length<2){show('ほかの動物がくるとゲージがふえるよ',1200);return}
+ H.gsel=G[(G.indexOf(H.gsel)+d+G.length)%G.length];hsave();loveHud();const lb=$('lovebar');lb.classList.remove('sw');void lb.offsetWidth;lb.classList.add('sw');snd(700+G.indexOf(H.gsel)*80,.06,'sine',.1);vib(8);
+ if(gv()>=100&&pairOK())setTimeout(()=>startDoki(H.gsel),500)}
 
 /* ドキドキタイム */
 let dokiOn=false,dk=null;
-function startDoki(){
- if(dokiOn||!pairOK())return;dokiOn=true;
- const ms=H.hams.filter(h=>h.sex==='m'&&h.lv>=3),fs=H.hams.filter(h=>h.sex==='f'&&h.lv>=3);
- const P=H.pair||{},pm=H.hams.find(h=>h.id===P.m&&h.lv>=3),pf=H.hams.find(h=>h.id===P.f&&h.lv>=3);
- dk={m:pm||ms[Math.random()*ms.length|0],f:pf||fs[Math.random()*fs.length|0],taps:0,done:false};
+function startDoki(g=H.gsel){
+ if(dokiOn||!pairOK(g))return;dokiOn=true;
+ const ms=H.hams.filter(h=>grp(h)===g&&h.sex==='m'&&h.lv>=3),fs=H.hams.filter(h=>grp(h)===g&&h.sex==='f'&&h.lv>=3);
+ const P=H.pairs[g]||{},pm=H.hams.find(h=>h.id===P.m&&h.lv>=3),pf=H.hams.find(h=>h.id===P.f&&h.lv>=3);
+ dk={g,m:pm||ms[Math.random()*ms.length|0],f:pf||fs[Math.random()*fs.length|0],taps:0,done:false};
  hamIcon($('dkm'),dk.m,72);hamIcon($('dkf'),dk.f,72);
  $('dkt').textContent='ドキドキタイム';
  $('dkmsg').textContent=`${nm(dk.m)}♂と${nm(dk.f)}♀が見つめあってる…ハートをタップしておうえんしよう！`;
@@ -1031,7 +1052,7 @@ function dokiReveal(){
  const hy=mixOf(dk.m.sp,dk.f.sp),rare=hy!=null&&Math.random()<.6;
  const b=newHam(rare?hy:(Math.random()<.5?dk.m:dk.f).sp,true),isNew=!H.seen.includes(b.sp);if(isNew)H.seen.push(b.sp);
  b.pa=dk.m.id;b.ma=dk.f.id;b.gen=Math.max(dk.m.gen||1,dk.f.gen||1)+1;
- H.hams.push(b);H.gauge=0;hsave();spawnCage();loveHud();
+ H.hams.push(b);H.gg[dk.g||'ham']=0;hsave();spawnCage();loveHud();
  if(['momo','chin'].includes(SP[b.sp].kind))setTimeout(()=>momoCheck(b),2500);
  $('dkh').hidden=true;$('dkt').textContent=rare?'レアあかちゃん！！✨':'うまれた！';$('dkmsg').textContent='';$('dkb').style.width='100%';
  const c=document.createElement('canvas');hamIcon(c,b,96);
@@ -1043,10 +1064,10 @@ function dokiReveal(){
  [0,1,2,3,4,5].forEach(j=>setTimeout(()=>snd(523*Math.pow(1.19,j),.2,'sine',.15),j*90));vib([30,40,30,40]);
  boom(N*cs/2,N*cs/2,6);
 }
-function isPair(h){return!!(H.pair&&H.pair[h.sex]===h.id)}
+function isPair(h){const P=H.pairs[grp(h)];return!!(P&&P[h.sex]===h.id)}
 function pairInfo(){
- const P=H.pair||{},m=H.hams.find(h=>h.id===P.m),f=H.hams.find(h=>h.id===P.f);
- $('pairinfo').innerHTML=m&&f?`ペア：<b>${nm(m)}</b>♂ × <b>${nm(f)}</b>♀${mixOf(m.sp,f.sp)!=null?' ✨なにか生まれそう…':''}`:'Lv3以上の♂と♀を「ペアにする」でえらぶと、その2ひきから赤ちゃんが生まれるよ。掛け合わせでレアが出ることも！';
+ const P=H.pairs[H.gsel]||{},m=H.hams.find(h=>h.id===P.m),f=H.hams.find(h=>h.id===P.f);
+ $('pairinfo').innerHTML=m&&f?`${GN[H.gsel]}のペア：<b>${nm(m)}</b>♂ × <b>${nm(f)}</b>♀${mixOf(m.sp,f.sp)!=null?' ✨なにか生まれそう…':''}`:'Lv3以上の♂と♀を「ペアにする」でえらぶと、その2ひきから赤ちゃんが生まれるよ。掛け合わせでレアが出ることも！';
 }
 /* ずかん */
 function openZukanOld(){
@@ -1416,7 +1437,7 @@ function giveAway(kind){
  const gone=H.hams.filter(h=>byeSel.has(h.id));if(!gone.length)return;
  H.anc=H.anc||{};gone.forEach(h=>{H.anc[h.id]={id:h.id,name:h.name,sp:h.sp,sex:h.sex,pa:h.pa,ma:h.ma,gen:h.gen,lv:h.lv,gone:1}});
  H.hams=H.hams.filter(h=>!byeSel.has(h.id));
- if(H.pair)for(const k of['m','f'])if(byeSel.has(H.pair[k]))H.pair[k]=null;
+ for(const P of Object.values(H.pairs))for(const k of['m','f'])if(byeSel.has(P[k]))P[k]=null;
  if(byeSel.has(H.ace)){H.ace=null;aceHud()}
  const gain=gone.length*(kind==='f'?3:5);H.coins+=gain;hsave();coinHud();spawnCage();
  const nms=gone.slice(0,3).map(h=>nm(h)).join('、')+(gone.length>3?`たち${gone.length}ぴき`:'');
@@ -2043,7 +2064,7 @@ function goWild(h){
  const k=SP[h.sp].kind,home=k==='momo'?'森の高い木の上':k==='chin'?'アンデスの山':k==='kinka'?'あたたかい森':k==='okojo'?'雪の山':k==='hari'?'しずかな森':'ひろい草原';
  H.anc=H.anc||{};H.anc[h.id]={id:h.id,name:h.name,sp:h.sp,sex:h.sex,pa:h.pa,ma:h.ma,gen:h.gen,lv:h.lv,evo:h.evo,gone:1,wild:1};
  H.hams=H.hams.filter(x=>x!==h);
- if(H.pair)for(const s of['m','f'])if(H.pair[s]===h.id)H.pair[s]=null;
+ for(const P of Object.values(H.pairs))for(const s of['m','f'])if(P[s]===h.id)P[s]=null;
  if(H.ace===h.id){H.ace=null;aceHud()}
  H.wild=(H.wild||0)+1;H.seeds=(H.seeds||0)+10;H.coins+=50;hsave();coinHud();spawnCage();
  hamIcon($('wdc'),h,120);
@@ -2083,7 +2104,7 @@ function tutEnd(){if(tutEl)tutEl.classList.remove('tuthl');tutEl=null;$('tutbg')
 $('tutnx').onclick=()=>{tutI++;tutShow()};$('tutsk').onclick=tutEnd;$('tutb').onclick=tutStart;
 {let seen=false;try{seen=!!localStorage.getItem('pc_tut')}catch(e){}if(!seen&&!H.hams.length)setTimeout(tutStart,700)}
 spawnCage();coinHud();aceHud();
-setTimeout(()=>{if(H.gauge>=100)startDoki()},1200);
+setTimeout(()=>{const g=groups().find(g=>gv(g)>=100&&pairOK(g));if(g)startDoki(g)},1200);
 setTimeout(checkMany,1800);
 setTimeout(()=>{const d=petShort();if(d)show(d,2400)},3200);
 setTimeout(()=>maybeLetter(Math.random()<.4),5000);
