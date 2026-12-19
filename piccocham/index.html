@@ -52,6 +52,8 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #lovebar .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9ec4,#ff5c9a);transition:width .4s}
 #lovebar b{min-width:62px;text-align:right;font-size:11px}
 #lovebar.off{opacity:.55}
+#players{text-align:center;font-size:11px;color:var(--sub);font-weight:800;margin:-6px 0 -4px}
+#players[hidden]{display:none}
 #lovebar.full .lb i{animation:glow .5s infinite alternate}
 @keyframes glow{to{filter:brightness(1.35)}}
 .dk{text-align:center;background:linear-gradient(#fff,#ffe3ef)}
@@ -139,6 +141,7 @@ body.salt{filter:grayscale(1) contrast(1.1)}
    <div class="st"><span>ベスト</span><b id="bs">0</b></div>
   </div>
  </header>
+ <div id="players" hidden></div>
  <div id="lovebar" class="off"><span>♂♀なかよし</span><div class="lb"><i id="lg2"></i></div><b id="lgp"></b></div>
  <div id="bw">
   <canvas id="board"></canvas>
@@ -1645,6 +1648,9 @@ function drawKinka(g,x,y,s,col,M){
  g.restore();
 }
 
+/* あそんだ人数（GitHubのページで、スマホ1台につき1回だけ数える） */
+(()=>{const U='https://abacus.jasoncameron.dev/',K='2020sconnect-game/piccocham-players',live=location.hostname.endsWith('github.io');let first=false;try{first=live&&!localStorage.getItem('pc_counted')}catch(e){}
+fetch(U+(first?'hit/':'get/')+K).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(first)try{localStorage.setItem('pc_counted','1')}catch(e){}const el=$('players');el.textContent='これまでに '+(d.value|0).toLocaleString()+' 人があそんだよ！';el.hidden=false}).catch(()=>{})})();
 spawnCage();coinHud();aceHud();
 setTimeout(()=>{if(H.gauge>=100)startDoki()},1200);
 setTimeout(checkMany,1800);
