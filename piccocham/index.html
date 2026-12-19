@@ -59,6 +59,12 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 .newu{animation:newu .5s ease-in-out 5!important}
 @keyframes newu{50%{transform:scale(1.15);box-shadow:0 0 0 4px var(--yel),0 0 16px var(--pink)}}
 .pbub{text-align:center;font-weight:800;color:var(--pink);font-size:15px;margin-bottom:4px}
+#shr{height:44px;padding:0 18px;border-radius:22px;background:#06c755;color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 0 #04a045;margin-top:4px}
+.dys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}
+.dys div{background:#fff3f8;border-radius:10px;padding:4px 0;font-size:10px;font-weight:800;color:var(--sub)}
+.dys div b{display:block;font-size:18px}
+.dys div.ok{background:var(--pink);color:#fff}
+.dys div.now{outline:3px solid var(--yel);animation:pop .5s both}
 #hint.goal{font-weight:800;color:var(--pink)}
 #lovebar{touch-action:none;user-select:none}
 #lovebar.sw{animation:lbsw .3s ease-out}
@@ -266,6 +272,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
    <p>スコア</p><b id="fs">0</b>
    <p id="nb"></p>
    <button id="again">もう一回</button>
+   <button id="shr">📤 スコアをともだちにおくる</button>
   </div>
  </div>
  <div id="tray"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
@@ -405,6 +412,25 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
   <button id="wdok" class="mclose" style="background:#d9f5d0">いってらっしゃい👋</button>
  </div>
 </div>
+<div id="daily" class="modal" hidden>
+ <div class="mbox" style="text-align:center">
+  <h3>まいにちボーナス🎁</h3>
+  <canvas id="dyc" style="display:block;margin:0 auto"></canvas>
+  <p id="dyx" class="byetx"></p>
+  <div id="dys" class="dys"></div>
+  <p class="msub" id="dyn"></p>
+  <button id="dyok" class="mclose" style="background:var(--yel)">うけとる！</button>
+ </div>
+</div>
+<div id="shm" class="modal" hidden>
+ <div class="mbox" style="text-align:center">
+  <h3>スコアをおくる📤</h3>
+  <img id="shi" style="width:100%;border-radius:14px" alt="スコアの画像">
+  <p class="msub">画像をながおしして保存して、LINEなどでおくってね</p>
+  <div class="mrow"><button id="shc">メッセージをコピー</button></div>
+  <button class="mclose">とじる</button>
+ </div>
+</div>
 <div id="prof" class="modal" hidden>
  <div class="mbox" style="text-align:center">
   <canvas id="prc" style="display:block;margin:0 auto;cursor:pointer"></canvas>
@@ -413,6 +439,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
   <div id="prp" style="text-align:left;font-size:13px;line-height:1.7;background:#ffeef5;border-radius:12px;padding:8px 10px;margin:8px 0 0"></div>
   <div id="prx" style="text-align:left;font-size:13px;line-height:1.7;background:#fff8e6;border-radius:12px;padding:8px 10px;margin:8px 0"></div>
   <div id="prm" style="text-align:left;font-size:13px;line-height:1.7;background:#eef8ff;border-radius:12px;padding:8px 10px;margin:0 0 8px"></div>
+  <button id="prwish" hidden style="display:block;width:100%;height:46px;border-radius:14px;margin:0 0 8px;background:linear-gradient(90deg,#ffd93d,#ff9ec4);font-weight:800;font-size:15px;box-shadow:0 4px 0 #e0a000"></button>
   <div class="mrow"><button id="prfav" style="background:#ffd93d;color:var(--ink);box-shadow:0 4px 0 #e0b400"></button><button id="prtree" style="background:#d9f5d0;color:var(--ink);box-shadow:0 4px 0 #9fd98a">かけいず🌳</button></div>
   <button class="mclose">とじる</button>
  </div>
@@ -1185,6 +1212,7 @@ function checkComp(){
 $('dkok').onclick=()=>{const pr=dk?[dk.m,dk.f]:[];$('doki').hidden=true;dokiOn=false;pr.forEach((x,j)=>{if(x&&kidsOf(x.id).length>=10&&!x.wildGo){x.wildGo=1;setTimeout(()=>goWild(x),700+j*100)}});dk=null;if(!$('care').hidden)renderCare();setTimeout(checkMany,400)};
 function homeClear(n,all,a){
  if(a){addCoins(n+(all?5:0));return}
+ {const w=wishHam();if(w&&w.wish.ty==='play'){w.wish.n=(w.wish.n||0)+n;if(w.wish.n>=3)setTimeout(()=>wishDone(w),600)}}
  const ace=aceHam(),ab=ace?aceCoin(ace)*n:0;
  addCoins(n*3+Math.min(combo>1?combo:0,5)+(all?20:0)+ab);gaugeAdd(n*4);
  if(ace){
@@ -1354,9 +1382,9 @@ function cdraw(){
   drawHam(g,x,y,s,m.h,SP[m.h.sp].kind==='kinka'?m:m.st==='fly');
   if((m.cheek||0)>.03&&SP[m.h.sp].kind!=='kinka')drawCheeks(g,x,y,s,SP[m.h.sp].col,m.cheek);
   if(m.st==='groom'){const py=y+s*.08+Math.sin(frame*.5)*s*.07;g.fillStyle='#f6c9d2';g.strokeStyle='rgba(110,90,90,.4)';g.lineWidth=1;for(const sx of[-1,1]){g.beginPath();g.ellipse(x+sx*s*.13,py+(sx>0?Math.sin(frame*.5+1)*s*.03:0),s*.07,s*.06,0,0,7);g.fill();g.stroke()}}
-  if(m.talk&&frame<m.talk.u||SAY[m.st]){
+  if(m.h.wish&&m.h.wish.until>Date.now()||m.talk&&frame<m.talk.u||SAY[m.st]){
    g.font='800 10px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';
-   const t=m.talk&&frame<m.talk.u?m.talk.t:m.st==='eat'&&m.cheek>.5?'つめつめ♪':SAY[m.st],w=g.measureText(t).width+10,ly=Math.max(9,y-s*.78);
+   const t=m.h.wish&&m.h.wish.until>Date.now()&&!(m.talk&&frame<m.talk.u)?'💭'+WISH[m.h.wish.ty](m.h):m.talk&&frame<m.talk.u?m.talk.t:m.st==='eat'&&m.cheek>.5?'つめつめ♪':SAY[m.st],w=g.measureText(t).width+10,ly=Math.max(9,y-s*.78);
    g.fillStyle='#fff';g.strokeStyle='#ffc2d9';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,ly-8,w,16,8);g.fill();g.stroke();
    g.fillStyle='#c2577f';g.fillText(t,x,ly+.5);
   }
@@ -1385,7 +1413,7 @@ cg.addEventListener('click',e=>{if(cgDragged){cgDragged=false;return}
  if(!hit){openTop();return}
  hit.hop=24;hit.h.love++;hsave();if(hit.st==='sleep'){hit.st='idle';hit.t=40}
  if(SP[hit.h.sp].kind==='momo')momoFly(hit);
- hfx.push({x:hit.hx,y:hit.hy-hs(hit.h)*.6,l:1});say(hit);snd(1000,.08,'sine',.1);vib(8);
+ hfx.push({x:hit.hx,y:hit.hy-hs(hit.h)*.6,l:1});if(hit.h.wish&&hit.h.wish.ty==='pet'){wishDone(hit.h);return}say(hit);snd(1000,.08,'sine',.1);vib(8);
  setTimeout(()=>openProf(hit.h.id),280);
 });
 /* うえから見たケージ */
@@ -2094,6 +2122,7 @@ function openProf(id){
   `<br>ぼうし：${h.baby?'なし（あかちゃん）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}・${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}`+
   (!h.gone?`<br>こども：${kidsOf(h.id).length} / 10ぴき（10ぴきで野生へ🌲）`:'')+(h.pa?`<br>${h.gen||2}だいめ（パパ：${P?nm(P):'？'}・ママ：${M?nm(M):'？'}）`:'<br>ガチャからきた子だよ🎰')+(H.ace===h.id?'<br>⭐いまのエース':'');
  $('prm').innerHTML=`<b>📖 まめちしき</b><br>${MAME[h.sp]||''}`;
+ {const w=h.wish&&h.wish.until>Date.now()?h.wish:null,b=$('prwish');b.hidden=!w;if(w)b.textContent=w.ty==='food'?`💭おねがい：🎁${FOODS[h.fd]}をあげる（🪙3）`:w.ty==='pet'?'💭おねがい：上の絵をタップしてなでてね':`💭おねがい：パズルで3列けしてね（いま${w.n||0}/3）`}
  $('prfav').hidden=!!h.gone;$('prfav').textContent=h.fav?'⭐おきにいり':'☆おきにいりにする';
  $('prof').hidden=false;$('prof').querySelector('.mbox').scrollTop=0;
  cancelAnimationFrame(prRaf);
@@ -2110,7 +2139,7 @@ function openProf(id){
  };loop();
  snd(1000,.08,'sine',.1);[0,1].forEach(j=>setTimeout(()=>snd(1320+j*200,.08,'sine',.08),120+j*90));
 }
-$('prc').onclick=()=>{if(prH){if(!prH.gone){prH.love=(prH.love||0)+1;hsave()}snd(1100,.08,'sine',.1);vib(8);openProf(prH.id)}};
+$('prc').onclick=()=>{if(prH&&prH.wish&&prH.wish.ty==='pet'){wishDone(prH);return}if(prH){if(!prH.gone){prH.love=(prH.love||0)+1;hsave()}snd(1100,.08,'sine',.1);vib(8);openProf(prH.id)}};
 $('prfav').onclick=()=>{const h=prH;if(!h||h.gone)return;
  if(!h.fav&&H.hams.filter(x=>x.fav).length>=4){snd(200,.1,'square',.05);$('prfav').textContent='おきにいりは4ひきまで';return}
  h.fav=!h.fav;hsave();snd(h.fav?1200:600,.1,'sine',.12);$('prfav').textContent=h.fav?'⭐おきにいり':'☆おきにいりにする';$('prn').innerHTML=`${h.fav?'⭐':''}${nm(h)} ${SEX(h)}`;if(!$('care').hidden)renderCare()};
@@ -2219,6 +2248,79 @@ function updGoal(){
  else t=`🎯 ずかんをうめよう（${H.seen.length}/${SP.length}）`;
  el.textContent=t;el.classList.add('goal');
 }
+/* ===== 1. まいにちボーナス ===== */
+function ymd(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function maybeDaily(){
+ const now=new Date(),today=ymd(now),yd=ymd(new Date(now-864e5)),L=H.login=H.login||{};
+ if(L.last===today||!$('daily').hidden)return;
+ if(dokiOn||!$('tutbox').hidden||!$('wild').hidden){setTimeout(maybeDaily,3000);return}
+ L.streak=L.last===yd?(L.streak||0)+1:1;if(L.streak>7)L.streak=1;L.last=today;
+ const d=L.streak,big=d===7,seeds=big?10:d*2,coins=big?30:10+d*5;
+ H.seeds=(H.seeds||0)+seeds;H.coins+=coins;hsave();coinHud();
+ const h=H.hams[Math.random()*H.hams.length|0];
+ const c=$('dyc'),dd=devicePixelRatio||1,S=110;c.width=c.height=S*dd;c.style.width=c.style.height=S+'px';const g=c.getContext('2d');g.setTransform(dd,0,0,dd,0,0);
+ if(h){drawHam(g,S/2,S/2+6,S*.7,h,false);drawCheeks(g,S/2,S/2+6,S*.7,SP[h.sp].col,.8)}else{g.font='70px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🌻',S/2,S/2)}
+ $('dyx').innerHTML=h?`${nm(h)}が、ほおぶくろにいっぱいつめて<br>たねをもってきてくれたよ！`:'きょうもきてくれてありがとう！';
+ $('dys').innerHTML=[1,2,3,4,5,6,7].map(i=>`<div class="${i<d?'ok':i===d?'ok now':''}">${i}日目<b>${i===7?'🌈':i<=d?'🌻':'・'}</b></div>`).join('');
+ $('dyn').textContent=`🌻${seeds}こ と 🪙${coins}`+(big?'　＋ 🌈レアカプセル1回！':'')+`（${d}日れんぞく）`+(d<7?`　7日目は🌈レアカプセル！`:'');
+ $('dyok').onclick=()=>{$('daily').hidden=true;if(big)setTimeout(()=>freePull(4),300)};
+ $('daily').hidden=false;
+ [523,659,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.2,'sine',.13),j*110));vib([20,30,20]);
+}
+function freePull(min){
+ const sp=rollSp(min),isNew=!H.seen.includes(sp);if(isNew)H.seen.push(sp);const h=newHam(sp);H.hams.push(h);hsave();spawnCage();
+ $('gacha').hidden=false;gachaShow([{h,isNew}]);
+}
+/* ===== 2. ハムスターのおねがい ===== */
+let wishAt=Date.now()+25000;
+const WISH={food:h=>`${FOODS[h.fd]}たべたいな…`,pet:()=>'なでなでしてほしいな…',play:()=>'パズルで3列けしてみせて！'};
+function wishHam(){return H.hams.find(h=>h.wish&&h.wish.until>Date.now())}
+setInterval(()=>{
+ if(document.hidden||!H.hams.length)return;
+ H.hams.forEach(h=>{if(h.wish&&h.wish.until<=Date.now())delete h.wish});
+ if(wishHam()||Date.now()<wishAt)return;
+ const room=mob.map(m=>m.h).filter(h=>!h.baby);if(!room.length)return;
+ const h=room[Math.random()*room.length|0],ty=['food','pet','play'][Math.random()*3|0];
+ h.wish={ty,until:Date.now()+180000,n:0};wishAt=Date.now()+60000+Math.random()*60000;
+ const m=mob.find(x=>x.h===h);if(m){m.hop=24;if(m.st==='sleep'){m.st='idle';m.t=60}}
+ snd(1320,.1,'sine',.1);setTimeout(()=>snd(1568,.12,'sine',.1),120);
+},1000);
+function wishDone(h){
+ if(!h.wish)return;delete h.wish;
+ h.love=(h.love||0)+3;gaugeAdd(10,grp(h));addCoins(8);hsave();
+ const m=mob.find(x=>x.h===h);if(m){m.hop=30;say(m,'ありがと♥ だいすき！',200);for(let i=0;i<4;i++)hfx.push({x:(m.hx||m.x)+(i-1.5)*10,y:(m.hy||CH/2)-16-i*4,l:1})}
+ show(`${nm(h)}のおねがい、かなえた！🪙+8 💗`,1800);
+ [784,988,1175,1568].forEach((f,j)=>setTimeout(()=>snd(f,.16,'sine',.13),j*90));vib([20,30,20]);
+ if(!$('prof').hidden&&prH===h)openProf(h.id);
+}
+$('prwish').onclick=()=>{const h=prH;if(!h||!h.wish||h.wish.ty!=='food')return;if(H.coins<3){$('prwish').textContent='コインがたりない…';return}H.coins-=3;coinHud();wishDone(h)};
+/* ===== 4. スコアをともだちにおくる ===== */
+const GAME_URL='https://2020sconnect.github.io/game/piccocham/';
+function shareText(){return `ピッコチャムで ${score}点 とったよ！🐹 きみもあそんでみて！ ${GAME_URL}`}
+function makeShareImg(){
+ const W=720,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');
+ const bg=g.createLinearGradient(0,0,0,W);bg.addColorStop(0,'#fff6c9');bg.addColorStop(.5,'#ffffff');bg.addColorStop(1,'#ffe3ef');g.fillStyle=bg;g.fillRect(0,0,W,W);
+ g.strokeStyle='#ff5c9a';g.lineWidth=16;g.strokeRect(8,8,W-16,W-16);
+ g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#ff5c9a';g.font='800 64px "M PLUS Rounded 1c",sans-serif';g.fillText('🐹ピッコチャム',W/2,90);
+ g.fillStyle='#c2577f';g.font='800 34px "M PLUS Rounded 1c",sans-serif';g.fillText('スコア',W/2,180);
+ g.fillStyle='#5a2140';g.font='800 150px "M PLUS Rounded 1c",sans-serif';g.fillText(String(score),W/2,290);
+ g.fillStyle='#c2577f';g.font='800 30px "M PLUS Rounded 1c",sans-serif';g.fillText(`ベスト ${best}点　なかま ${H.hams.length}ひき　ずかん ${H.seen.length}/${SP.length}`,W/2,390);
+ const hs3=[...H.hams].sort((a,b)=>SP[b.sp].r-SP[a.sp].r||b.lv-a.lv).slice(0,3);
+ hs3.forEach((h,i)=>{const x=W/2+(i-(hs3.length-1)/2)*190;drawHam(g,x,520,150,h,false)});
+ if(!hs3.length){g.font='120px sans-serif';g.fillText('🌻',W/2,520)}
+ g.fillStyle='#ff5c9a';g.font='800 32px "M PLUS Rounded 1c",sans-serif';g.fillText('きみもあそんでみて！',W/2,640);
+ g.fillStyle='#c2577f';g.font='800 22px sans-serif';g.fillText(GAME_URL.replace('https://',''),W/2,682);
+ return c;
+}
+$('shr').onclick=async()=>{
+ const c=makeShareImg(),txt=shareText();snd(880,.08,'sine',.1);
+ try{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'piccocham.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}
+  if(navigator.share){await navigator.share({text:txt,url:GAME_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('shi').src=c.toDataURL('image/png');$('shm').hidden=false;
+};
+$('shc').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());$('shc').textContent='コピーしたよ！'}catch(e){$('shc').textContent='コピーできなかった…'}};
 /* はじめてのひとへ：チュートリアル */
 const TUT=[
  [null,'ようこそ！🐹','ハムスターをならべて消すパズルだよ。'],
@@ -2252,6 +2354,7 @@ setTimeout(()=>{const g=groups().find(g=>gv(g)>=100&&pairOK(g));if(g)startDoki(g
 setTimeout(checkMany,1800);
 setTimeout(()=>{const d=petShort();if(d)show(d,2400)},3200);
 setTimeout(()=>maybeLetter(Math.random()<.4),5000);
+setTimeout(maybeDaily,1700);
 }
 </script>
 </body>
