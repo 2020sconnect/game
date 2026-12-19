@@ -113,9 +113,11 @@ h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;flex:1}
 .bx p{margin:0;font-size:24px;font-weight:800;color:var(--acc)}
 .bx video{width:100%;max-height:62vh;border-radius:18px;background:#000;display:block}
 .bx button,#bseeB{border:0;border-radius:999px;min-height:52px;padding:0 28px;font-weight:800;font-size:17px;background:var(--acc);color:#fff;box-shadow:0 5px 0 #c2365a}
+.vw{position:relative;width:100%}
+.vw #bplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 [hidden]{display:none!important}
 </style>
-<div id="bonus" hidden><div class="bx"><p>🎉 ボーナス とくてん！</p><video id="bv" src="bonus.mp4" playsinline loop preload="auto"></video><button id="bclose">とじる</button></div></div>
+<div id="bonus" hidden><div class="bx"><p>🎉 ボーナス とくてん！</p><div class="vw"><video id="bv" src="bonus.mp4" playsinline webkit-playsinline loop muted preload="auto"></video><button id="bplay">▶ タップして みる</button></div><button id="bclose">とじる</button></div></div>
 <section id="stamps" hidden>
   <p class="lead">スタンプカード</p>
   <div id="sgrid"></div>
@@ -354,7 +356,9 @@ $('jk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pic
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickDir(b.dataset.d)});
 $('qa').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickAns(b)});
 $('stB').onclick=()=>view('stamps');
-function showBonus(){const v=$('bv');$('bonus').hidden=false;try{speechSynthesis.cancel()}catch(e){}v.currentTime=0;v.muted=!snd;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+function showBonus(){const v=$('bv'),b=$('bplay');$('bonus').hidden=false;try{speechSynthesis.cancel()}catch(e){}b.hidden=false;b.textContent='▶ タップして みる';try{v.muted=true;v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+$('bplay').onclick=()=>{const v=$('bv');v.muted=!snd;try{v.currentTime=0}catch(e){}const p=v.play();$('bplay').hidden=true;if(p&&p.catch)p.catch(()=>{$('bplay').hidden=false;$('bplay').textContent='もういちど タップ'})};
+$('bv').onerror=()=>{$('bplay').hidden=false;$('bplay').textContent='どうがが よみこめないよ'};
 $('bclose').onclick=()=>{$('bv').pause();$('bonus').hidden=true};
 $('bseeB').onclick=showBonus;
 addEventListener('keydown',e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(k&&phase==='dir'){e.preventDefault();pickDir(k)}});
