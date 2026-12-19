@@ -1170,7 +1170,7 @@ function cupd(){
  frame++;
  for(const m of mob){
   if(m.hop>0)m.hop--;
-  const sp=m.h.baby?.5:.8;
+  const sp=m.h.baby?.35:.5;
   if(m.st==='fly'){m.fp+=1/150;const e=m.fp<.15?0:(m.fp-.15)/.85;m.x=m.fx0+(m.fx1-m.fx0)*e;if(m.fp>=1){m.x=m.fx1;m.st='idle';m.t=50}continue}
   if(SP[m.h.sp].kind==='kinka'){kinkaTick(m);continue}
   if(m.st==='go'){
@@ -1303,6 +1303,7 @@ function openTop(){
  if(!tvOn){tvOn=true;requestAnimationFrame(tvLoop)}
 }
 function tvLoop(){if($('topv').hidden){tvOn=false;return}requestAnimationFrame(tvLoop);tvUpd();tvDraw()}
+function turnTo(m,ta,mx){const da=((ta-m.a)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;m.a+=Math.max(-mx,Math.min(mx,da));return da}
 function tvGo(m,tx,ty,next,dur){m.st='go';m.tx=tx;m.ty=ty;m.next=next;m.dur=dur}
 function tvUpd(){
  tvF++;const S=SPOT();
@@ -1310,8 +1311,8 @@ function tvUpd(){
   const sp=m.h.baby?.6:1;if(m.hop>0)m.hop--;
   if(SP[m.h.sp].kind==='kinka'){kinkaTick(m);continue}
   if(m.st==='go'){
-   const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy);m.a=Math.atan2(dy,dx);
-   if(d<3){m.st=m.next;m.t=m.dur;m.glide=false;if(m.st==='drink')m.a=0}else{const v=sp*(m.glide?3.5:1.2);m.x+=dx/d*v;m.y+=dy/d*v}
+   const dx=m.tx-m.x,dy=m.ty-m.y,d=Math.hypot(dx,dy),da=turnTo(m,Math.atan2(dy,dx),m.glide?.2:.06);
+   if(d<3){m.st=m.next;m.t=m.dur;m.glide=false;if(m.st==='drink')m.a=0}else{const v=Math.min(d,sp*(m.glide?2.6:.55)*(Math.abs(da)>1.2&&!m.glide?.25:1));m.x+=dx/d*v;m.y+=dy/d*v}
    continue;
   }
   if(--m.t<=0){
@@ -1325,12 +1326,13 @@ function tvUpd(){
    else if(r<.32)tvGo(m,S.bowl[0]+(Math.random()-.5)*40,S.bowl[1]+(Math.random()-.5)*26,'eat',120+Math.random()*100);
    else if(r<.43)tvGo(m,S.water[0]-26,S.water[1]+(Math.random()-.5)*10,'drink',100+Math.random()*80);
    else if(r<.6)tvGo(m,S.bed[0]+(Math.random()-.5)*S.bed[2]*.7,S.bed[1]+(Math.random()-.5)*S.bed[3]*.6,'sleep',220+Math.random()*260);
-   else{m.st='walk';m.t=60+Math.random()*120}
+   else{m.st='walk';m.wx=null;m.t=120+Math.random()*160}
   }
   if(m.st==='walk'){
-   m.a+=(Math.random()-.5)*.25;m.x+=Math.cos(m.a)*sp;m.y+=Math.sin(m.a)*sp;const s=16;
-   if(m.x<s||m.x>TW-s){m.a=Math.PI-m.a;m.x=Math.max(s,Math.min(TW-s,m.x))}
-   if(m.y<s||m.y>TH-s){m.a=-m.a;m.y=Math.max(s,Math.min(TH-s,m.y))}
+   const b=22;if(m.wx==null){m.wx=Math.max(b,Math.min(TW-b,m.x+(Math.random()-.5)*130));m.wy=Math.max(b,Math.min(TH-b,m.y+(Math.random()-.5)*130))}
+   const dx=m.wx-m.x,dy=m.wy-m.y,d=Math.hypot(dx,dy);
+   if(d<4){m.wx=null;m.st='sniff';m.t=50+Math.random()*90}
+   else{const da=turnTo(m,Math.atan2(dy,dx),.05),v=Math.min(d,sp*.45*(Math.abs(da)>1.2?.2:1));m.x+=Math.cos(m.a)*v;m.y+=Math.sin(m.a)*v}
   }
  }
  if(tvWh.who&&tvWh.who.st==='wheel')tvWh.rot+=.12;
@@ -1349,7 +1351,7 @@ function tvHam(x,y,a,s,h,st){
   g.restore();
   g.fillStyle='#c2577f';g.font='800 10px sans-serif';g.textAlign='center';g.fillText('z',x+s*.4,y-s*.4-(tvF/8%6));return;
  }
- const w=(st==='walk'||st==='go'||st==='wheel')?Math.sin(tvF*(st==='wheel'?.9:.35))*s*.06:0;
+ const w=st==='wheel'?Math.sin(tvF*.9)*s*.06:0;
  g.fillStyle='#f6c9d2';
  for(const[fx,fy,k]of[[.2,-.25,1],[.2,.25,-1],[-.24,-.27,-1],[-.24,.27,1]]){g.beginPath();g.arc(fx*s+w*k,fy*s,s*.065,0,7);g.fill()}
  g.fillStyle=S.col;g.beginPath();g.ellipse(-s*.06,0,s*.36,s*.29,0,0,7);g.fill();g.stroke();
@@ -1397,7 +1399,7 @@ function tvDraw(){
   if(SP[m.h.sp].kind==='kinka'){x=s/2+10+petIdx(m.h,'kinka')*s*.7;y=TH-s/2-10}
   m.dx=x;m.dy=y;
   if(m.h.evo){const gr=g.createRadialGradient(x,y,s*.15,x,y,s*.8);gr.addColorStop(0,'rgba(255,217,61,.6)');gr.addColorStop(1,'rgba(255,217,61,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,s*.8,0,7);g.fill()}
-  if(SP[m.h.sp].kind==='kinka')drawHam(g,x,y,s,m.h,m);else tvHam(x,y,a,s,m.h,m.glide?'fly':m.st);
+  {const kk=SP[m.h.sp].kind,bob=(m.st==='walk'||m.st==='go')&&!m.glide?Math.abs(Math.sin(tvF*.16+x*.05))*3:0;drawHam(g,x,y-bob,s*.85,m.h,kk==='kinka'?m:(kk==='momo'&&!!m.glide));if(m.st==='sleep'){g.fillStyle='#c2577f';g.font='800 12px sans-serif';g.textAlign='center';g.fillText('z z',x+s*.4,y-s*.5-(tvF/8%6))}}
   g.font='800 9px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=m.h.sex==='m'?BLUE:RED;g.fillText(nm(m.h),x,y+s*.55);
   if(SAY[m.st]&&m.st!=='sleep'&&tvF%180<90){
    g.font='800 10px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';
