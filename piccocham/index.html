@@ -84,6 +84,12 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
 .tn.gone{opacity:.6}
 .tn.unk{color:#b89aa8;display:flex;align-items:center;justify-content:center;min-height:64px;cursor:default;background:#f6f0f2}
 .tg{display:inline-block;background:#d9f5d0;border-radius:6px;padding:0 4px;font-size:9px;font-weight:800;color:#3a7a2a}
+.ftw{position:relative;overflow-x:auto;padding:4px 2px 8px}
+.fsv{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.fsv .lc{stroke:#ff8fb8;stroke-width:3;fill:none;stroke-linecap:round}
+.fsv .ld{stroke:#6fc86a;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ftr{display:flex;justify-content:center;gap:14px;min-width:max-content;margin:0 auto 34px;position:relative;z-index:1;padding:0 6px}
+.ftr:last-child{margin-bottom:4px}
 .fam{border-left:3px solid #9fd98a;padding-left:8px;margin:6px 0 6px 4px}
 .cpl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0}
 .cpl .hrt{font-size:18px}
@@ -373,6 +379,15 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
    <div id="zdl" style="text-align:left"></div>
    <button class="mclose">もどる</button>
   </div>
+ </div>
+</div>
+<div id="wild" class="modal" hidden>
+ <div class="mbox" style="text-align:center;background:linear-gradient(#e6f7ff,#eaffdf)">
+  <h3 id="wdt">やせいにかえるとき🌲</h3>
+  <canvas id="wdc" style="display:block;margin:0 auto"></canvas>
+  <p id="wdx" class="byetx" style="text-align:left"></p>
+  <p class="msub" id="wdg"></p>
+  <button id="wdok" class="mclose" style="background:#d9f5d0">いってらっしゃい👋</button>
  </div>
 </div>
 <div id="prof" class="modal" hidden>
@@ -1078,6 +1093,7 @@ function gainExp(h,v,quiet){
  while(h.lv<maxLv(h)&&h.exp>=h.lv+1){h.exp-=h.lv+1;h.lv++;up=true;if(h.lv>=3)h.baby=false}
  if(h.lv>=maxLv(h))h.exp=0;
  if(up){[0,1,2].forEach(j=>setTimeout(()=>snd(880*Math.pow(1.26,j),.15,'sine',.14),j*70));if(quiet)setTimeout(()=>show(nm(h)+' Lv'+h.lv+'！',1100),1600)}
+ if(h.lv>=20&&!h.wildGo){h.wildGo=1;setTimeout(()=>goWild(h),quiet?2600:900)}
  return up;
 }
 function aceHam(){return H.ace?H.hams.find(h=>h.id===H.ace):null}
@@ -1093,7 +1109,7 @@ function evolve(h){
  $('dkt').textContent='しんか！✨';
  hamIcon($('dkm'),{...h,evo:false},72);hamIcon($('dkf'),h,72);
  $('dkh').hidden=true;$('dkb').style.width='100%';$('dkres').innerHTML='';
- $('dkmsg').textContent=`${nm(h)}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
+ $('dkmsg').textContent=`${nm(h)}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって（Lv20になると、なかまのいる野生へかえっていくよ🌲）、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
  $('dkok').hidden=false;$('doki').hidden=false;
  [0,1,2,3,4,5,6].forEach(j=>setTimeout(()=>snd(523*Math.pow(1.12,j),.2,'sine',.15),j*80));vib([30,40,30,40]);
 }
@@ -1862,40 +1878,66 @@ function allKnown(){return H.hams.concat(Object.values(H.anc||{}))}
 function kidsOf(id){return allKnown().filter(h=>h.pa===id||h.ma===id)}
 function tnode(h,cls='',sz=46){
  if(!h)return'<div class="tn unk">？</div>';
- return `<div class="tn ${cls}${h.gone?' gone':''}" data-t="${h.id}"><canvas data-ti="${h.id}" data-sz="${sz}"></canvas><b>${h.fav?'⭐':''}${nm(h)}</b><br>${h.sex==='m'?'<span style="color:#2f6fe8">♂</span>':'<span style="color:#e8203f">♀</span>'}${(h.gen||1)>1?` <span class="tg">${h.gen}だいめ</span>`:''}${h.gone?'<br>おひっこし':''}</div>`;
+ return `<div class="tn ${cls}${h.gone?' gone':''}" data-t="${h.id}"><canvas data-ti="${h.id}" data-sz="${sz}"></canvas><b>${h.fav?'⭐':''}${nm(h)}</b><br>${h.sex==='m'?'<span style="color:#2f6fe8">♂</span>':'<span style="color:#e8203f">♀</span>'}${(h.gen||1)>1?` <span class="tg">${h.gen}だいめ</span>`:''}${h.gone?(h.wild?'<br>やせいへ🌲':'<br>おひっこし'):''}</div>`;
 }
 function paintTree(el){el.querySelectorAll('canvas[data-ti]').forEach(c=>{const h=hget(c.dataset.ti);if(h)hamIcon(c,h,+c.dataset.sz)})}
+/* せんでつながるかけいず */
+function layTree(rows,me){
+ const B=$('trb');
+ B.innerHTML='<div class="ftw"><svg class="fsv"></svg>'+rows.filter(r=>r.length).map(r=>`<div class="ftr">${r.map(h=>tnode(h,h.id===me?'me':'',h.id===me?64:42)).join('')}</div>`).join('')+'</div>';
+ paintTree(B);requestAnimationFrame(()=>drawTreeLines(B.querySelector('.ftw')));
+}
+function drawTreeLines(W){
+ if(!W)return;const sv=W.querySelector('.fsv'),R=W.getBoundingClientRect(),w=W.scrollWidth,hh=W.scrollHeight;
+ sv.setAttribute('width',w);sv.setAttribute('height',hh);sv.setAttribute('viewBox',`0 0 ${w} ${hh}`);
+ const box=id=>{const e=W.querySelector(`.tn[data-t="${id}"]`);if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-R.left+W.scrollLeft+r.width/2,top:r.top-R.top,bot:r.bottom-R.top}};
+ let o='';const bars=new Set;
+ W.querySelectorAll('.tn[data-t]').forEach(e=>{
+  const h=hget(e.dataset.t);if(!h)return;const c=box(h.id),P=h.pa&&box(h.pa),M=h.ma&&box(h.ma);if(!c||(!P&&!M))return;
+  const ps=[P,M].filter(Boolean),yb=Math.max(...ps.map(q=>q.bot))+7,xm=ps.reduce((a,q)=>a+q.x,0)/ps.length,ym=(yb+c.top)/2;
+  const k=(h.pa||'')+'|'+(h.ma||'');
+  if(!bars.has(k)){bars.add(k);
+   ps.forEach(q=>o+=`<path d="M${q.x} ${q.bot}V${yb}" class="lc"/>`);
+   if(ps.length===2){o+=`<path d="M${P.x} ${yb}H${M.x}" class="lc"/><text x="${xm}" y="${yb+4}" text-anchor="middle" font-size="12">💗</text>`}}
+  o+=`<path d="M${xm} ${yb+(ps.length===2?6:0)}V${ym}H${c.x}V${c.top}" class="ld"/>`;
+ });
+ sv.innerHTML=o;
+}
+function sortRows(rows){
+ const pos={};
+ rows.forEach((r,ri)=>{
+  if(ri>0)r.sort((a,b)=>key(a)-key(b));
+  r.forEach((h,i)=>pos[h.id]=(i+.5)/r.length);
+ });
+ function key(h){const v=[h.pa,h.ma].filter(x=>pos[x]!=null).map(x=>pos[x]);return v.length?v.reduce((a,b)=>a+b)/v.length:2}
+ return rows;
+}
 function openTree(id){
  const h=hget(id);if(!h){openFamily();return}
- const P=hget(h.pa),M=hget(h.ma),kids=kidsOf(h.id),gk=kids.flatMap(k=>kidsOf(k.id)).filter((v,i,a)=>a.indexOf(v)===i);
- let o='';
- if(h.pa){
-  {const gp=[P&&P.pa,P&&P.ma,M&&M.pa,M&&M.ma];if(gp.some(Boolean))o+=`<div class="trl">おじいちゃん・おばあちゃん</div><div class="trr">${gp.map(i=>i?tnode(hget(i)):'<div class="tn unk">🎰</div>').join('')}</div><div class="trv"></div>`;}
-  o+=`<div class="trl">パパ・ママ</div><div class="trr">${tnode(P)}<div class="hrt" style="align-self:center;font-size:18px">💗</div>${tnode(M)}</div><div class="trv"></div>`;
- }else o+=`<div class="trl">${h.baby||(h.gen||1)>1?'パパ・ママのきろくがないよ':'ガチャからきた子だよ🎰'}</div>`;
- o+=`<div class="trr">${tnode(h,'me',72)}</div>`;
- if(kids.length)o+=`<div class="trv"></div><div class="trl">こども ${kids.length}ぴき</div><div class="trr">${kids.slice(0,16).map(k=>tnode(k)).join('')}</div>`;
- else o+=`<div class="trl" style="margin-top:8px">まだこどもはいないよ</div>`;
- if(gk.length)o+=`<div class="trv"></div><div class="trl">まご ${gk.length}ぴき</div><div class="trr">${gk.slice(0,16).map(k=>tnode(k)).join('')}</div>`;
- $('trt').textContent=nm(h)+'のかけいず🌳';const B=$('trb');B.innerHTML=o;paintTree(B);
+ const P=hget(h.pa),M=hget(h.ma),uniq=a=>a.filter((v,i)=>v&&a.indexOf(v)===i);
+ const gp=uniq([P&&hget(P.pa),P&&hget(P.ma),M&&hget(M.pa),M&&hget(M.ma)]);
+ const kids=kidsOf(h.id),mates=uniq(kids.map(k=>hget(k.pa===h.id?k.ma:k.pa))).filter(x=>x!==h);
+ const gk=uniq(kids.flatMap(k=>kidsOf(k.id))),kmates=uniq(gk.map(g=>[g.pa,g.ma].map(hget).find(x=>x&&!kids.includes(x)))).filter(x=>!kids.includes(x));
+ const top=[];if(gp.length)top.push(gp);if(P||M)top.push(uniq([P,M]));
+ const me=[h,...mates];
+ const rows=sortRows([...top,me,uniq([...kids,...kmates.filter(x=>!gp.includes(x)&&x!==P&&x!==M)]),gk]);
+ $('trt').textContent=nm(h)+'のかけいず🌳';
+ layTree(rows,h.id);
+ const n=document.createElement('p');n.className='msub';n.style.margin='6px 0 0';
+ n.textContent=(h.pa?'':'ガチャからきた子だよ🎰　')+(kids.length?`こども${kids.length}ぴき`:'まだこどもはいないよ')+(gk.length?`・まご${gk.length}ぴき`:'');
+ $('trb').append(n);
  $('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;snd(880,.06,'sine',.1);
 }
 function openFamily(){
- const all=allKnown(),pairs={};
- all.forEach(h=>{if(h.pa&&h.ma){const k=h.pa+'|'+h.ma;(pairs[k]=pairs[k]||[]).push(h)}});
- const done=new Set;
- const fam=(k,d)=>{
-  if(done.has(k)||d>12)return'';done.add(k);const[pa,ma]=k.split('|'),kids=pairs[k];
-  let o=`<div class="fam"><div class="cpl">${tnode(hget(pa),'',40)}<span class="hrt">💗</span>${tnode(hget(ma),'',40)}</div><div class="kids">${kids.map(c=>tnode(c,'',40)).join('')}</div>`;
-  kids.forEach(c=>Object.keys(pairs).filter(q=>q.split('|').includes(c.id)).forEach(q=>o+=fam(q,d+1)));
-  return o+'</div>';
- };
- const roots=Object.keys(pairs).filter(k=>k.split('|').every(id=>{const p=hget(id);return!p||!p.pa}));
- let o=roots.map(k=>fam(k,0)).join('')+Object.keys(pairs).map(k=>fam(k,0)).join('');
- const maxG=Math.max(1,...all.map(h=>h.gen||1));
+ const all=allKnown(),inFam=all.filter(h=>h.pa||kidsOf(h.id).length);
  $('trt').textContent='いちぞくのかけいず🌳';
- $('trb').innerHTML=o?`<p class="msub" style="margin:0 0 6px">いちばん新しいのは <b>${maxG}だいめ</b>！ハムスターをタップすると、その子のかけいずが見られるよ</p>`+o:'<div class="empty">Lv3のオスとメスをなかよくさせて、あかちゃんが生まれると、ここにかけいずができていくよ🌳</div>';
- paintTree($('trb'));$('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;
+ if(!inFam.length){$('trb').innerHTML='<div class="empty">Lv3のオスとメスをなかよくさせて、あかちゃんが生まれると、ここにかけいずができていくよ🌳</div>';$('tree').hidden=false;return}
+ const G=Math.max(...inFam.map(h=>h.gen||1)),rows=[];
+ for(let g=1;g<=G;g++)rows.push(inFam.filter(h=>(h.gen||1)===g));
+ const r0=[];rows[0].forEach(h=>{if(r0.includes(h))return;r0.push(h);kidsOf(h.id).forEach(k=>{const o=hget(k.pa===h.id?k.ma:k.pa);if(o&&(o.gen||1)===1&&!r0.includes(o)&&rows[0].includes(o))r0.push(o)})});rows[0]=r0;
+ sortRows(rows);layTree(rows,null);
+ $('trb').insertAdjacentHTML('afterbegin',`<p class="msub" style="margin:0 0 6px">いちばん新しいのは <b>${G}だいめ</b>！よこにスクロールできるよ。タップするとくわしく見られるよ</p>`);
+ $('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;
 }
 $('trb').onclick=e=>{const n=e.target.closest('.tn[data-t]');if(n)openProf(n.dataset.t)};
 $('trall').onclick=openFamily;$('tbtn').onclick=openFamily;
@@ -1993,6 +2035,26 @@ function gachaEnd(){
 $('gskip').onclick=()=>{if(!gq)return;gq.tm.forEach(clearTimeout);gq.tm=[];const shown=$('gres').children.length;gq.res.slice(shown).forEach((o,j)=>gAddCard(o,shown+j,true));snd(900,.1,'sine',.12);gachaEnd()};
 $('gacha').querySelector('.mclose').addEventListener('click',()=>{if(gq)$('gskip').onclick()});
 $('gacha').addEventListener('click',e=>{if(e.target===$('gacha')&&gq)$('gskip').onclick()});
+/* Lv20になったら野生に帰す */
+let wildQ=[];
+function goWild(h){
+ if(!H.hams.includes(h))return;
+ if(!$('wild').hidden||dokiOn){wildQ.push(h);return}
+ document.querySelectorAll('.modal').forEach(m=>{if(m.id!=='doki')m.hidden=true});
+ const k=SP[h.sp].kind,home=k==='momo'?'森の高い木の上':k==='chin'?'アンデスの山':k==='kinka'?'あたたかい森':k==='okojo'?'雪の山':k==='hari'?'しずかな森':'ひろい草原';
+ H.anc=H.anc||{};H.anc[h.id]={id:h.id,name:h.name,sp:h.sp,sex:h.sex,pa:h.pa,ma:h.ma,gen:h.gen,lv:h.lv,evo:h.evo,gone:1,wild:1};
+ H.hams=H.hams.filter(x=>x!==h);
+ if(H.pair)for(const s of['m','f'])if(H.pair[s]===h.id)H.pair[s]=null;
+ if(H.ace===h.id){H.ace=null;aceHud()}
+ H.wild=(H.wild||0)+1;H.seeds=(H.seeds||0)+10;H.coins+=50;hsave();coinHud();spawnCage();
+ hamIcon($('wdc'),h,120);
+ $('wdt').textContent=nm(h)+'、Lv20！🌲';
+ $('wdx').innerHTML=`${nm(h)}は、Lv20のりっぱなおとなになったよ。<br>そろそろ、${home}にいるなかまのところへ帰るときがきたみたい。<br>「いままでありがとう！」${h.fav?'<br>⭐おきにいりの子だったね。ずっとかけいずにのこるよ。':''}`;
+ $('wdg').textContent=`おれいに🪙50と🌻10こをもらったよ（やせいにかえした子：${H.wild}ひき）`;
+ $('wild').hidden=false;
+ [523,659,784,1047,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.3,'sine',.13),j*200));vib([30,60,30]);
+}
+$('wdok').addEventListener('click',()=>{const n=wildQ.shift();if(n)setTimeout(()=>goWild(n),500);if(!$('care').hidden)renderCare()});
 /* はじめてのひとへ：チュートリアル */
 const TUT=[
  [null,'ようこそ！🐹','ハムスターをならべて消すパズルだよ。'],
