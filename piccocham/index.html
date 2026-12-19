@@ -1070,7 +1070,7 @@ function checkComp(){
  show('ずかんコンプ！🪙100ゲット🎉',2600);
  boom(N*cs/2,N*cs/2,8);[0,1,2,3,4,5,6,7].forEach(j=>setTimeout(()=>snd(523*Math.pow(1.12,j),.2,'sine',.15),j*80));
 }
-$('dkok').onclick=()=>{$('doki').hidden=true;dokiOn=false;dk=null;if(!$('care').hidden)renderCare();setTimeout(checkMany,400)};
+$('dkok').onclick=()=>{const pr=dk?[dk.m,dk.f]:[];$('doki').hidden=true;dokiOn=false;pr.forEach((x,j)=>{if(x&&kidsOf(x.id).length>=10&&!x.wildGo){x.wildGo=1;setTimeout(()=>goWild(x),700+j*100)}});dk=null;if(!$('care').hidden)renderCare();setTimeout(checkMany,400)};
 function homeClear(n,all,a){
  if(a){addCoins(n+(all?5:0));return}
  const ace=aceHam(),ab=ace?aceCoin(ace)*n:0;
@@ -1093,7 +1093,6 @@ function gainExp(h,v,quiet){
  while(h.lv<maxLv(h)&&h.exp>=h.lv+1){h.exp-=h.lv+1;h.lv++;up=true;if(h.lv>=3)h.baby=false}
  if(h.lv>=maxLv(h))h.exp=0;
  if(up){[0,1,2].forEach(j=>setTimeout(()=>snd(880*Math.pow(1.26,j),.15,'sine',.14),j*70));if(quiet)setTimeout(()=>show(nm(h)+' Lv'+h.lv+'！',1100),1600)}
- if(h.lv>=20&&!h.wildGo){h.wildGo=1;setTimeout(()=>goWild(h),quiet?2600:900)}
  return up;
 }
 function aceHam(){return H.ace?H.hams.find(h=>h.id===H.ace):null}
@@ -1109,7 +1108,7 @@ function evolve(h){
  $('dkt').textContent='しんか！✨';
  hamIcon($('dkm'),{...h,evo:false},72);hamIcon($('dkf'),h,72);
  $('dkh').hidden=true;$('dkb').style.width='100%';$('dkres').innerHTML='';
- $('dkmsg').textContent=`${nm(h)}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって（Lv20になると、なかまのいる野生へかえっていくよ🌲）、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
+ $('dkmsg').textContent=`${nm(h)}がスーパー${SP[h.sp].n}にしんかした！ 最大Lvが20になって、エースにするとコインがさらにふえて、たねも早くもってくるよ`;
  $('dkok').hidden=false;$('doki').hidden=false;
  [0,1,2,3,4,5,6].forEach(j=>setTimeout(()=>snd(523*Math.pow(1.12,j),.2,'sine',.15),j*80));vib([30,40,30,40]);
 }
@@ -1951,7 +1950,7 @@ function openProf(id){
  $('prs').innerHTML=`${h.evo?'スーパー':''}${S.n}　${rchip(S.r)} <span style="color:#e0a000">${'★'.repeat(S.r)}</span>`;
  $('prx').innerHTML=`<b>特性：${T[1]}</b><br>${T[2]}<br>`+(h.gone?'いまは新しいおうちでくらしているよ🏠':`Lv${h.lv}/${maxLv(h)}・${stg(h)}・なかよし${'♥'.repeat(Math.min(5,1+((h.love||0)/5|0)))}`)+
   `<br>ぼうし：${h.baby?'なし（あかちゃん）':h.hat>=0?HATN[h.hat]:'なし'}・かお：${FACEN[h.face||0]}・${h.sz<.92?'ちいさめ':h.sz>1.08?'おおきめ':'ふつうサイズ'}`+
-  (h.pa?`<br>${h.gen||2}だいめ（パパ：${P?nm(P):'？'}・ママ：${M?nm(M):'？'}）`:'<br>ガチャからきた子だよ🎰')+(H.ace===h.id?'<br>⭐いまのエース':'');
+  (!h.gone?`<br>こども：${kidsOf(h.id).length} / 10ぴき（10ぴきで野生へ🌲）`:'')+(h.pa?`<br>${h.gen||2}だいめ（パパ：${P?nm(P):'？'}・ママ：${M?nm(M):'？'}）`:'<br>ガチャからきた子だよ🎰')+(H.ace===h.id?'<br>⭐いまのエース':'');
  $('prm').innerHTML=`<b>📖 まめちしき</b><br>${MAME[h.sp]||''}`;
  $('prfav').hidden=!!h.gone;$('prfav').textContent=h.fav?'⭐おきにいり':'☆おきにいりにする';
  $('prof').hidden=false;$('prof').querySelector('.mbox').scrollTop=0;
@@ -2048,8 +2047,8 @@ function goWild(h){
  if(H.ace===h.id){H.ace=null;aceHud()}
  H.wild=(H.wild||0)+1;H.seeds=(H.seeds||0)+10;H.coins+=50;hsave();coinHud();spawnCage();
  hamIcon($('wdc'),h,120);
- $('wdt').textContent=nm(h)+'、Lv20！🌲';
- $('wdx').innerHTML=`${nm(h)}は、Lv20のりっぱなおとなになったよ。<br>そろそろ、${home}にいるなかまのところへ帰るときがきたみたい。<br>「いままでありがとう！」${h.fav?'<br>⭐おきにいりの子だったね。ずっとかけいずにのこるよ。':''}`;
+ $('wdt').textContent=nm(h)+'、こども10ぴき！🌲';
+ $('wdx').innerHTML=`${nm(h)}は、こどもを10ぴきも育てた、りっぱな${h.sex==='m'?'パパ':'ママ'}になったよ。<br>そろそろ、${home}にいるなかまのところへ帰るときがきたみたい。<br>「いままでありがとう！」${h.fav?'<br>⭐おきにいりの子だったね。ずっとかけいずにのこるよ。':''}`;
  $('wdg').textContent=`おれいに🪙50と🌻10こをもらったよ（やせいにかえした子：${H.wild}ひき）`;
  $('wild').hidden=false;
  [523,659,784,1047,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.3,'sine',.13),j*200));vib([30,60,30]);
