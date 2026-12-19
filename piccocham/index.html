@@ -1022,7 +1022,7 @@ function gaugeAdd(v,g=H.gsel){
  lb.addEventListener('pointermove',e=>{if(sy==null||sw)return;const dy=e.clientY-sy;if(Math.abs(dy)>22){sw=true;gSwitch(dy<0?1:-1)}});
  lb.addEventListener('pointerup',()=>{if(!sw&&sy!=null)openCare();sy=null});lb.addEventListener('pointercancel',()=>{sy=null});}
 function gSwitch(d){const G=groups();if(G.length<2){show('ほかの動物がくるとゲージがふえるよ',1200);return}
- H.gsel=G[(G.indexOf(H.gsel)+d+G.length)%G.length];hsave();loveHud();const lb=$('lovebar');lb.classList.remove('sw');void lb.offsetWidth;lb.classList.add('sw');snd(700+G.indexOf(H.gsel)*80,.06,'sine',.1);vib(8);
+ H.gsel=G[(G.indexOf(H.gsel)+d+G.length)%G.length];hsave();loveHud();spawnCage();if(!$('topv').hidden)openTop();const lb=$('lovebar');lb.classList.remove('sw');void lb.offsetWidth;lb.classList.add('sw');snd(700+G.indexOf(H.gsel)*80,.06,'sine',.1);vib(8);
  if(gv()>=100&&pairOK())setTimeout(()=>startDoki(H.gsel),500)}
 
 /* ドキドキタイム */
@@ -1152,7 +1152,7 @@ function csize(){
 }
 new ResizeObserver(csize).observe(cg);
 function spawnCage(){
- const list=[...H.hams].sort((a,b)=>b.love-a.love).slice(0,12);
+ const list=H.hams.filter(h=>grp(h)===H.gsel).sort((a,b)=>b.love-a.love).slice(0,12);
  mob=list.map(h=>mob.find(m=>m.h.id===h.id)||{h,x:BX()+20+Math.random()*Math.max(10,maxX()-BX()-20),dir:Math.random()<.5?-1:1,st:'idle',t:30+Math.random()*60,hop:0});
  for(const o of[wh,wt,bw])if(o.who&&!mob.includes(o.who))o.who=null;
 }
@@ -1228,9 +1228,11 @@ function cdraw(){
  g.strokeStyle='#ff5c9a';g.lineWidth=3;g.beginPath();g.arc(X,Y,R,0,7);g.stroke();
  g.fillStyle='#ff5c9a';g.beginPath();g.arc(X,Y,3,0,7);g.fill();
  g.lineCap='butt';drawItems(g);
+ {const G=groups(),t=GN[H.gsel]+'のへや'+(G.length>1?'  ◀ ▶':'');g.font='800 11px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';
+  const w=g.measureText(t).width+14,x=(BX()+maxX())/2;g.fillStyle='rgba(255,255,255,.85)';g.strokeStyle='#ffc2d9';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,4,w,18,9);g.fill();g.stroke();g.fillStyle='#c2577f';g.fillText(t,x,13.5)}
  if(!mob.length){
   g.fillStyle='#c2577f';g.font='800 12px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';
-  g.fillText('ガチャでハムスターをむかえよう',(CW-R*2-16)/2,CH/2-6);
+  g.fillText(GN[H.gsel].replace(/^\S+?(?=[ァ-ヶ])/,'')+'がまだいないよ',(CW-R*2-16)/2,CH/2-6);
  }
  for(const m of [...mob].sort((a,b)=>hs(a.h)-hs(b.h))){
   const s=Math.min(hs(m.h),CH*(m.h.baby?.45:.8));let x,y;
@@ -1289,7 +1291,7 @@ function tvSize(){TW=tv.parentElement.clientWidth-28;TH=Math.round(Math.min(inne
 const SPOT=()=>({wheel:[TW*.72,TH*.24,Math.min(TW,TH)*.19],bed:[TW*.24,TH*.2,TW*.32,TH*.2],bowl:[TW*.27,TH*.8],water:[TW-14,TH*.74]});
 function openTop(){
  $('topv').hidden=false;tvSize();tvWh.who=null;
- tvm=H.hams.slice(0,40).map(h=>({h,x:TW*(.15+Math.random()*.7),y:TH*(.42+Math.random()*.3),a:Math.random()*6.28,st:'walk',t:40+Math.random()*100,hop:0}));
+ tvm=H.hams.filter(h=>grp(h)===H.gsel).slice(0,40).map(h=>({h,x:TW*(.15+Math.random()*.7),y:TH*(.42+Math.random()*.3),a:Math.random()*6.28,st:'walk',t:40+Math.random()*100,hop:0}));
  if(!tvOn){tvOn=true;requestAnimationFrame(tvLoop)}
 }
 function tvLoop(){if($('topv').hidden){tvOn=false;return}requestAnimationFrame(tvLoop);tvUpd();tvDraw()}
@@ -1598,9 +1600,9 @@ function sx(f){const L=BX()+26,R=maxX()-6;return L+(R-L)*f}
 function chinX(i){return sx(ipx('chinhouse'+i))}
 function tpos(id){H.tp=H.tp||{};if(H.tp[id])return H.tp[id];const D={bwhouse:[.2,.42],house:[.7,.58],tunnel:[.44,.46],pot:[.1,.52],chew:[.56,.9]};if(D[id])return D[id];const i=+id.replace(/\D/g,'');return id.startsWith('hammock')?[.25+.17*(i%4),.1+.1*Math.floor(i/4)]:[.25+.22*(i%3),.68+.12*Math.floor(i/3)]}
 function itemIds(){
- const I=H.items||{},a=['bwhouse','house','tunnel','pot','chew'].filter(k=>I[k]);
- for(let i=0;i<pc('chinhouse');i++)a.push('chinhouse'+i);
- for(let i=0;i<pc('hammock');i++)a.push('hammock'+i);
+ const I=H.items||{},R=H.gsel,a=['bwhouse','house','tunnel','pot','chew'].filter(k=>I[k]&&(k!=='bwhouse'||R==='mouse'));
+ if(R==='chin')for(let i=0;i<pc('chinhouse');i++)a.push('chinhouse'+i);
+ if(R==='momo')for(let i=0;i<pc('hammock');i++)a.push('hammock'+i);
  return a;
 }
 const IW={bwhouse:54,house:48,tunnel:54,pot:24,chew:32,chinhouse:62,hammock:66};
@@ -1668,7 +1670,10 @@ cg.addEventListener('pointermove',e=>{
  const L=BX()+26,R=maxX()-6;H.ip=H.ip||{};H.ip[cgDrag.id]=Math.max(0,Math.min(1,(px-L)/(R-L)));
 });
 const cgEnd=()=>{if(!cgDrag)return;if(cgDrag.moved){cgDragged=true;hsave();snd(700,.06,'triangle',.08);setTimeout(()=>cgDragged=false,400)}cgDrag=null};
-cg.addEventListener('pointerup',cgEnd);cg.addEventListener('pointercancel',cgEnd);
+cg.addEventListener('pointerup',cgEnd);
+{let sx0=null,sy0=null;cg.addEventListener('pointerdown',e=>{sx0=e.clientX;sy0=e.clientY},true);
+ cg.addEventListener('pointerup',e=>{if(sx0==null)return;const dx=e.clientX-sx0,dy=e.clientY-sy0;sx0=null;
+  if(!cgDragged&&!(cgDrag&&cgDrag.moved)&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){cgDragged=true;setTimeout(()=>cgDragged=false,400);gSwitch(dx<0?1:-1)}},true);}cg.addEventListener('pointercancel',cgEnd);
 /* うえから：家具をどこでもドラッグ */
 tv.addEventListener('pointerdown',e=>{
  const r=tv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,m=Math.min(TW,TH);
