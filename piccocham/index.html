@@ -89,6 +89,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
 .tn.gone{opacity:.6}
 .tn.unk{color:#b89aa8;display:flex;align-items:center;justify-content:center;min-height:64px;cursor:default;background:#f6f0f2}
 .tg{display:inline-block;background:#d9f5d0;border-radius:6px;padding:0 4px;font-size:9px;font-weight:800;color:#3a7a2a}
+.ftab{display:flex;gap:4px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px}.ftab button{flex:none;height:30px;padding:0 10px;border-radius:15px;background:var(--pk2);font-weight:800;font-size:12px}.ftab button.on{background:var(--pink);color:#fff}
 .ftw{position:relative;overflow-x:auto;padding:4px 2px 8px}
 .fsv{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .fsv .lc{stroke:#ff8fb8;stroke-width:3;fill:none;stroke-linecap:round}
@@ -1938,7 +1939,7 @@ function sortRows(rows){
  return rows;
 }
 function openTree(id){
- const h=hget(id);if(!h){openFamily();return}
+ const h=hget(id);if(!h){openFamily();return}famG=grp(h);
  const P=hget(h.pa),M=hget(h.ma),uniq=a=>a.filter((v,i)=>v&&a.indexOf(v)===i);
  const gp=uniq([P&&hget(P.pa),P&&hget(P.ma),M&&hget(M.pa),M&&hget(M.ma)]);
  const kids=kidsOf(h.id),mates=uniq(kids.map(k=>hget(k.pa===h.id?k.ma:k.pa))).filter(x=>x!==h);
@@ -1953,19 +1954,23 @@ function openTree(id){
  $('trb').append(n);
  $('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;snd(880,.06,'sine',.1);
 }
-function openFamily(){
- const all=allKnown(),inFam=all.filter(h=>h.pa||kidsOf(h.id).length);
- $('trt').textContent='いちぞくのかけいず🌳';
- if(!inFam.length){$('trb').innerHTML='<div class="empty">Lv3のオスとメスをなかよくさせて、あかちゃんが生まれると、ここにかけいずができていくよ🌳</div>';$('tree').hidden=false;return}
+let famG=null;
+function openFamily(g){
+ g=g||famG||H.gsel;famG=g;
+ const all=allKnown(),fam0=all.filter(h=>h.pa||kidsOf(h.id).length),inFam=fam0.filter(h=>grp(h)===g);
+ const GS=Object.keys(GN).filter(k=>k==='ham'||k===g||all.some(h=>grp(h)===k));
+ const tabs=`<div class="ftab">${GS.map(k=>`<button data-fg="${k}" class="${k===g?'on':''}">${GN[k]}${fam0.some(h=>grp(h)===k)?'':''}</button>`).join('')}</div>`;
+ $('trt').textContent=GN[g].replace(/^\S+?(?=[ァ-ヶ])/,'')+'のかけいず🌳';
+ if(!inFam.length){$('trb').innerHTML=tabs+'<div class="empty">'+GN[g].replace(/^\S+?(?=[ァ-ヶ])/,'')+'のLv3のオスとメスをなかよくさせて、あかちゃんが生まれると、ここにかけいずができていくよ🌳</div>';$('tree').hidden=false;return}
  const G=Math.max(...inFam.map(h=>h.gen||1)),rows=[];
  for(let g=1;g<=G;g++)rows.push(inFam.filter(h=>(h.gen||1)===g));
  const r0=[];rows[0].forEach(h=>{if(r0.includes(h))return;r0.push(h);kidsOf(h.id).forEach(k=>{const o=hget(k.pa===h.id?k.ma:k.pa);if(o&&(o.gen||1)===1&&!r0.includes(o)&&rows[0].includes(o))r0.push(o)})});rows[0]=r0;
  sortRows(rows);layTree(rows,null);
- $('trb').insertAdjacentHTML('afterbegin',`<p class="msub" style="margin:0 0 6px">いちばん新しいのは <b>${G}だいめ</b>！よこにスクロールできるよ。タップするとくわしく見られるよ</p>`);
+ $('trb').insertAdjacentHTML('afterbegin',tabs+`<p class="msub" style="margin:0 0 6px">いちばん新しいのは <b>${G}だいめ</b>！よこにスクロールできるよ。タップするとくわしく見られるよ</p>`);
  $('tree').hidden=false;$('tree').querySelector('.mbox').scrollTop=0;
 }
-$('trb').onclick=e=>{const n=e.target.closest('.tn[data-t]');if(n)openProf(n.dataset.t)};
-$('trall').onclick=openFamily;$('tbtn').onclick=openFamily;
+$('trb').onclick=e=>{const fb=e.target.closest('[data-fg]');if(fb){famG=fb.dataset.fg;snd(800,.05,'sine',.1);openFamily(famG);return}const n=e.target.closest('.tn[data-t]');if(n)openProf(n.dataset.t)};
+$('trall').onclick=()=>openFamily();$('tbtn').onclick=()=>{famG=null;openFamily()};
 $('zdl').onclick=e=>{const b=e.target.closest('[data-tree]');if(b){openTree(b.dataset.tree);return}const cv=e.target.closest('canvas[data-i]');if(cv)openProf(cv.dataset.i)};
 /* タッチした動物を大きくして説明 */
 let prH=null,prRaf=0;
