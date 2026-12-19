@@ -116,7 +116,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
           <button data-go="tXp" class="gR"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#ffd23f" stroke="#2b2140" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#2b2140" font-family="sans-serif">XP</text></svg>けいけんち</button>
           <button data-go="tNibo" style="background:#7fd0ff"><svg viewBox="0 0 48 48"><path d="M6 24c8-10 22-12 32-4l6-6v20l-6-6c-10 8-24 6-32-4z" fill="#c9d6e3" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="22" r="2.5" fill="#2b2140"/></svg>にぼし</button>
         </div>
-        <button data-go="tShop" style="min-height:52px;background:linear-gradient(#d6ffd6,#4cd98a);border-radius:18px">🛒 どうぐや<small style="display:block;font-size:12px;font-weight:500">キャッツアイ・バトルアイテム</small></button>
+        <button data-go="tShop" style="min-height:52px;background:linear-gradient(#d6ffd6,#4cd98a);border-radius:18px">🛒 どうぐや<small style="display:block;font-size:12px;font-weight:500">ほしのかけら・バトルアイテム</small></button>
         <button id="codeBtn" data-go="tCode" style="min-height:52px;background:#fff;border-radius:18px"><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px;margin-right:6px"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ff5d8f" stroke="#2b2140" stroke-width="2"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff8fb8" stroke="#2b2140" stroke-width="2"/><path d="M12 6v15" stroke="#ffcf33" stroke-width="3"/><path d="M12 6c-2-4-7-3-5 0M12 6c2-4 7-3 5 0" fill="none" stroke="#2b2140" stroke-width="2"/></svg>プレゼントコード</button>
       </div>
     </div>
@@ -132,7 +132,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
     </div>
     <div id="tTrain" class="panel tab" hidden>
       <div class="backbar"><button class="bk">もどる</button><h2>パワーアップ</h2></div>
-      <p>けいけんちでレベルアップ。レベルが上がると体力とこうげき力がアップ！ ガチャでかぶってもレベル+1。Lv30より上は、キャッツアイでレベル上限をのばせる（最大Lv50）。Lv30で第4けいたいにしんかできる！ <b id="eyeN"></b></p>
+      <p>けいけんちでレベルアップ。レベルが上がると体力とこうげき力がアップ！ ガチャでかぶってもレベル+1。Lv30より上は、ほしのかけらでレベル上限を10ずつのばせる（最大Lv100）。Lv30で第4けいたいにしんかできる！ <b id="eyeN"></b></p>
       <div id="train" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
     <div id="tGacha" class="panel tab" hidden>
@@ -144,6 +144,10 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
       #ban button[data-b="2"][aria-pressed=true]{background:linear-gradient(90deg,#4cd98a,#4cc3ff);color:#fff}
       #ban button[data-b="5"][aria-pressed=true]{background:linear-gradient(90deg,#ff8fc7,#c98a5a);color:#fff}
       #ban button[data-b="6"][aria-pressed=true]{background:linear-gradient(90deg,#1f6fb2,#2ec4b6);color:#fff}
+      #ban button[data-b="7"][aria-pressed=true]{background:linear-gradient(90deg,#3a1a5a,#b86bff);color:#fff}
+      #ban button[data-b="8"][aria-pressed=true]{background:linear-gradient(90deg,#5a8a3a,#c98a5a);color:#fff}
+      #ban button[data-b="9"][aria-pressed=true]{background:linear-gradient(90deg,#e63946,#3a6fd8);color:#fff}
+      #banC .card.nohave{opacity:.85}
       #ban button[data-b="1"][aria-pressed=true]{background:linear-gradient(90deg,#ff5d8f,#ffa800);color:#fff}
       #mach{width:min(240px,70%);margin:0 auto;display:block}
       #gBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -165,8 +169,9 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
         <rect x="70" y="195" width="60" height="16" rx="6" fill="#2b2140"/>
         <path d="M30 18 l10 -14 l10 14 M150 18 l10 -14 l10 14" fill="#ffb347" stroke="#2b2140" stroke-width="4" stroke-linejoin="round"/>
       </svg>
-      <div id="ban" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><button data-b="0" aria-pressed="true">ノーマルガチャ</button><button data-b="1" aria-pressed="false">勇者ガチャ<br><small>SSRあり</small></button><button data-b="2" aria-pressed="false">ふしぎどうぶつ<br><small>SSRあり</small></button><button data-b="3" aria-pressed="false">うちゅうたんけん<br><small>SSRあり</small></button><button data-b="4" aria-pressed="false">おまつり<br><small>SSRあり</small></button><button data-b="5" aria-pressed="false">おかしのくに<br><small>NEW! SSRあり</small></button><button data-b="6" aria-pressed="false">うみのなかま<br><small>NEW! SSRあり</small></button></div>
+      <div id="ban" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><button data-b="0" aria-pressed="true">ノーマルガチャ</button><button data-b="1" aria-pressed="false">勇者ガチャ<br><small>SSRあり</small></button><button data-b="2" aria-pressed="false">ふしぎどうぶつ<br><small>SSRあり</small></button><button data-b="3" aria-pressed="false">うちゅうたんけん<br><small>SSRあり</small></button><button data-b="4" aria-pressed="false">おまつり<br><small>SSRあり</small></button><button data-b="5" aria-pressed="false">おかしのくに<br><small>NEW! SSRあり</small></button><button data-b="6" aria-pressed="false">うみのなかま<br><small>SSRあり</small></button><button data-b="7" aria-pressed="false">ようかい<br><small>NEW! SSRあり</small></button><button data-b="8" aria-pressed="false">きょうりゅう<br><small>NEW! SSRあり</small></button><button data-b="9" aria-pressed="false">ヒーロー<br><small>NEW! SSRあり</small></button></div>
       <p id="banP" style="font-weight:800;text-align:center"></p>
+      <div id="banC" style="display:flex;flex-direction:column;gap:6px"></div>
       <div id="gBtns"><button id="g1">1かい<br><small>100にぼし</small></button><button id="g10">10かい<br><small>900にぼし</small></button></div>
       <div class="rates" id="rates"></div>
       <p>にぼしはステージに勝つともらえるよ。はじめてのクリアはボーナスあり！</p>
@@ -192,7 +197,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
     </div>
     <div id="tShop" class="panel tab" hidden>
       <div class="backbar"><button class="bk">もどる</button><h2>どうぐや</h2></div>
-      <p>にぼしでアイテムを買えるよ。バトルアイテムは、バトル中に1回ずつ使える。キャッツアイはステージに勝つともらえることもあるよ。</p>
+      <p>にぼしでアイテムを買えるよ。バトルアイテムは、バトル中に1回ずつ使える。ほしのかけらはステージに勝つともらえることもあるよ。</p>
       <div id="shop" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
     <div id="tEvent" class="panel tab" hidden>
@@ -369,6 +374,23 @@ const CATS=[
   {id:'raijin',desc:'イベント「らいじんねこの試練」でもらえる。かみなりで遠くの敵をまとめてこうげきし、しびれさせる。',name:'らいじんねこ',r:'EV',cost:1300,hp:2200,atk:170,range:100,spd:160,rate:2.2,cd:20,size:22,col:'#8fd3ff',area:1,stun:.35,bolt:1},
   {id:'bukko',desc:'シリアルコードでしかもらえない限定キャラ。巨大ハンマーで、まわりの敵にこうげき力100000の一撃をたたきこむ！',name:'ぶっ壊し君',r:'LIM',cost:500,hp:5000,atk:100000,range:32,spd:70,rate:3,cd:30,size:24,col:'#ff9f43',area:1,leaveAt:.5},
   {id:'shinka',desc:'しんかするたびに新しい力にめざめるねこ。第2けいたいで範囲攻撃とふっとばし、第3けいたいで波動攻撃・会心の一撃・超スピードを手に入れる！',name:'しんかねこ',r:'UR',cost:600,hp:900,atk:80,range:40,spd:30,rate:1.5,cd:12,size:20,col:'#9fe3ff',fx:{1:{area:1,kb:.3},2:{area:1,kb:.3,wave:0,crit:.3,spd:60}},evn:['しんかねこ・ブレイブ','しんかねこ・レジェンド']},
+  {id:'kitsune',name:'きつねびねこ',r:'SSR',desc:'青いきつね火をあやつるようかいねこ。遠くの敵をまとめてこうげきし、ときどきふっとばす。',cost:1500,hp:1400,atk:170,range:120,spd:28,rate:2.2,cd:20,size:21,col:'#ffb347',area:1,kb:.3,shot:'#7fd0ff',bp:['fire',['fan','#e63946']],evn:['九尾のきつねびねこ','天狐ねこ']},
+  {id:'tengu',name:'てんぐねこ',r:'SSR',desc:'黒いつばさで空をとぶてんぐ。ものすごく速くて、会心の一撃とふっとばしがとくい。',cost:1300,hp:1300,atk:230,range:30,spd:80,rate:1.1,cd:15,size:20,col:'#e63946',crit:.3,kb:.3,bp:[['bat','#2b2140'],['fan','#ffcf33']],evn:['からすてんぐねこ','大てんぐねこ']},
+  {id:'kappa',name:'かっぱねこ',r:'SSR',desc:'こうらのたてを持つかっぱ。とてもかたくて、まわりの敵をまとめておそくする。',cost:1400,hp:4200,atk:110,range:34,spd:20,rate:2,cd:20,size:23,col:'#4cd98a',area:1,slow:.3,bp:[['shield','#4cab5a'],['tiara','#e8f6ff']],evn:['さむらいかっぱねこ','かっぱ大王ねこ']},
+  {id:'yukinko',name:'ゆきんこねこ',r:'SSR',desc:'ゆきのようかい。とても遠くまでふぶきをとばし、敵をよくおそくして、ときどき止める。',cost:1500,hp:1200,atk:120,range:150,spd:26,rate:2.2,cd:20,size:20,col:'#e8f6ff',area:1,slow:.6,stun:.2,shot:'#bff4ff',bp:['ice',['hood','#7fc8ff']],evn:['ゆきんこひめねこ','雪の精霊ねこ']},
+  {id:'youkaiou',name:'ようかい大王ねこ',r:'LR',desc:'ようかいたちの王さま。むらさきのまほうで遠くの敵をまとめてこうげきし、しびれさせる。',cost:2600,hp:3000,atk:330,range:140,spd:24,rate:2.4,cd:28,size:24,col:'#3a1a5a',ink:'#fff',area:1,stun:.3,kb:.2,shot:'#b86bff',bp:['dark',['crown'],['staff','#b86bff']],evn:['百鬼のようかい大王ねこ','ようかい神ねこ']},
+  {id:'tirano',name:'ティラノねこ',r:'SSR',desc:'きょうりゅうの王者ティラノ。大きなあごでまとめてかみつき、ときどき会心の一撃。',cost:1500,hp:2600,atk:300,range:34,spd:34,rate:1.6,cd:18,size:23,col:'#7bb04a',area:1,crit:.25,bp:[['helmet','#5a8a3a']],evn:['ティラノ戦士ねこ','ティラノキングねこ']},
+  {id:'torikera',name:'トリケラねこ',r:'SSR',desc:'3本のツノとたてで前に立つ。とてもかたくて、よく敵をふっとばす。',cost:1400,hp:4500,atk:120,range:32,spd:22,rate:1.8,cd:20,size:23,col:'#c98a5a',kb:.4,bp:[['horns','#fff8e1'],['shield','#a86a3c']],evn:['よろいトリケラねこ','トリケラ将軍ねこ']},
+  {id:'putera',name:'プテラねこ',r:'SSR',desc:'空をとぶプテラノドン。速くとんで、上から石を落としてふっとばす。',cost:1300,hp:1200,atk:160,range:100,spd:60,rate:1.6,cd:16,size:20,col:'#8fa6bf',kb:.35,shot:'#c9a227',bp:[['dragonw','#5e7894']],evn:['ジェットプテラねこ','天空プテラねこ']},
+  {id:'sutego',name:'ステゴねこ',r:'SSR',desc:'せなかのトゲでまもるステゴサウルス。とてもかたくて、まわりの敵をおそくする。',cost:1600,hp:5000,atk:100,range:40,spd:16,rate:2,cd:22,size:25,col:'#4a8f8a',area:1,slow:.3,bp:[['armor','#2e6b66'],['horns','#ffcf33']],evn:['とげとげステゴねこ','ステゴ大王ねこ']},
+  {id:'gigarex',name:'ギガレックスねこ',r:'LR',desc:'でんせつの大きょうりゅう。ほのおの波動とまとめてこうげきで、なんでもふきとばす。',cost:2800,hp:5000,atk:420,range:50,spd:26,rate:2,cd:28,size:26,col:'#c4233c',area:1,wave:0,bp:['fire',['horns','#ffcf33'],['armor','#2b2140']],evn:['ギガレックス・ブレイズ','ギガレックス・ゼロ']},
+  {id:'hred',name:'レッドヒーローねこ',r:'SSR',desc:'正義のリーダー。すばやいパンチで、ときどき会心の一撃！',cost:1300,hp:1600,atk:260,range:30,spd:50,rate:1.2,cd:15,size:20,col:'#e63946',crit:.3,bp:[['cape','#ffcf33'],['visor','#2b2140']],evn:['レッドヒーロー・ネオ','レッドヒーロー・マックス']},
+  {id:'hblue',name:'ブルーヒーローねこ',r:'SSR',desc:'クールなうちゅうヒーロー。こおりのビームで遠くの敵をうち、おそくする。',cost:1400,hp:1200,atk:160,range:160,spd:28,rate:1.8,cd:18,size:20,col:'#3a6fd8',slow:.4,shot:'#4cc3ff',bp:[['cape','#e8f6ff'],['visor','#9fe3ff'],['gun','#c0c8d4']],evn:['ブルーヒーロー・ネオ','ブルーヒーロー・マックス']},
+  {id:'hyellow',name:'イエローヒーローねこ',r:'SSR',desc:'かみなりパンチのヒーロー。まわりの敵をまとめてしびれさせる。',cost:1400,hp:2000,atk:200,range:34,spd:36,rate:1.6,cd:18,size:21,col:'#ffcf33',area:1,stun:.35,bp:[['cape','#2b2140'],['visor','#e63946'],['gauntlet','#e63946']],evn:['イエローヒーロー・ネオ','イエローヒーロー・マックス']},
+  {id:'hgreen',name:'グリーンヒーローねこ',r:'SSR',desc:'みんなを守るたてのヒーロー。とてもかたくて、敵をふっとばす。',cost:1400,hp:4000,atk:110,range:32,spd:24,rate:1.8,cd:18,size:22,col:'#4cd98a',kb:.35,bp:[['cape','#2e8b57'],['visor','#2b2140'],['shield','#2e8b57']],evn:['グリーンヒーロー・ネオ','グリーンヒーロー・マックス']},
+  {id:'hgold',name:'ゴールドヒーローねこ',r:'LR',desc:'さいきょうの金色ヒーロー。光の波動とまとめてこうげき、会心の一撃もくりだす！',cost:2600,hp:4000,atk:450,range:40,spd:60,rate:1.4,cd:26,size:23,col:'#ffcf33',area:1,wave:0,crit:.3,bp:['light',['cape','#e63946'],['visor','#4cc3ff'],['crown']],evn:['ゴールドヒーロー・ネオ','ゴールドヒーロー・レジェンド']},
+  {id:'omochi',name:'おもちねこ',r:'EV',desc:'イベント「おもちねこの試練」でもらえる。もちもちの体でとてもかたく、まわりの敵をまとめてこうげき。',cost:1000,hp:6000,atk:90,range:36,spd:14,rate:2,cd:18,size:25,col:'#fffaf0',area:1,bp:[['crown','#ff9f1c']],evn:['かがみもちねこ','福の神もちねこ']},
+  {id:'tonakai',name:'トナカイねこ',r:'EV',desc:'イベント「トナカイねこの試練」でもらえる。ものすごい速さでつっこんで、よく敵をふっとばす。',cost:900,hp:1800,atk:200,range:30,spd:90,rate:1,cd:12,size:20,col:'#a86a3c',kb:.4,bp:[['horns','#7a4a2a'],['scarf','#e63946']],evn:['ソリひきトナカイねこ','キングトナカイねこ']},
   {id:'majin',desc:'こうげき力がとてつもなく高いけど、体力がとても少ない。うしろから味方に守ってもらって、まとめて大ダメージ！',name:'まじんねこ',r:'UR',cost:1500,hp:600,atk:1800,range:38,spd:20,rate:3,cd:35,size:24,col:'#5b2a8f',ink:'#fff',area:1,evn:['だいまじんねこ','まじんおうねこ']},
   {id:'purun',formRate:{2:1.4},evn:['ゼリーの王子ぷるん','王子から下ろされしゼリーぷるん'],wave:2,desc:'ぷにぷにの体でとてもかたい。まとめてこうげきして、ときどきふっとばす。',name:'ぷるん',r:'UR',cost:1200,hp:2800,atk:95,range:40,spd:30,rate:1.5,cd:20,size:24,col:'#4cc3ff',area:1,kb:.3}
 ];
@@ -431,7 +453,9 @@ const EVST=[['yukidaruma',3,5000,['#bcd6ee','#f2f8ff'],'#f4f8fc','#c9d8e6',[['pe
   ['keki',5,8000,['#ffb3d9','#fff0f7'],'#c98a5a','#a86a3c',[['inu',2],['pen',2.6],['kaba',8]],'wataame'],
   ['ningyo',7,10000,['#1f6fb2','#7fd0ff'],'#d9c58a','#b8a066',[['sasori',2.2],['pen',2.4],['gori',7]],'umigori'],
   ['santa',9,12000,['#1d2a6b','#5b7cff'],'#f4f8fc','#c9d8e6',[['pen',1.8],['obake',2.6],['gori',6]],'yeti',1],
-  ['raijin',12,14000,['#3a3a55','#8a8ab0'],'#5a5a6a','#3a3a48',[['tori',1.8],['alien',2.6],['gori',5.5]],'kaminari']]
+  ['raijin',12,14000,['#3a3a55','#8a8ab0'],'#5a5a6a','#3a3a48',[['tori',1.8],['alien',2.6],['gori',5.5]],'kaminari'],
+  ['omochi',14,16000,['#ffe0b0','#fff8e1'],'#e8d38a','#c9a227',[['inu',1.6],['pen',2.2],['gori',5]],'yeti'],
+  ['tonakai',16,18000,['#1d2a6b','#5b7cff'],'#f4f8fc','#c9d8e6',[['tori',1.5],['pen',2],['alien',2.6]],'yeti',1]]
   .map(([id,m,base,sky,ground,dirt,wave,boss,night])=>{const a=BYID[id],bid='ev_'+id;
     ENEMIES[bid]=Object.assign({},a,{name:'ボス'+a.name,hp:a.hp*20,atk:a.atk*20,size:Math.round(a.size*1.5),boss:1,pay:1000,asCat:1,noScale:1,wave:undefined,summon:undefined});
     return{drop:id,name:a.name+'の試練',m,base,sky,ground,dirt,wave,boss:bid,night:night||0}});
@@ -445,7 +469,7 @@ try{G=JSON.parse(localStorage.getItem('nekoGundanSave'))}catch(e){}
 if(!G||!G.own){G=newSave();try{G.clear=Math.max(1,+localStorage.getItem('nekoGundanClear')||1)}catch(e){}}
 function save(){try{localStorage.setItem('nekoGundanSave',JSON.stringify(G))}catch(e){}}
 const lv=id=>G.own[id]||0;
-const it=k=>(G.it&&G.it[k])||0,EYEMAX=50,capOf=id=>MAXLV+((G.cap&&G.cap[id])||0);
+const it=k=>(G.it&&G.it[k])||0,EYEMAX=100,capOf=id=>MAXLV+((G.cap&&G.cap[id])||0);
 const evMax=id=>(G.evo&&G.evo[id])||0;
 const ev=id=>{const m=evMax(id),f=G.form&&G.form[id];return f==null?m:Math.min(f,m)};
 const EVN=['','スーパー','ハイパー','ゴッド'],EVF=['第1けいたい','第2けいたい','第3けいたい','第4けいたい'],EVLV=[10,20,30],EVC=[500,2000,8000];
@@ -567,15 +591,16 @@ const EVO={
  kurage:[{c:'#b8e6ff',p:['fairy',['halo','#b86bff'],['staff','#b86bff']]},{c:'#6b5bd6',p:['ice',['fairy','#d7ccff'],['crown','#e8f6ff'],['orb','#ffe066']]}],
  marin:[{hu:{oc:'#1f6fb2',ac:'#ffcf33',cape:'#2ec4b6'},p:[['armor','#2ec4b6'],['shield','#4cc3ff']]},{hu:{oc:'#e8f6ff',ac:'#ffcf33',cape:'#1f6fb2'},p:['ice','angel',['crown'],['greatsword','#9fe3ff']]}]
 };
+Object.assign(EVO,{kitsune:[{c:'#ffcf33',p:[['flower','#ff5d8f']]},{c:'#fff8e1',p:['light',['halo','#7fd0ff'],['orb','#7fd0ff']]}],tengu:[{p:[['headband','#2b2140']]},{c:'#8f1d2c',p:['dark',['crown'],['spear','#ffcf33']]}],kappa:[{p:[['spear','#c0c8d4']]},{c:'#2ec4b6',p:['ice',['crown','#e8f6ff']]}],yukinko:[{p:[['orb','#9fe3ff']]},{c:'#c9ecff',p:['angel',['tiara']]}],youkaiou:[{p:[['bat','#5b2a8f']]},{c:'#1a0f2e',p:['fire',['horns','#ffcf33']]}],tirano:[{p:[['gauntlet','#5a8a3a']]},{c:'#2e6b3a',p:['fire',['crown']]}],torikera:[{p:[['spear']]},{c:'#8a5a2b',p:['light',['crown']]}],putera:[{p:[['visor','#ffcf33']]},{c:'#5e7894',p:['light',['orb','#ffe066']]}],sutego:[{p:[['tower','#2e6b66']]},{c:'#1f4a46',p:['ice',['crown']]}],gigarex:[{p:[['bat','#8f1d2c']]},{c:'#2b2140',p:['dark',['crown'],['greatsword','#ff5d8f']]}],hred:[{p:[['sword']]},{c:'#c4233c',p:['fire',['greatsword','#ffcf33']]}],hblue:[{p:['jet']},{c:'#2a4fa8',p:['ice',['orb','#9fe3ff']]}],hyellow:[{p:[['antenna','#ffcf33']]},{c:'#e6a800',p:['light',['hammer','#ffcf33']]}],hgreen:[{p:[['spear']]},{c:'#2e8b57',p:['light',['tower','#4cd98a']]}],hgold:[{p:['jet']},{c:'#ffe066',p:['rainbow','angel',['greatsword','#ffe066']]}],omochi:[{p:[['scarf','#e63946']]},{p:['light',['halo']]}],tonakai:[{p:[['lantern','#ffcf33']]},{c:'#7a4a2a',p:['light',['cape','#e63946']]}]});
 EVO.majin=[{c:'#3a1a5a',p:['dark',['bat','#2b2140'],['horns','#ffcf33']]},{c:'#1a0f2e',p:['fire',['dragonw','#5b2a8f'],['horns','#ff5d8f'],['crown'],['greatsword','#ff5d8f']]}];
 function drawCat2(c,d,r,t,atk,talk,e){
   const h=r*(d.hu?2.6:d.id==='oji'?3.2:d.id==='purun'?2:2.2);
   if(d.r==='LR'){c.save();const g=c.createRadialGradient(0,-h*.45,r*.2,0,-h*.45,h*.85);g.addColorStop(0,'rgba(255,240,160,.5)');g.addColorStop(1,'rgba(184,107,255,0)');c.fillStyle=g;c.beginPath();c.ellipse(0,-h*.45,h*.85,h*.7,0,0,7);c.fill();c.restore()}
-  if(!e||d.id==='purun'){if(d.id==='purun'){if(e>=3){c.save();PARTS.rainbow.f(c,ANCH(d,r),r,t);c.restore()}drawPurun(c,r,t,atk,Math.min(e,2))}else drawCatShape(c,d,r,t,atk,talk);return}
+  if(!e||d.id==='purun'){if(d.id==='purun'){if(e>=3){c.save();PARTS.rainbow.f(c,ANCH(d,r),r,t);c.restore()}drawPurun(c,r,t,atk,Math.min(e,2))}else if(d.bp){const A=ANCH(d,r),P=d.bp.map(x=>Array.isArray(x)?x:[x]),rn=zs=>{for(const z of zs)for(const[n,col]of P){const q=PARTS[n];if(q&&q.z===z){c.save();q.f(c,A,r,t,col,atk);c.restore()}}};rn([-2,-1]);drawCatShape(c,d,r,t,atk,talk);rn([1,2,3])}else drawCatShape(c,d,r,t,atk,talk);return}
   const sp=EVO[d.id]||[{p:[['cape','#e63946'],['helmet','#c0c8d4'],['sword']]},{p:['light','angel',['crown']]}],f4=e>=3,f=f4?{c:sp[1].c,hu:sp[1].hu,p:['rainbow'].concat(sp[1].p,[['halo','#ffcf33']])}:sp[e-1],A=ANCH(d,r);if(f4)c.scale(1.1,1.1);
   const D=Object.assign({},d);if(f.c){D.col=f.c;const L=hx2hsl(f.c)[2];if(L<32)D.ink='#ffffff';else if(d.ink==='#fff'||d.ink==='#ffffff')D.ink=null}
   if(d.hu&&f.hu)D.hu=Object.assign({},d.hu,f.hu);
-  const P=f.p.map(x=>Array.isArray(x)?x:[x]),run=z=>{for(const[n,col]of P){const q=PARTS[n];if(q&&q.z===z){c.save();q.f(c,A,r,t,col,atk);c.restore()}}};
+  const P=(d.bp||[]).concat(f.p).map(x=>Array.isArray(x)?x:[x]),run=z=>{for(const[n,col]of P){const q=PARTS[n];if(q&&q.z===z){c.save();q.f(c,A,r,t,col,atk);c.restore()}}};
   run(-2);run(-1);
   if(d.id==='oji'){c.save();c.scale(-1,1);drawOji(c,r,t,atk,true,talk);c.restore()}else drawCatShape(c,D,r,t,atk,talk);
   run(1);run(2);run(3);
@@ -1056,7 +1081,7 @@ addEventListener('pointerdown',()=>{if(!bgm.name&&!bgm.started){bgm.started=1;pl
 function pills(){$('bgmB').textContent=G.bgm===false?'BGM：オフ':'BGM：オン';if(bgm.gain)bgm.gain.gain.value=bgmOn()?1:0;$('snd').textContent=G.snd===false?'おと：オフ':'おと：オン';$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
 function show(id){if(bgm.started)playBGM('home');$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}if(e.target.closest('.bk'))show('base')});
-const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ','Lv30になったら第4けいたいにしんかできるにゃ！','どうぐやのキャッツアイで、レベル上限を上げられるにゃ','バトル中の「はやさ×2」で2倍速になるにゃ！','まじんねこはこうげき力がすごいけど、体力が少ないにゃ…守ってあげるにゃ'];
+const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ','Lv30になったら第4けいたいにしんかできるにゃ！','どうぐやのほしのかけらで、レベル上限を上げられるにゃ','バトル中の「はやさ」ボタンで2倍速・3倍速になるにゃ！','まじんねこはこうげき力がすごいけど、体力が少ないにゃ…守ってあげるにゃ','ようかい・きょうりゅう・ヒーローの新しいガチャができたにゃ！','ガチャをタップすると、そこでしか出ないキャラが見られるにゃ','イベントに「おもちねこ」と「トナカイねこ」の試練がふえたにゃ！'];
 let tipI=0,tipT=0,talkT=0;
 function tip(n){tipI=(tipI+(n||1))%TIPS.length;$('bubble').textContent=TIPS[tipI];tipT=0;talkT=1.2}
 $('bubble').onclick=()=>tip();$('catCv').onclick=()=>tip();$('bubble').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')tip()};
@@ -1065,7 +1090,7 @@ const ccx=$('catCv').getContext('2d');
 function drawBaseCat(dt){tipT+=dt;talkT=Math.max(0,talkT-dt);if(tipT>7)tip();ccx.clearRect(0,0,300,240);ccx.save();ccx.translate(170,232);ccx.scale(-1,1);drawCatShape(ccx,BYID.neko,72,last/1000*.4,talkT>0?Math.abs(Math.sin(last/90))*.0:0,false);ccx.restore()}
 function card(d,extra){const l=lv(d.id);return'<div class="card r-'+d.r+(extra||'')+'" data-id="'+d.id+'"><span class="rar">'+d.r+'</span><canvas width="128" height="128" data-id="'+d.id+'"></canvas><b>'+dName(d.id)+'</b><small>'+(l?'Lv'+l:'？？？')+'</small></div>'}
 function render(){
-  pills();$('eyeN').textContent='（キャッツアイ '+it('eye')+'こ）';renderShop();$('rk').textContent=Object.values(G.own).reduce((a,b)=>a+b,0)+(G.res||0)+(G.wal||0);
+  pills();$('eyeN').textContent='（ほしのかけら '+it('eye')+'こ）';renderShop();$('rk').textContent=Object.values(G.own).reduce((a,b)=>a+b,0)+(G.res||0)+(G.wal||0);
   $('stList').innerHTML=STAGES.map((s,i)=>'<button class="stage" data-s="'+i+'"'+(i<G.clear?'':' disabled')+'><span>'+(i+1)+'. '+s.name+'<small>'+(i<G.clear-1?'クリアずみ':i<G.clear?'ちょうせん中':'まだ行けない')+'</small><small>てき：'+[...new Set(s.wave.map(w=>ENEMIES[w[0]].name).concat('おじさん'))].join('・')+'　ボス：'+ENEMIES[s.boss].name+'</small></span><span>てきのしろ '+s.base+'</span></button>').join('');
   const xc=G.xclear||0;
   $('xpList').innerHTML=XST.map((x,i)=>{const l=i+1,open=l<=xc+1;return'<button class="xps" data-x="'+l+'"'+(open?'':' disabled')+'><b>Lv'+l+'</b><span class="st">'+'★'.repeat(l)+'</span><small>けいけんち '+(l*1000)+'</small><small>'+(l<=xc?'クリアずみ':open?'はじめて：にぼし1000':'まだ行けない')+'</small></button>'}).join('');
@@ -1077,7 +1102,7 @@ function render(){
   const rl=G.res||0,wlv=G.wal||0,rc=300*(rl+1),wc=400*(wlv+1);
   $('train').innerHTML='<div class="tr"><canvas width="128" height="128" data-sp="res"></canvas><div><b>研究力 <small style="display:inline">Lv'+rl+' / 10</small></b><small>ねこの再生産時間が '+rl+'% はやくなる（最大10%）</small></div><button data-up="res"'+(rl>=10||G.xp<rc?' disabled':'')+'>'+(rl>=10?'MAX':'レベルアップ<br><small>'+rc+'XP</small>')+'</button></div>'
    +'<div class="tr"><canvas width="128" height="128" data-sp="wal"></canvas><div><b>お財布レベル <small style="display:inline">Lv'+wlv+' / '+WAL.cost.length+'</small></b><small>バトル開始時、さいふが Lv'+(wlv+1)+' からスタート</small></div><button data-up="wal"'+(wlv>=WAL.cost.length||G.xp<wc?' disabled':'')+'>'+(wlv>=WAL.cost.length?'MAX':'レベルアップ<br><small>'+wc+'XP</small>')+'</button></div>'
-   +CATS.filter(d=>lv(d.id)).map(d=>{const l=lv(d.id),cost=XPB[d.r]*l,m=pw(d.id,l),e=ev(d.id),em=evMax(d.id),canE=em<3&&l>=EVLV[em];return'<div class="tr"><canvas width="128" height="128" data-id="'+d.id+'"></canvas><div><b>'+dName(d.id)+' <small style="display:inline">Lv'+l+' / '+capOf(d.id)+'</small></b><small>'+RNAME[d.r]+' ・ '+d.cost+'円 ・ '+EVF[e]+(em<3?'（Lv'+EVLV[em]+'でしんか）':'')+'</small><div class="bars"><span>たいりょく '+Math.round(d.hp*m)+'</span><span>こうげき '+Math.round(d.atk*m)+'</span><span>しゃてい '+d.range+'</span></div></div><div class="bt"><button data-up="'+d.id+'"'+(l>=capOf(d.id)||G.xp<cost?' disabled':'')+'>'+(l>=capOf(d.id)?'MAX':'レベルアップ<br><small>'+cost+'XP</small>')+'</button>'+(l>=capOf(d.id)&&capOf(d.id)<EYEMAX?'<button data-eye="'+d.id+'" style="background:linear-gradient(#d6ffd6,#4cd98a)"'+(it('eye')<1?' disabled':'')+'>キャッツアイ<br><small>上限+1</small></button>':'')+(canE?'<button class="evo" data-evo="'+d.id+'"'+(G.nibo<EVC[em]?' disabled':'')+'>しんか！<br><small>にぼし'+EVC[em]+'</small></button>':'')+(em>0?'<button class="fsw" data-form="'+d.id+'">けいたい<br>切りかえ</button>':'')+'</div></div>'}).join('');
+   +CATS.filter(d=>lv(d.id)).map(d=>{const l=lv(d.id),cost=XPB[d.r]*l,m=pw(d.id,l),e=ev(d.id),em=evMax(d.id),canE=em<3&&l>=EVLV[em];return'<div class="tr"><canvas width="128" height="128" data-id="'+d.id+'"></canvas><div><b>'+dName(d.id)+' <small style="display:inline">Lv'+l+' / '+capOf(d.id)+'</small></b><small>'+RNAME[d.r]+' ・ '+d.cost+'円 ・ '+EVF[e]+(em<3?'（Lv'+EVLV[em]+'でしんか）':'')+'</small><div class="bars"><span>たいりょく '+Math.round(d.hp*m)+'</span><span>こうげき '+Math.round(d.atk*m)+'</span><span>しゃてい '+d.range+'</span></div></div><div class="bt"><button data-up="'+d.id+'"'+(l>=capOf(d.id)||G.xp<cost?' disabled':'')+'>'+(l>=capOf(d.id)?'MAX':'レベルアップ<br><small>'+cost+'XP</small>')+'</button>'+(l>=capOf(d.id)&&capOf(d.id)<EYEMAX?'<button data-eye="'+d.id+'" style="background:linear-gradient(#d6ffd6,#4cd98a)"'+(it('eye')<1?' disabled':'')+'>ほしのかけら<br><small>上限+10</small></button>':'')+(canE?'<button class="evo" data-evo="'+d.id+'"'+(G.nibo<EVC[em]?' disabled':'')+'>しんか！<br><small>にぼし'+EVC[em]+'</small></button>':'')+(em>0?'<button class="fsw" data-form="'+d.id+'">けいたい<br>切りかえ</button>':'')+'</div></div>'}).join('');
   if(!$('tForms').hidden&&!$('forms').childElementCount){
     $('forms').innerHTML=CATS.map(d=>'<div class="fr"><b>'+d.name+' <small style="font-weight:500">'+RNAME[d.r]+'</small></b><div class="fc">'+[0,1,2,3].map(e=>'<div><canvas width="160" height="124" data-f="'+d.id+'" data-e="'+e+'"></canvas><small>'+['第1','第2','第3','第4'][e]+'<br>'+fName(d.id,e)+'</small></div>').join('')+'</div></div>').join('');
     $('forms').querySelectorAll('canvas[data-f]').forEach(cn=>{const d=BYID[cn.dataset.f],e=+cn.dataset.e,c=cn.getContext('2d');c.save();const r=d.hu?30:d.id==='oji'?19:d.id==='purun'?30:d.id==='big'||d.id==='omikoshi'||d.id==='ryujin'?23:29;c.translate(d.id==='oji'?72:86,118);drawCat2(c,d,r,.3,0,false,e);c.restore()});
@@ -1085,6 +1110,7 @@ function render(){
   $('dex').innerHTML=CATS.filter(d=>d.r!=='N').map(d=>card(d,lv(d.id)?'':' locked')).join('');
   const B=BAN[ban];$('g1').innerHTML='1かい<br><small>'+B.c1+'にぼし</small>';$('g10').innerHTML='10かい<br><small>'+B.c10+'にぼし</small>';$('g1').disabled=G.nibo<B.c1;$('g10').disabled=G.nibo<B.c10;
   $('banP').textContent=B.name+'：'+B.txt+'（10かいはスーパーレア以上かくてい）';
+  {const ex=(B.lr||[]).concat(B.ssr||[]);$('banC').innerHTML=ex.length?'<p style="font-weight:800;text-align:center;margin:0">このガチャにしか出ないキャラ（長押しでせつめい）</p><div class="grid">'+ex.map(id=>card(BYID[id],lv(id)?'':' nohave')).join('')+'</div>':'<p style="text-align:center;margin:0">ノーマルガチャには、ここだけのキャラはいないよ。レア〜ウルトラレアのねこが出るよ。</p>'}
   $('rates').innerHTML=B.rates.map(([k,p])=>'<span style="background:'+(k==='LR'?'linear-gradient(90deg,#2b2140,#b86bff)':k==='SSR'?'linear-gradient(90deg,#ff5d8f,#ffa800)':'var(--'+k+')')+'">'+RNAME[k]+' '+Math.round(p*100)+'%</span>').join('');
   paintIcons(document);
   document.querySelectorAll('canvas[data-sp]').forEach(cn=>{const c=cn.getContext('2d');c.clearRect(0,0,128,128);c.lineWidth=6;c.strokeStyle='#2b2140';
@@ -1099,14 +1125,14 @@ $('stList').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i;if(G.line[i]&&G.line.filter(Boolean).length>1){G.line[i]=null;save();render()}});
 $('owned').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,i=G.line.indexOf(id);
   if(i>=0){if(G.line.filter(Boolean).length>1)G.line[i]=null}else{const j=G.line.indexOf(null);if(j>=0)G.line[j]=id}save();render()});
-$('train').addEventListener('click',e=>{const bey=e.target.closest('button[data-eye]');if(bey){const id=bey.dataset.eye;if(it('eye')>0&&capOf(id)<EYEMAX){G.it.eye--;G.cap=G.cap||{};G.cap[id]=(G.cap[id]||0)+1;SFX.rare();save();render()}return}const be=e.target.closest('button[data-evo]');if(be){evolve(be.dataset.evo);return}const bf=e.target.closest('button[data-form]');if(bf){const id=bf.dataset.form;G.form=G.form||{};G.form[id]=(ev(id)+1)%(evMax(id)+1);save();render();return}const b=e.target.closest('button[data-up]');if(!b)return;const id=b.dataset.up;
+$('train').addEventListener('click',e=>{const bey=e.target.closest('button[data-eye]');if(bey){const id=bey.dataset.eye;if(it('eye')>0&&capOf(id)<EYEMAX){G.it.eye--;G.cap=G.cap||{};G.cap[id]=(G.cap[id]||0)+10;SFX.rare();save();render()}return}const be=e.target.closest('button[data-evo]');if(be){evolve(be.dataset.evo);return}const bf=e.target.closest('button[data-form]');if(bf){const id=bf.dataset.form;G.form=G.form||{};G.form[id]=(ev(id)+1)%(evMax(id)+1);save();render();return}const b=e.target.closest('button[data-up]');if(!b)return;const id=b.dataset.up;
   if(id==='res'){const l=G.res||0,c=300*(l+1);if(l<10&&G.xp>=c){G.xp-=c;G.res=l+1;save();render()}return}
   if(id==='wal'){const l=G.wal||0,c=400*(l+1);if(l<WAL.cost.length&&G.xp>=c){G.xp-=c;G.wal=l+1;save();render()}return}
   const l=lv(id),cost=XPB[BYID[id].r]*l;if(G.xp>=cost&&l<capOf(id)){G.xp-=cost;G.own[id]=l+1;SFX.up();save();render()}});
 
-const SHOP=[{k:'eye',n:'キャッツアイ',p:3000,t:'キャラのレベル上限を+1する（最大Lv50）。パワーアップ画面で使うよ。'},{k:'wal',n:'さいふボン',p:400,t:'バトル中に使うと、おかねが一気にMAXになる。'},{k:'can',n:'ほうチャージ',p:300,t:'バトル中に使うと、ねこほうがすぐうてる。'},{k:'heal',n:'かいふくキャンディ',p:500,t:'バトル中に使うと、ねこの城の体力が半分かいふくする。'}];
+const SHOP=[{k:'eye',n:'ほしのかけら',p:3000,t:'キャラのレベル上限を+10する（最大Lv100）。パワーアップ画面で使うよ。'},{k:'wal',n:'さいふボン',p:400,t:'バトル中に使うと、おかねが一気にMAXになる。'},{k:'can',n:'ほうチャージ',p:300,t:'バトル中に使うと、ねこほうがすぐうてる。'},{k:'heal',n:'かいふくキャンディ',p:500,t:'バトル中に使うと、ねこの城の体力が半分かいふくする。'}];
 function drawItem(cn){const c=cn.getContext('2d'),k=cn.dataset.it;c.clearRect(0,0,128,128);c.lineWidth=6;c.strokeStyle='#2b2140';c.lineJoin='round';
-  if(k==='eye'){const g=c.createRadialGradient(54,54,6,64,64,46);g.addColorStop(0,'#eaffd0');g.addColorStop(.5,'#4cd98a');g.addColorStop(1,'#1f8a4a');c.fillStyle=g;c.beginPath();c.ellipse(64,64,46,34,0,0,7);c.fill();c.stroke();c.fillStyle='#2b2140';c.beginPath();c.ellipse(64,64,8,28,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(48,50,7,0,7);c.fill()}
+  if(k==='eye'){const g=c.createLinearGradient(20,16,108,112);g.addColorStop(0,'#fff6b0');g.addColorStop(.5,'#ffcf33');g.addColorStop(1,'#ff9f43');c.fillStyle=g;star(c,64,66,50,5);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(50,50,7,0,7);c.fill();c.fillStyle='#b86bff';star(c,104,22,12,4);c.fill();c.fillStyle='#4cc3ff';star(c,22,104,9,4);c.fill()}
   else if(k==='wal'){c.fillStyle='#ffcf33';c.beginPath();c.roundRect(18,34,92,66,14);c.fill();c.stroke();c.fillStyle='#2b2140';c.font='800 44px sans-serif';c.textAlign='center';c.fillText('¥',64,84)}
   else if(k==='can'){c.fillStyle='#e63946';c.beginPath();c.arc(64,66,38,0,7);c.fill();c.stroke();c.fillStyle='#ffe066';c.beginPath();c.moveTo(70,32);c.lineTo(50,70);c.lineTo(64,70);c.lineTo(56,100);c.lineTo(80,58);c.lineTo(66,58);c.closePath();c.fill();c.stroke()}
   else{c.fillStyle='#ff5d8f';c.beginPath();c.moveTo(64,104);c.bezierCurveTo(10,70,24,20,64,44);c.bezierCurveTo(104,20,118,70,64,104);c.fill();c.stroke();c.fillStyle='#fff';c.fillRect(58,54,12,34);c.fillRect(47,65,34,12)}}
@@ -1125,7 +1151,7 @@ $('codeF').addEventListener('submit',e=>{e.preventDefault();const v=$('codeIn').
   G.codes.push(v);SFX.rare();if(c.nibo)G.nibo+=c.nibo;if(c.xp)G.xp+=c.xp;let isNew=false;if(c.cat){isNew=!lv(c.cat);G.own[c.cat]=Math.min(MAXLV,lv(c.cat)+1)}save();pills();$('codeIn').value='';m.style.color='#2a8f4a';m.textContent='うけとったよ！';
   $('mT').textContent='プレゼント！';$('res').innerHTML=c.cat?card(BYID[c.cat]).replace('<small>','<small class="tag">'+(isNew?'NEW!':'Lv+1')+'</small><small>'):'<div class="card r-SSR" style="grid-column:1/-1;padding:16px"><b style="font-size:22px">'+[c.nibo?'にぼし '+c.nibo.toLocaleString()+'こ':'',c.xp?'けいけんち '+c.xp.toLocaleString():''].filter(Boolean).join('<br>')+'</b><small>ゲット！</small></div>';if(c.cat)paintIcons($('res'));$('mOk').hidden=false;$('modal').hidden=false});
 // ---------- gacha ----------
-const BAN=[{name:'ノーマルガチャ',c1:100,c10:900,rates:[['UR',.08],['SR',.32],['R',.60]],txt:'レア〜ウルトラレアのねこが出るよ'},{name:'勇者ガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'人型のSSRキャラが出るのはここだけ！',ssr:['ruby','ciel','sora','myu'],lr:['ars']},{name:'ふしぎどうぶつガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'ふしぎどうぶつのSSRキャラが出るのはここだけ！',ssr:['kujira','ikazuchi','rocket','kabocha'],lr:['phoenix']},{name:'うちゅうたんけんガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'うちゅうのSSRキャラが出るのはここだけ！',ssr:['meteor','blackhole','ufocat','tsukiusa'],lr:['ginga']},{name:'おまつりガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'おまつりのSSRキャラが出るのはここだけ！',ssr:['taiko','hanabi','kingyo','omikoshi'],lr:['ryujin']},{name:'おかしのくにガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'おかしのSSRキャラが出るのはここだけ！',ssr:['makaron','donut','purin','candy'],lr:['chocola']},{name:'うみのなかまガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'うみのSSRキャラが出るのはここだけ！',ssr:['tako','kani','same','kurage'],lr:['marin']}];
+const BAN=[{name:'ノーマルガチャ',c1:100,c10:900,rates:[['UR',.08],['SR',.32],['R',.60]],txt:'レア〜ウルトラレアのねこが出るよ'},{name:'勇者ガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'人型のSSRキャラが出るのはここだけ！',ssr:['ruby','ciel','sora','myu'],lr:['ars']},{name:'ふしぎどうぶつガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'ふしぎどうぶつのSSRキャラが出るのはここだけ！',ssr:['kujira','ikazuchi','rocket','kabocha'],lr:['phoenix']},{name:'うちゅうたんけんガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'うちゅうのSSRキャラが出るのはここだけ！',ssr:['meteor','blackhole','ufocat','tsukiusa'],lr:['ginga']},{name:'おまつりガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'おまつりのSSRキャラが出るのはここだけ！',ssr:['taiko','hanabi','kingyo','omikoshi'],lr:['ryujin']},{name:'おかしのくにガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'おかしのSSRキャラが出るのはここだけ！',ssr:['makaron','donut','purin','candy'],lr:['chocola']},{name:'うみのなかまガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'うみのSSRキャラが出るのはここだけ！',ssr:['tako','kani','same','kurage'],lr:['marin']},{name:'ようかいガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'ようかいのSSRキャラが出るのはここだけ！',ssr:['kitsune','tengu','kappa','yukinko'],lr:['youkaiou']},{name:'きょうりゅうガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'きょうりゅうのSSRキャラが出るのはここだけ！',ssr:['tirano','torikera','putera','sutego'],lr:['gigarex']},{name:'ヒーローガチャ',c1:150,c10:1350,rates:[['LR',.01],['SSR',.09],['UR',.11],['SR',.24],['R',.55]],txt:'ヒーローのSSRキャラが出るのはここだけ！',ssr:['hred','hblue','hyellow','hgreen'],lr:['hgold']}];
 let ban=0;
 function roll(){const r=Math.random();let acc=0,k='R';for(const [kk,p] of BAN[ban].rates){acc+=p;if(r<acc){k=kk;break}}const p=k==='LR'?BAN[ban].lr.map(i=>BYID[i]):k==='SSR'?BAN[ban].ssr.map(i=>BYID[i]):POOL[k];return p[Math.floor(Math.random()*p.length)]}
 $('ban').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ban=+b.dataset.b;for(const x of $('ban').children)x.setAttribute('aria-pressed',x===b);render()});
@@ -1167,8 +1193,8 @@ let itUsed={};
 function itemsUI(){[['iW','wal','さいふボン'],['iC','can','ほうチャージ'],['iH','heal','かいふく']].forEach(([b,k,n])=>{const el=$(b);el.innerHTML=n+'<br><small>'+(itUsed[k]?'つかった':'のこり '+it(k))+'</small>';el.disabled=!run||!!itUsed[k]||it(k)<1})}
 function useIt(k){if(!run||itUsed[k]||it(k)<1)return;G.it[k]--;itUsed[k]=1;save();SFX.up();if(k==='wal')money=WAL.max[wl];if(k==='can')can=1;if(k==='heal')catB.hp=Math.min(catB.max,catB.hp+catB.max*.5);fx.push({txt:{wal:'おかねMAX！',can:'ねこほうチャージ！',heal:'城がかいふく！'}[k],x:WW/2,y:80,vx:0,vy:-20,life:1.2,max:1.2,c:'#ffcf33'});itemsUI();hud()}
 $('iW').onclick=()=>useIt('wal');$('iC').onclick=()=>useIt('can');$('iH').onclick=()=>useIt('heal');
-function spdUI(){$('spdB').textContent='はやさ ×'+(G.spd===2?2:1);$('spdB').style.background=G.spd===2?'#ff9f43':''}
-$('spdB').onclick=()=>{G.spd=G.spd===2?1:2;save();spdUI()};
+function spdUI(){const v=G.spd||1;$('spdB').textContent='はやさ ×'+v;$('spdB').style.background=v===3?'#e63946':v===2?'#ff9f43':'';$('spdB').style.color=v===3?'#fff':''}
+$('spdB').onclick=()=>{G.spd=(G.spd||1)%3+1;save();spdUI()};
 $('cannon').onclick=()=>{if(can>=1&&run){SFX.cannon();can=0;beam=.8;shake=.3;for(const u of units)if(u.side==='en'){hurt(u,150*CUR.m+60*G.clear);u.kb=.35}}};
 
 function mk(d,side,x,l,e){if(side==='cat'&&d.fx&&e){let D=Object.assign({},d);for(let k=1;k<=e;k++)if(d.fx[k])Object.assign(D,d.fx[k]);d=D}const m=side==='en'?(d.noScale?1:CUR.m):mult(l||1)*(1+.3*(e||0));return{d,side,x,ev:e||0,mm:m,rm:(d.formRate&&d.formRate[e||0])||1,hp:d.hp*m,max:d.hp*m,dmg:d.atk*m,cd:.3,t:Math.random()*5,atk:0,kb:0,halved:0}}
@@ -1183,7 +1209,7 @@ function start(s,xl,k){bgm.started=1;playBGM('battle');
   $('stg').textContent=xpLv?S.name:'ステージ'+(st+1)+' '+S.name;run=true;itemsUI();spdUI();hud();scrollTo(0,0);
 }
 function endGame(win){stopBGM();SFX[win?'win':'lose']();
-  run=false;itemsUI();const eyeG=win?(xpLv?(Math.random()<.4?1:0):1):0;if(eyeG){G.it=G.it||{};G.it.eye=it('eye')+eyeG}Promise.resolve().then(()=>{if(eyeG)$('ovP').textContent+=' ／ キャッツアイ+'+eyeG});
+  run=false;itemsUI();const eyeG=win?(xpLv?(Math.random()<.4?1:0):1):0;if(eyeG){G.it=G.it||{};G.it.eye=it('eye')+eyeG}Promise.resolve().then(()=>{if(eyeG)$('ovP').textContent+=' ／ ほしのかけら+'+eyeG});
   let nibo=earnN,xp=Math.round(earn);
   if(xpLv&&sKind==='e'){
     let got='';if(win){nibo+=300+100*xpLv;xp+=800*xpLv;if(Math.random()<.5){const id=CUR.drop,isNew=!lv(id);G.own[id]=Math.min(MAXLV,lv(id)+1);got=isNew?BYID[id].name+'をゲット！！':BYID[id].name+'のレベルが上がった！'}else got=BYID[CUR.drop].name+'は出なかった…もう一回！'}
@@ -1258,7 +1284,7 @@ function update(dt){
           const hit=u.d.area?foes:[foes[0]];let dm=u.dmg;if(u.d.crit&&Math.random()<u.d.crit){dm*=2;fx.push({txt:'かいしん！',x:foes[0].x,y:GY-foes[0].d.size*2.6-10,vx:0,vy:-35,life:.8,max:.8,c:'#ff5d8f'})}
           if(u.d.bolt)for(const f of hit)fx.push({bolt:1,x:f.x,life:.25,max:.25});if(u.d.beam)fx.push({beam:1,x:u.x-u.d.size,tx:foes[foes.length-1].x,y:GY-u.d.size*1.2,life:.3,max:.3});if(u.d.meteor)fx.push({meteor:1,x:foes[0].x,life:.35,max:.35});if(u.d.fw)fx.push({fwk:1,x:foes[0].x,y:GY-50,life:.6,max:.6});
           for(const f of hit){hurt(f,dm*(u.d.vsGhost&&f.d.kind==='obake'?u.d.vsGhost:1));if(u.d.stun&&Math.random()<u.d.stun&&!f.d.boss||u.d.stun&&f.d.boss&&Math.random()<u.d.stun*.4){f.stun=1.2;fx.push({txt:'しびれ！',x:f.x,y:GY-f.d.size*2.4,vx:0,vy:-30,life:.7,max:.7,c:'#ffe066',sm:1})}if(u.d.kb&&Math.random()<u.d.kb)f.kb=.3;if(u.d.slow&&Math.random()<u.d.slow){f.slow=2.5;fx.push({txt:'おそい！',x:f.x,y:GY-f.d.size*2.4,vx:0,vy:-30,life:.7,max:.7,c:'#9fe3ff',sm:1})}}
-          if(u.d.shot)fx.push({shot:u.d.shot,x:u.x-10,y:GY-u.d.size*1.1,tx:foes[0].x,life:.2,max:.2});
+          if(u.d.shot)fx.push({shot:u.d.shot,x:u.x-10,y:GY-u.d.size*1.1,tx:foes[0].x,life:.2,max:.2});if(u.d.leaveAt&&baseIn&&u.side==='cat'){enB.hp=Math.max(Math.min(enB.hp,LVT(u.d)),enB.hp-u.dmg);SFX.base();for(let i=0;i<5;i++)fx.push({x:bx+(Math.random()-.5)*20,y:GY-40-Math.random()*60,vx:(Math.random()-.5)*80,vy:-60,life:.4,c:'#ffcf33',r:3})}
         }else{
           const B=u.side==='cat'?enB:catB;if(u.d.leaveAt&&B===enB)B.hp=Math.max(Math.min(B.hp,LVT(u.d)),B.hp-u.dmg);else B.hp-=u.dmg;SFX.base();for(let i=0;i<5;i++)fx.push({x:bx+(Math.random()-.5)*20,y:GY-40-Math.random()*60,vx:(Math.random()-.5)*80,vy:-60,life:.4,c:'#ffcf33',r:3});
           if(u.d.shot)fx.push({shot:u.d.shot,x:u.x-10,y:GY-u.d.size*1.1,tx:bx,life:.2,max:.2});
@@ -1311,7 +1337,7 @@ function hpBar(u){if(u.hp>=u.max)return;const w=u.d.size*1.6,y=GY-u.d.size*(u.d.
 
 function frame(now){
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;
-  if(run){update(dt);if(G.spd===2&&run)update(dt);hud()}
+  if(run){update(dt);for(let i=1;i<(G.spd||1)&&run;i++)update(dt);hud()}
   if(!$('home').hidden&&!$('base').hidden)drawBaseCat(dt);
   if(!$('battle').hidden){
     cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
