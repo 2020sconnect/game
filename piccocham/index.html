@@ -294,6 +294,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
  <div id="care" class="modal" hidden>
   <div class="mbox">
    <h3>おせわ</h3>
+   <div id="ctab" class="ftab"></div>
    <div class="mrow" style="margin-bottom:8px"><button id="shopb" style="background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #e0b400">🏠 もようがえ</button></div>
    <p class="msub" style="margin:0 0 8px;text-align:left">Lv5以上の子を「エース」にすると、パズルでコインがふえて、ときどき🌻たねをもってきてくれるよ。Lv10で「しんか」できるよ</p>
    <div id="love">なかよしゲージ<div class="bar"><i id="lg"></i></div><span id="lgt"></span></div>
@@ -1015,15 +1016,17 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 /* おせわ */
 function openCare(){renderCare();$('care').hidden=false}
 $('cbtn').onclick=openCare;
+$('ctab').onclick=e=>{const b=e.target.closest('[data-cg]');if(!b)return;H.gsel=b.dataset.cg;hsave();loveHud();spawnCage();snd(800,.05,'sine',.1);renderCare();$('care').querySelector('.mbox').scrollTop=0};
 function renderCare(){
  const ok=pairOK();
  $('lg').style.width=(ok?gv():0)+'%';
  $('lgt').textContent=ok?`${GN[H.gsel]}のなかよし中…列を消したりごはんをあげるとたまるよ（${gv()|0}%）`:'Lv3以上のオスとメスがそろうと、ゲージがたまって赤ちゃんが生まれるよ';
  pairInfo();
  const L=$('hlist');
+ {const G=groups();if(!G.includes(H.gsel))H.gsel='ham';$('ctab').innerHTML=G.length>1?G.map(k=>`<button data-cg="${k}" class="${k===H.gsel?'on':''}">${GN[k]} ${H.hams.filter(h=>grp(h)===k).length}</button>`).join(''):'';}
  if(!H.hams.length){L.innerHTML='<div class="empty">まだハムスターがいないよ。ガチャでむかえてね</div>';return}
  const now=Date.now();
- L.innerHTML=H.hams.map(h=>{
+ L.innerHTML=H.hams.filter(h=>grp(h)===H.gsel).map(h=>{
   const cd=h.cd||{},cool=k=>cd[k]>now,mx=h.lv>=maxLv(h),bt=(a,t,c='')=>`<button class="${c}" data-a="${a}" data-id="${h.id}">${t}</button>`;
   return `<div class="hrow"><canvas data-i="${h.id}"></canvas><div><b>${h.fav?'⭐':''}${nm(h)}</b> ${SEX(h)}${H.ace===h.id?' <span class="acetag">エース</span>':''}<small>${h.evo?'スーパー':''}${SP[h.sp].n} ${'★'.repeat(SP[h.sp].r)}</small><small>${per(h).e}${per(h).n}・特性：${trOf(h).nm}</small><small>Lv${h.lv}/${maxLv(h)}・${stg(h)}・${'♥'.repeat(Math.min(5,1+(h.love/5|0)))}</small><div class="xb"><i style="width:${mx?100:h.exp/(h.lv+1)*100}%"></i></div></div><div class="hb2">${bt('feed','ごはん🪙2')}${bt('treat',(H.seeds||0)>0?'おやつ🌻1':'おやつ🪙5')}${bt('brush',cool('brush')?'ブラシ⏳':'ブラシ','nd'+(cool('brush')?' cool':''))}${bt('play',cool('play')?'あそぶ⏳':'あそぶ','nd'+(cool('play')?' cool':''))}${bt('pet','なでる','nd')}${h.lv>=3?bt('pair',isPair(h)?'ペア中♥':'ペアにする','pr'+(isPair(h)?' on':'')):''}${h.lv>=5&&!h.baby?bt('ace',H.ace===h.id?'エース中⭐':'エースにする','ac'+(H.ace===h.id?' on':'')):''}${h.lv>=10&&!h.evo?bt('evo','しんか🪙50','ev'):''}${bt('fav',h.fav?'⭐おきにいり':'☆おきにいり','fv'+(h.fav?' on':''))}${bt('tree','かけいず🌳','tr')}</div></div>`;
  }).join('');
