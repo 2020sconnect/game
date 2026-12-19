@@ -52,6 +52,13 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #lovebar .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9ec4,#ff5c9a);transition:width .4s}
 #lovebar b{min-width:62px;text-align:right;font-size:11px}
 #lovebar.off{opacity:.55}
+#hbtn button.lock{background:#eee!important;box-shadow:0 3px 0 #ccc!important;color:#aaa}
+#hbtn button.lock::before{content:'🔒'}
+#hbtn button.lock{font-size:11px;white-space:nowrap}
+#lovebar.lock{visibility:hidden}
+.newu{animation:newu .5s ease-in-out 5!important}
+@keyframes newu{50%{transform:scale(1.15);box-shadow:0 0 0 4px var(--yel),0 0 16px var(--pink)}}
+#hint.goal{font-weight:800;color:var(--pink)}
 #lovebar{touch-action:none;user-select:none}
 #lovebar.sw{animation:lbsw .3s ease-out}
 @keyframes lbsw{from{transform:translateY(10px);opacity:.2}}
@@ -706,7 +713,7 @@ function salt(){
 function unsalt(){
  salty=false;document.body.classList.remove('salt');
  show('おかえり！やればできるじゃん♥',2200);
- $('hint').textContent=HINT;
+ $('hint').textContent=HINT;updGoal();
  [0,1,2,3].forEach(i=>setTimeout(()=>snd([660,880,1100,1320][i],.2,'sine',.16),i*90));vib([20,30,20,30,20]);
 }
 function stopAuto(){clearTimeout(auto);auto=null;$('aki').textContent='あきた';$('aki').classList.remove('on');check()}
@@ -770,7 +777,7 @@ const NAMES=['もち','だいふく','きなこ','ぽてと','むぎ','こむぎ
 let H={coins:30,hams:[],gauge:0,seen:[]};
 try{const s=JSON.parse(localStorage.getItem('pc_home'));if(s&&s.hams)H=Object.assign(H,s)}catch(e){}
 function hsave(){try{localStorage.setItem('pc_home',JSON.stringify(H))}catch(e){}}
-function coinHud(){$('cn').textContent=H.coins;$('sd').textContent=H.seeds||0;$('g1').disabled=H.coins<10;$('g10').disabled=H.coins<90;loveHud()}
+function coinHud(){$('cn').textContent=H.coins;$('sd').textContent=H.seeds||0;$('g1').disabled=H.coins<10;$('g10').disabled=H.coins<90;loveHud();try{unlockUI();updGoal()}catch(e){}}
 function loveHud(){
  const ok=pairOK(),lb=$('lovebar');
  const G=groups();if(!G.includes(H.gsel))H.gsel='ham';
@@ -2056,7 +2063,9 @@ function gNext(){
 }
 function gachaEnd(){
  if(!gq)return;const res=gq.res;gq.tm.forEach(clearTimeout);gq=null;
- $('gstage').hidden=true;$('gskip').hidden=true;coinHud();
+ $('gstage').hidden=true;$('gskip').hidden=true;
+ if(!H.hams.some(h=>grp(h)===H.gsel)&&res.length){H.gsel=grp(res[0].h);hsave();spawnCage()}
+ coinHud();
  const mr=Math.max(...res.map(o=>SP[o.h.sp].r));
  if(mr>=5)$('gres').insertAdjacentHTML('afterbegin',`<div class="gban">${mr>=7?'💫シークレットゲット！💫':mr>=6?'🌟レジェンドゲット！🌟':'🌈ウルトラレアゲット！🌈'}</div>`);
  setTimeout(checkComp,500);setTimeout(checkMany,1400);
@@ -2085,6 +2094,27 @@ function goWild(h){
  [523,659,784,1047,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.3,'sine',.13),j*200));vib([30,60,30]);
 }
 $('wdok').addEventListener('click',()=>{const n=wildQ.shift();if(n)setTimeout(()=>goWild(n),500);if(!$('care').hidden)renderCare()});
+/* だんだんふえる：はじめは「パズル」と「ガチャ」だけ */
+const UNL={cbtn:['おせわ','ハムスターをむかえると使えるよ🔒',()=>H.hams.length>=1],lovebar:['なかよしゲージ','',()=>H.hams.length>=2],zbtn:['ずかん','3しゅるい集めると使えるよ🔒',()=>H.seen.length>=3],tbtn:['かけいず','あかちゃんが生まれると使えるよ🔒',()=>allKnown().some(h=>h.pa)]};
+function unlockUI(quiet){
+ const U=H.unl=H.unl||{};let nw=null;
+ for(const[id,[lb,,ok]]of Object.entries(UNL)){
+  if(!U[id]&&ok()){U[id]=1;if(!quiet)nw=[id,lb]}
+  $(id).classList.toggle('lock',!U[id]);
+ }
+ if(nw){hsave();const el=$(nw[0]);setTimeout(()=>{show('🔓'+nw[1]+'が使えるようになったよ！',2200);el.classList.remove('newu');void el.offsetWidth;el.classList.add('newu');[0,1,2,3].forEach(j=>setTimeout(()=>snd([660,880,1100,1320][j],.15,'sine',.13),j*90));vib([20,30,20])},900)}
+}
+for(const id of Object.keys(UNL))$(id).addEventListener('click',e=>{if($(id).classList.contains('lock')){e.stopImmediatePropagation();e.preventDefault();show(UNL[id][1]||'もうすぐ使えるよ🔒',1500);snd(250,.08,'triangle',.08)}},true);
+function updGoal(){
+ if(salty)return;const el=$('hint');let t;
+ const lv3=H.hams.some(h=>h.lv>=3),pair=groups().some(g=>pairOK(g)),baby=allKnown().some(h=>h.pa);
+ if(!H.hams.length)t=H.coins>=10?'🎯 つぎ：「ガチャ」でハムスターをむかえよう！':'🎯 つぎ：列をそろえて消して🪙10ためよう';
+ else if(!lv3)t='🎯 つぎ：「おせわ」でごはんをあげて、Lv3に育てよう';
+ else if(!pair)t='🎯 つぎ：ガチャでオスとメスをそろえよう（どちらもLv3）';
+ else if(!baby)t='🎯 つぎ：パズルで列を消して、なかよしゲージをためよう💗';
+ else t=`🎯 ずかんをうめよう（${H.seen.length}/${SP.length}）`;
+ el.textContent=t;el.classList.add('goal');
+}
 /* はじめてのひとへ：チュートリアル */
 const TUT=[
  [null,'ようこそ！🐹','ハムスターをならべて消すパズルだよ。'],
@@ -2092,9 +2122,8 @@ const TUT=[
  ['#bw','けす','たてか横を1列そろえると消えて🪙ゲット！'],
  ['#aki','あきた','育成を楽しみたい人は「あきた」を押すと楽だよ。自動で消して🪙がたまるよ。<br>でも、使いすぎると<b>ハムスターが塩対応</b>になっちゃう💢 ほどほどにね！'],
  ['#gbtn','ガチャ','🪙でハムスターをむかえよう。'],
- ['#cbtn','そだてる','おせわで育てて、あかちゃんも生まれるよ。'],
- ['#zbtn','あつめる','ずかんをうめよう。🌈はウルトラレア！'],
- [null,'スタート！','わからなくなったら「？」を押してね。']
+ ['#hint','つぎにやること','ここに「🎯つぎ」が出るよ。まよったら見てね。'],
+ [null,'スタート！','あそんでいくと、おせわ・ずかん・かけいずが🔓だんだん使えるようになるよ。<br>わからなくなったら「？」を押してね。']
 ];
 let tutI=-1,tutEl=null;
 function tutShow(){
@@ -2113,6 +2142,7 @@ function tutStart(){if(auto)stopAuto();document.querySelectorAll('.modal').forEa
 function tutEnd(){if(tutEl)tutEl.classList.remove('tuthl');tutEl=null;$('tutbg').hidden=$('tutbox').hidden=true;try{localStorage.setItem('pc_tut','1')}catch(e){}}
 $('tutnx').onclick=()=>{tutI++;tutShow()};$('tutsk').onclick=tutEnd;$('tutb').onclick=tutStart;
 {let seen=false;try{seen=!!localStorage.getItem('pc_tut')}catch(e){}if(!seen&&!H.hams.length)setTimeout(tutStart,700)}
+unlockUI(true);
 spawnCage();coinHud();aceHud();
 setTimeout(()=>{const g=groups().find(g=>gv(g)>=100&&pairOK(g));if(g)startDoki(g)},1200);
 setTimeout(checkMany,1800);
