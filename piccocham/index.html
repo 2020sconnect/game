@@ -81,7 +81,6 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #zdt{font-size:13px;line-height:1.6;background:#fff8e6;border-radius:12px;padding:8px 10px;margin:8px 0}
 .card.sec{background:linear-gradient(160deg,#3a2460,#7a4ab0);color:#fff}
 .card.sec .st{color:#ffd93d}
-.card.sec::after{content:'シークレット';position:absolute;top:2px;right:4px;font-size:9px;color:#ffd93d;font-weight:800}
 .hb button.pr{background:#fff;box-shadow:0 2px 0 #ffc2d9}
 .hb button.pr.on{background:var(--pink);color:#fff;box-shadow:0 2px 0 #d13a78}
 .modal{position:fixed;inset:0;background:#5a214055;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
@@ -93,7 +92,7 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 .card canvas{display:block;margin:0 auto}
 .card .st{color:#e0a000;font-size:10px}
 .card .nw{position:absolute;top:2px;left:4px;color:var(--pink);font-weight:800;font-size:10px}
-.card.r4{background:#ffe3ef}.card.r5{background:linear-gradient(#fff3a6,#ffd93d)}
+.card.r4{background:#ffe3ef}
 @keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
 .mrow{display:flex;gap:8px}
 .mrow button{flex:1;height:48px;border-radius:14px;font-weight:800;font-size:16px;background:var(--pink);color:#fff;box-shadow:0 4px 0 #d13a78}
@@ -126,6 +125,41 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 #tvc{display:block;width:100%;border-radius:14px;touch-action:manipulation;cursor:pointer}
 #topv .mbox{width:min(520px,100%)}
 #byel{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;max-height:38dvh;overflow:auto;margin:8px 0;padding:3px}
+
+/* レア度のかざり */
+.card{border:3px solid #eee3e8}
+.card.r2{border-color:#8cc4ff}
+.card.r3{border-color:#5fcf7f;box-shadow:0 0 6px #5fcf7f66}
+.card.r4{border-color:#ff7fb0;animation:pop .35s both,hpulse 1.3s ease-in-out infinite}
+@keyframes hpulse{0%,100%{box-shadow:0 0 4px #ff7fb088}50%{box-shadow:0 0 14px #ff5c9a}}
+.card.r5::after,.card.r6::after,.card.r7::after{position:absolute;top:-8px;right:-6px;font-size:15px;animation:twk .7s ease-in-out infinite alternate;pointer-events:none}
+.card.r5::after{content:'✨'}.card.r6::after{content:'🌟'}.card.r7::after{content:'💫'}
+.card.r5,.card.r6,.card.r7{border-color:transparent;background-size:100% 100%,200% 100%!important;animation:pop .35s both,flick 1.4s ease-in-out infinite,rbmove2 1.2s linear infinite}
+.card.r5{background:linear-gradient(160deg,#fffbe0,#ffe3ef 50%,#e3f1ff) padding-box,linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91) border-box}
+.card.r6{border-width:4px;background:linear-gradient(160deg,#fff3a6,#ffd6e4 50%,#e6d9ff) padding-box,linear-gradient(90deg,#ffd93d,#ff6f91,#fff3a6,#b98aff,#6fc8ff,#ffd93d) border-box}
+.card.r7{border-width:4px;background:linear-gradient(160deg,#3a2460,#7a4ab0) padding-box,linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91) border-box}
+@keyframes rbmove2{to{background-position:0 0,200% 0}}
+@keyframes rbmove{to{background-position:200% 0}}
+@keyframes flick{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) saturate(1.2)}}
+@keyframes twk{from{transform:scale(.6) rotate(-15deg);opacity:.4}to{transform:scale(1.2) rotate(15deg);opacity:1}}
+.card.no canvas{filter:grayscale(1) brightness(.85)}
+.rl.rb{background:linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91)!important;background-size:200% 100%!important;animation:rbmove 1.2s linear infinite;color:#fff!important;text-shadow:0 1px 2px #0006}
+.zleg{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;margin:0 0 8px;font-size:11px;font-weight:800}
+.gban{grid-column:1/-1;text-align:center;font:20px "Dela Gothic One",sans-serif;background:linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rbmove 1s linear infinite,pop .5s both}
+.mbox.flash{animation:mflash .5s linear infinite}
+@keyframes mflash{0%{box-shadow:0 0 0 4px #ff6f91,0 0 0 8px #ffd93d,0 0 30px #ff6f91}33%{box-shadow:0 0 0 4px #6fe07f,0 0 0 8px #6fc8ff,0 0 30px #6fc8ff}66%{box-shadow:0 0 0 4px #b98aff,0 0 0 8px #ff6f91,0 0 30px #b98aff}100%{box-shadow:0 0 0 4px #ff6f91,0 0 0 8px #ffd93d,0 0 30px #ff6f91}}
+/* チュートリアル */
+#tutb{width:28px;height:28px;border-radius:50%;background:var(--yel);font-weight:800;font-size:15px;box-shadow:0 2px 0 #e0b400;flex:none;padding:0}
+#tutbg{position:fixed;inset:0;z-index:36}
+#tutbg.dim{background:rgba(90,33,64,.5)}
+#tutbg[hidden],#tutbox[hidden]{display:none}
+.tuthl{position:relative;z-index:35;border-radius:14px;animation:tglow .8s ease-in-out infinite alternate}
+@keyframes tglow{from{box-shadow:0 0 0 3px #ff5c9a,0 0 0 7px #ffd93d,0 0 0 9999px rgba(90,33,64,.5)}to{box-shadow:0 0 0 6px #ff5c9a,0 0 0 11px #ffd93d,0 0 0 9999px rgba(90,33,64,.5)}}
+#tutbox{position:fixed;left:50%;z-index:40;width:min(360px,calc(100% - 24px));background:#fff;border-radius:18px;padding:10px 14px 12px;box-shadow:0 0 0 4px var(--pink),0 0 0 8px var(--yel),0 10px 30px #0003;text-align:center}
+#tutbox h3{margin:2px 0 6px;font:20px "Dela Gothic One",sans-serif;color:var(--pink)}
+#tutbox p{margin:0 0 10px;font-size:14px;line-height:1.6;text-align:left}
+#tutn{font-size:11px;color:var(--sub);font-weight:800}
+#tutbox .skip{flex:0 0 auto;padding:0 14px;background:var(--pk2);color:var(--ink);box-shadow:0 4px 0 #f3a9c6}
 #byel .card{cursor:pointer;animation:none}
 #byel .card.on{outline:3px solid var(--pink);background:#ffe3ef}
 .byetx{font-size:14px;line-height:1.65;margin:0 0 6px}
@@ -135,7 +169,7 @@ body.salt{filter:grayscale(1) contrast(1.1)}
 </style>
 <div id="app">
  <header>
-  <h1>🐹ピッコチャム</h1>
+  <div style="display:flex;align-items:center;gap:6px"><h1>🐹ピッコチャム</h1><button id="tutb" aria-label="あそびかた">？</button></div>
   <div class="stats">
    <div class="st"><span>スコア</span><b id="sc">0</b></div>
    <div class="st"><span>ベスト</span><b id="bs">0</b></div>
@@ -268,6 +302,8 @@ body.salt{filter:grayscale(1) contrast(1.1)}
   </div>
  </div>
 </div>
+<div id="tutbg" hidden></div>
+<div id="tutbox" hidden><div id="tutn"></div><h3 id="tutt"></h3><p id="tutx"></p><div class="mrow"><button id="tutsk" class="skip">スキップ</button><button id="tutnx">つぎへ</button></div></div>
 <canvas id="fly" style="display:none"></canvas>
 <script>
 {
@@ -768,10 +804,12 @@ function pull(k){
  res.forEach((o,i)=>{
   const sp=SP[o.h.sp],d=document.createElement('div');d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'');d.style.animationDelay=i*90+'ms';
   const c=document.createElement('canvas');hamIcon(c,o.h,52);d.append(c);
-  d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${nm(o.h)} ${SEX(o.h)}</div>`);
+  d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}${rchip(sp.r)}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${nm(o.h)} ${SEX(o.h)}</div>`);
   G.append(d);
   setTimeout(()=>snd(600+sp.r*150,.12,'triangle',.12),i*90);
  });
+ {const mr=Math.max(...sps.map(i=>SP[i].r)),bx=$('gacha').querySelector('.mbox');
+  if(mr>=5){G.insertAdjacentHTML('afterbegin',`<div class="gban">${mr>=7?'💫シークレット！？💫':mr>=6?'🌟レジェンドきた！！🌟':'🌈ウルトラレアきた！🌈'}</div>`);bx.classList.add('flash');clearTimeout(pull.f);pull.f=setTimeout(()=>bx.classList.remove('flash'),2600);vib([40,30,40,30,80])}}
  if(Math.max(...sps.map(i=>SP[i].r))>=4)setTimeout(()=>{[0,1,2,3,4].forEach(j=>setTimeout(()=>snd(660*Math.pow(1.19,j),.2,'sine',.15),j*90));vib([30,40,30])},k*90);
 }
 $('gbtn').onclick=()=>{$('gres').innerHTML='<div class="empty">🪙10で1回まわせるよ。コインは列を消すとふえるよ（「あきた」でもちょっぴりたまる）</div>';coinHud();$('gacha').hidden=false};
@@ -1550,11 +1588,11 @@ function drawFace(g,x,y,s,h,col){
  else if(mo===2){g.fillStyle='#ff8fb0';g.beginPath();g.ellipse(x+hh*.05,y+hh*.37,hh*.07,hh*.08,0,0,7);g.fill()}
 }
 /* わかりやすいハムずかん */
-const RLB=['','ノーマル','ちょっとレア','レア','すごくレア','ちょうレア','まぼろし','シークレット'];
+const RLB=['','ノーマル','レア','スーパーレア','ハイパーレア','ウルトラレア','レジェンド','シークレット'];
 const RCL=['','#efe6ea','#d8ecff','#c9f0c9','#ffd6e4','#ffd93d','#d9c2ff','#3a2460'];
 const HATN=['麦わら帽子','ベレー帽','ニット帽','シルクハット','花かんむり','キャップ'];
 const FACEN=['ふつう','にこにこ','きらきら','ねむそう'];
-const rchip=r=>`<span class="rl" style="background:${RCL[r]};color:${r>=7?'#ffd93d':'#5a2140'}">${RLB[r]}</span>`;
+const rchip=r=>`<span class="rl${r>=5?' rb':''}" style="background:${RCL[r]};color:${r>=7?'#ffd93d':'#5a2140'}">${r>=7?'💫':r>=6?'🌟':r>=5?'🌈':''}${RLB[r]}</span>`;
 function rateText(i){
  const sp=SP[i];
  if(sp.mix){const r=MIX.find(m=>m[2]===i);return`でかた：かけあわせ（${SP[r[0]].n} × ${SP[r[1]].n}）`}
@@ -1565,11 +1603,11 @@ function rateText(i){
 }
 function openZukan(){
  const got=SP.filter((s,i)=>H.seen.includes(i)).length;
- $('zkc').textContent=`${got} / ${SP.length} しゅるい　${got>=SP.length?'コンプリート！🎉':'コンプで🪙100プレゼント'}　カードをタップするとくわしく見られるよ`;
+ $('zkc').innerHTML=`${got} / ${SP.length} しゅるい　${got>=SP.length?'コンプリート！🎉':'コンプで🪙100プレゼント'}<br>カードをタップするとくわしく見られるよ<div class="zleg">${RLB.slice(1).map((l,j)=>{const r=j+1,t=SP.filter(x=>x.r===r).length,g=SP.filter((x,i)=>x.r===r&&H.seen.includes(i)).length;return`<span>${rchip(r)} ${g}/${t}</span>`}).join('')}</div>`;
  const G=$('zk');G.innerHTML='';
- SP.forEach((sp,i)=>{
+ SP.map((sp,i)=>[sp,i]).sort((a,b)=>a[0].r-b[0].r||a[1]-b[1]).forEach(([sp,i],k)=>{
   const have=H.seen.includes(i),n=H.hams.filter(h=>h.sp===i).length,d=document.createElement('div');
-  d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'')+(have?'':' no');d.dataset.i=i;d.style.animationDelay=i*25+'ms';
+  d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'')+(have?'':' no');d.dataset.i=i;d.style.animationDelay=k*25+'ms';
   const c=document.createElement('canvas');hamIcon(c,{sp:have?i:-1,baby:false},56);d.append(c);
   d.insertAdjacentHTML('beforeend',`${rchip(sp.r)}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${have?sp.n:'？？？'}</b></div><div style="font-size:10px">${have?'特性：'+TR[i][1]:'まだあってない'}</div><div style="font-size:10px">${have?'いま '+n+' ひき':''}</div>`);
   G.append(d);
@@ -1582,7 +1620,7 @@ function openZd(i){
  mine.forEach(trait);
  hamIcon($('zdi'),{sp:have?i:-1,baby:false},110);
  $('zdn').textContent=have?sp.n:'？？？';
- $('zdr').innerHTML=`${rchip(sp.r)} <span style="color:#e0a000">${'★'.repeat(sp.r)}</span>`;
+ $('zdr').innerHTML=`<span style="font-size:15px;display:inline-block;transform:scale(1.4);margin:4px 0">${rchip(sp.r)}</span><br><span style="color:#e0a000">${'★'.repeat(sp.r)}</span>`;$('zkd').querySelector('.mbox').classList.toggle('flash',sp.r>=5&&have);
  const big=sp.big?`大きさ：ジャンガリアンの${sp.big}倍`:'大きさ：ふつう';
  if(have)$('zdt').innerHTML=`<b>特性：${T[1]}</b><br>${T[2]}<br>${rateText(i)}<br>${big}`;
  else if(sp.secret)$('zdt').innerHTML='シークレット。とてもまれにしか会えないよ…';
@@ -1655,6 +1693,35 @@ function drawKinka(g,x,y,s,col,M){
 /* あそんだ人数（GitHubのページで、スマホ1台につき1回だけ数える） */
 (()=>{const U='https://abacus.jasoncameron.dev/',K='2020sconnect-game/piccocham-players',live=location.hostname.endsWith('github.io');let first=false;try{first=live&&!localStorage.getItem('pc_counted')}catch(e){}
 fetch(U+(first?'hit/':'get/')+K).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(first)try{localStorage.setItem('pc_counted','1')}catch(e){}const el=$('players');el.textContent='これまでに '+(d.value|0).toLocaleString()+' 人があそんだよ！';el.hidden=false}).catch(()=>{})})();
+/* はじめてのひとへ：チュートリアル */
+const TUT=[
+ [null,'ようこそ！🐹','「ピッコチャム」は、ハムスターのブロックをならべて消すパズルと、ハムスターのおせわがいっしょになったゲームだよ。'],
+ ['#tray','ピースをえらぶ','下にある3つのハムスターブロックを、ゆびで盤面までドラッグして置いてね。<br><b>タップするとくるっと回転</b>するよ。'],
+ ['#bw','そろえて消す','<b>たてか横を1列ぜんぶうめる</b>と、ポンッと消えてコイン🪙がもらえるよ。いっぺんにたくさん消すとボーナス！<br>3つともどこにも置けなくなったらゲームオーバー。'],
+ ['#aki','あきたボタン','つかれたら「あきた」で自動で消してくれるよ。でも、たよりすぎると…ハムスターがおこるかも？💢'],
+ ['#gbtn','ガチャ','コインでハムガチャ！いろんなハムスターをおうちにむかえよう。<br>さいしょに🪙30あるから、<b>3回まわせるよ</b>。'],
+ ['#cbtn','おせわ','ごはんやなでなでで育てよう。Lv3のオスとメスがなかよくなると、<b>あかちゃん</b>が生まれるよ。'],
+ ['#zbtn','ずかん','あつめたハムスターはずかんにのるよ。<b>🌈レインボーにかがやくウルトラレア</b>や、なぞのシークレットをさがそう！'],
+ ['#cage','おうち','ハムスターたちがくらすケージだよ。タップすると上から見られるよ。'],
+ [null,'さあ、はじめよう！','わからなくなったら、左上の「？」でいつでもこの説明が見られるよ。']
+];
+let tutI=-1,tutEl=null;
+function tutShow(){
+ if(tutEl)tutEl.classList.remove('tuthl');
+ const st=TUT[tutI];if(!st){tutEnd();return}
+ tutEl=st[0]?document.querySelector(st[0]):null;if(tutEl)tutEl.classList.add('tuthl');
+ $('tutbg').classList.toggle('dim',!tutEl);
+ $('tutt').textContent=st[1];$('tutx').innerHTML=st[2];$('tutn').textContent=(tutI+1)+' / '+TUT.length;
+ $('tutnx').textContent=tutI===TUT.length-1?'あそぶ！':'つぎへ';$('tutsk').hidden=tutI===TUT.length-1;
+ const B=$('tutbox');B.style.top=B.style.bottom='';
+ if(!tutEl){B.style.top='50%';B.style.transform='translate(-50%,-50%)'}
+ else{B.style.transform='translateX(-50%)';const r=tutEl.getBoundingClientRect();if(r.top+r.height/2>innerHeight*.5)B.style.top='max(14px,env(safe-area-inset-top))';else B.style.bottom='max(14px,env(safe-area-inset-bottom))'}
+ snd(880,.06,'sine',.1);
+}
+function tutStart(){if(auto)stopAuto();document.querySelectorAll('.modal').forEach(m=>{if(m.id!=='doki')m.hidden=true});tutI=0;$('tutbg').hidden=$('tutbox').hidden=false;tutShow()}
+function tutEnd(){if(tutEl)tutEl.classList.remove('tuthl');tutEl=null;$('tutbg').hidden=$('tutbox').hidden=true;try{localStorage.setItem('pc_tut','1')}catch(e){}}
+$('tutnx').onclick=()=>{tutI++;tutShow()};$('tutsk').onclick=tutEnd;$('tutb').onclick=tutStart;
+{let seen=false;try{seen=!!localStorage.getItem('pc_tut')}catch(e){}if(!seen&&!H.hams.length)setTimeout(tutStart,700)}
 spawnCage();coinHud();aceHud();
 setTimeout(()=>{if(H.gauge>=100)startDoki()},1200);
 setTimeout(checkMany,1800);
