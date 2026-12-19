@@ -122,7 +122,7 @@ h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;flex:1}
   <div id="sstat"></div>
   <p id="snext"></p>
   <button id="bseeB" hidden>🎁 ボーナスを みる</button>
-  <p id="bhint" style="margin:0;text-align:center;font-size:14px;opacity:.8">3たい0で かつか、スタンプが3こたまるごとに ボーナスが でるよ！</p>
+  <p id="bhint" style="margin:0;text-align:center;font-size:14px;opacity:.8">かつたびに ボーナスが でるよ！</p>
 </section>
 <section id="game" hidden>
   <div id="score"></div>
@@ -346,7 +346,7 @@ async function end(){
   if(won){addWin(ch.id);meta.st++;meta.cur++;meta.best=Math.max(meta.best,meta.cur);saveM();const nu=C.find(c=>c.lock===meta.st);
     mouth($('charBox'),'sad');jingle();confetti();$('guide').textContent=`${ch.name}にかった！⭐スタンプ ゲット！（${meta.cur}れんしょう）`;await say(ch.lose);
     if(my!==gid)return;if(nu){await wait(300);jingle();confetti();await say(`ひみつのキャラ、${nu.name}が でてきたよ！`,`🎁 ひみつのキャラ「${nu.name}」が でてきた！`)}
-    if(my!==gid)return;if(os===0||meta.st%3===0){meta.bn=(meta.bn||0)+1;saveM();await wait(300);if(my!==gid)return;jingle();confetti();await say('ボーナス とくてん！','🎉 ボーナス とくてん！');if(my!==gid)return;showBonus()}}
+    if(my!==gid)return;{meta.bn=(meta.bn||0)+1;saveM();await wait(300);if(my!==gid)return;jingle();confetti();await say('ボーナス とくてん！','🎉 ボーナス とくてん！');if(my!==gid)return;showBonus()}}
   else{meta.cur=0;saveM();mouth($('charBox'),'open');bounce();$('guide').textContent=ch.name+'のかち！';await say(ch.win)}
   if(my!==gid)return;busy=false;setUI('end');
 }
