@@ -166,6 +166,49 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
 .gban{grid-column:1/-1;text-align:center;font:20px "Dela Gothic One",sans-serif;background:linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rbmove 1s linear infinite,pop .5s both}
 .mbox.flash{animation:mflash .5s linear infinite}
 @keyframes mflash{0%{box-shadow:0 0 0 4px #ff6f91,0 0 0 8px #ffd93d,0 0 30px #ff6f91}33%{box-shadow:0 0 0 4px #6fe07f,0 0 0 8px #6fc8ff,0 0 30px #6fc8ff}66%{box-shadow:0 0 0 4px #b98aff,0 0 0 8px #ff6f91,0 0 30px #b98aff}100%{box-shadow:0 0 0 4px #ff6f91,0 0 0 8px #ffd93d,0 0 30px #ff6f91}}
+
+/* ガチャえんしゅつ */
+#gstage{height:230px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(circle at 50% 60%,#fff8e6,#ffe3ef);margin-bottom:8px}
+#gstage[hidden],#gskip[hidden]{display:none}
+#gskip{display:block;margin:0 auto 8px;height:34px;padding:0 16px;border-radius:17px;background:var(--pk2);font-weight:800;font-size:13px}
+.gm{position:relative;width:150px;height:200px}
+.gdome{position:absolute;left:15px;top:0;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffee,#d8ecffaa);box-shadow:inset 0 0 0 5px #fff,0 0 0 5px var(--pink);overflow:hidden}
+.gdome i{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid #0002}
+.gm.spin .gdome i{animation:jig .18s ease-in-out infinite alternate}
+@keyframes jig{to{transform:translate(4px,-7px) rotate(25deg)}}
+.gbody{position:absolute;left:10px;top:105px;width:130px;height:95px;border-radius:14px;background:linear-gradient(var(--pink),#ff3d86);box-shadow:0 5px 0 #c42a6a}
+.ghole{position:absolute;left:45px;top:55px;width:40px;height:28px;border-radius:8px;background:#7a2048}
+.ghandle{position:absolute;left:52px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 4px #fff}
+.ghandle::after{content:'';position:absolute;left:10px;top:-6px;width:6px;height:38px;border-radius:3px;background:#fff}
+.gm.spin .ghandle{animation:hd .9s ease-in-out}
+@keyframes hd{to{transform:rotate(360deg)}}
+.cap{position:relative;width:96px;height:96px;cursor:pointer;animation:cdrop .55s cubic-bezier(.3,1.6,.5,1) both}
+.cap .ct,.cap .cb{position:absolute;left:0;width:96px;height:48px;transition:transform .45s,opacity .45s}
+.cap .ct{top:0;border-radius:48px 48px 0 0;background:var(--cc,#fff);box-shadow:inset 0 -3px 0 #0001}
+.cap .cb{top:48px;border-radius:0 0 48px 48px;background:#fffdf8;box-shadow:inset 0 0 0 3px #0001}
+.cap .ct::after{content:'';position:absolute;left:18px;top:12px;width:22px;height:12px;border-radius:50%;background:#fff9}
+.cap.c1{--cc:#f2eef0}.cap.c2{--cc:#8cc4ff}.cap.c3{--cc:#6fd38a}.cap.c4{--cc:#ff7fb0}
+.cap.c5 .ct,.cap.c6 .ct,.cap.c7 .ct{background:linear-gradient(90deg,#ff6f91,#ffd93d,#6fe07f,#6fc8ff,#b98aff,#ff6f91);background-size:200% 100%;animation:rbmove .8s linear infinite}
+.cap.c6 .ct{background:linear-gradient(90deg,#ffd93d,#ff6f91,#fff3a6,#b98aff,#ffd93d);background-size:200% 100%}
+.cap.c7 .ct{background:linear-gradient(90deg,#3a2460,#b98aff,#3a2460,#6fc8ff,#3a2460);background-size:200% 100%}
+.cap.c4,.cap.c5,.cap.c6,.cap.c7{filter:drop-shadow(0 0 10px var(--cg,#ff7fb0))}
+.cap.c5{--cg:#ffd93d}.cap.c6{--cg:#ffb300}.cap.c7{--cg:#b98aff}
+@keyframes cdrop{from{transform:translateY(-220px)}}
+.cap.sh{animation:csh .35s ease-in-out}
+@keyframes csh{20%{transform:rotate(-16deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
+.cap.up{animation:cup .5s ease-out}
+@keyframes cup{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.cap.op .ct{transform:translateY(-70px) rotate(-35deg);opacity:0}
+.cap.op .cb{transform:translateY(40px);opacity:0}
+.gtap{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--pink);animation:twk .6s ease-in-out infinite alternate}
+.gq{position:absolute;top:14px;left:0;right:0;text-align:center;font:26px "Dela Gothic One",sans-serif;color:var(--pink);text-shadow:0 2px 0 var(--yel);animation:pop .4s both}
+.gburst{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--bc,#fff);animation:gb .7s ease-out forwards;pointer-events:none}
+@keyframes gb{to{transform:scale(28);opacity:0}}
+.grays{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px;background:repeating-conic-gradient(from 0deg,#fff8 0 8deg,#fff0 8deg 20deg);animation:spin 3s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gnum{position:absolute;bottom:6px;right:10px;font-size:11px;font-weight:800;color:var(--sub)}
+.gbig{position:relative;text-align:center;animation:pop .45s both}
+.gbig b{display:block;font-size:16px}
 /* チュートリアル */
 #tutb{width:28px;height:28px;border-radius:50%;background:var(--yel);font-weight:800;font-size:15px;box-shadow:0 2px 0 #e0b400;flex:none;padding:0}
 #tutbg{position:fixed;inset:0;z-index:36}
@@ -220,7 +263,9 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
  <div id="gacha" class="modal" hidden>
   <div class="mbox">
    <h3>ハムガチャ</h3>
+   <div id="gstage" hidden></div>
    <div id="gres"></div>
+   <button id="gskip" hidden>ぜんぶひらく ▶▶</button>
    <div class="mrow"><button id="g1">1回 🪙10</button><button id="g10">10連 🪙90</button></div>
    <p class="msub">10連は★3以上が1つかくてい　★5ひまわりハムは2%<br>掛け合わせでしか生まれないレアハムもいるよ<br>ゴールデンハムスター10%　チンチラ1%　モモンガは75回に1回　キンカジューは150回に1回<br>✨シークレットもいるよ…？</p>
    <button class="mclose">とじる</button>
@@ -882,19 +927,8 @@ function pull(k){
  H.coins-=cost;const sps=[];for(let i=0;i<k;i++)sps.push(rollSp());
  if(k===10&&!sps.some(i=>SP[i].r>=3))sps[9]=rollSp(3);
  const res=sps.map(sp=>{const isNew=!H.seen.includes(sp);if(isNew)H.seen.push(sp);const h=newHam(sp);H.hams.push(h);return{h,isNew}});
- hsave();coinHud();spawnCage();setTimeout(checkComp,k*90+500);setTimeout(checkMany,k*90+1400);
- {const mo=res.find(o=>['momo','chin'].includes(SP[o.h.sp].kind));if(mo)setTimeout(()=>momoCheck(mo.h),k*90+900)}
- const G=$('gres');G.innerHTML='';
- res.forEach((o,i)=>{
-  const sp=SP[o.h.sp],d=document.createElement('div');d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'');d.style.animationDelay=i*90+'ms';d.dataset.hid=o.h.id;
-  const c=document.createElement('canvas');hamIcon(c,o.h,52);d.append(c);
-  d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}${rchip(sp.r)}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${nm(o.h)} ${SEX(o.h)}</div>`);
-  G.append(d);
-  setTimeout(()=>snd(600+sp.r*150,.12,'triangle',.12),i*90);
- });
- {const mr=Math.max(...sps.map(i=>SP[i].r)),bx=$('gacha').querySelector('.mbox');
-  if(mr>=5){G.insertAdjacentHTML('afterbegin',`<div class="gban">${mr>=7?'💫シークレット！？💫':mr>=6?'🌟レジェンドきた！！🌟':'🌈ウルトラレアきた！🌈'}</div>`);bx.classList.add('flash');clearTimeout(pull.f);pull.f=setTimeout(()=>bx.classList.remove('flash'),2600);vib([40,30,40,30,80])}}
- if(Math.max(...sps.map(i=>SP[i].r))>=4)setTimeout(()=>{[0,1,2,3,4].forEach(j=>setTimeout(()=>snd(660*Math.pow(1.19,j),.2,'sine',.15),j*90));vib([30,40,30])},k*90);
+ hsave();coinHud();spawnCage();
+ gachaShow(res);
 }
 $('gbtn').onclick=()=>{$('gres').innerHTML='<div class="empty">🪙10で1回まわせるよ。コインは列を消すとふえるよ（「あきた」でもちょっぴりたまる）</div>';coinHud();$('gacha').hidden=false};
 $('g1').onclick=()=>pull(1);$('g10').onclick=()=>pull(10);
@@ -1899,6 +1933,66 @@ $('prfav').onclick=()=>{const h=prH;if(!h||h.gone)return;
  h.fav=!h.fav;hsave();snd(h.fav?1200:600,.1,'sine',.12);$('prfav').textContent=h.fav?'⭐おきにいり':'☆おきにいりにする';$('prn').innerHTML=`${h.fav?'⭐':''}${nm(h)} ${SEX(h)}`;if(!$('care').hidden)renderCare()};
 $('prtree').onclick=()=>{if(!prH)return;$('prof').hidden=true;openTree(prH.id)};
 $('gres').onclick=e=>{const d=e.target.closest('.card[data-hid]');if(d)openProf(d.dataset.hid)};
+/* ガチャのわくわく演出 */
+let gq=null;
+const CAPC=['','#ffffff','#8cc4ff','#6fd38a','#ff7fb0','#ffd93d','#ffb300','#b98aff'];
+function gT(f,ms){const id=setTimeout(f,ms);if(gq)gq.tm.push(id);return id}
+function gAddCard(o,i,quiet){
+ const sp=SP[o.h.sp],d=document.createElement('div');d.className='card r'+sp.r+(sp.mix?' mix':'')+(sp.secret?' sec':'');d.dataset.hid=o.h.id;
+ const c=document.createElement('canvas');hamIcon(c,o.h,52);d.append(c);
+ d.insertAdjacentHTML('beforeend',`${o.isNew?'<span class="nw">NEW</span>':''}${rchip(sp.r)}<div class="st">${'★'.repeat(sp.r)}</div><div><b>${sp.n}</b></div><div>${nm(o.h)} ${SEX(o.h)}</div>`);
+ $('gres').append(d);if(!quiet)snd(600+sp.r*150,.12,'triangle',.12);
+}
+function gachaShow(res){
+ $('gres').innerHTML='';const st=$('gstage');st.hidden=false;$('gskip').hidden=res.length<2;
+ $('g1').disabled=$('g10').disabled=true;
+ gq={res,i:0,tm:[],fast:res.length>1?.6:1};
+ st.innerHTML=`<div class="gm spin"><div class="gdome">${Array.from({length:11},(_,j)=>`<i style="left:${(j*37)%90}px;top:${30+(j*29)%70}px;background:${CAPC[1+j%7]}"></i>`).join('')}</div><div class="gbody"><div class="ghandle"></div><div class="ghole"></div></div></div>`;
+ [0,1,2,3,4,5].forEach(j=>gT(()=>snd(300+j*40,.05,'square',.05),j*130));
+ gT(()=>{snd(500,.1,'triangle',.1);gNext()},950);
+}
+function gNext(){
+ if(!gq)return;const st=$('gstage');
+ if(gq.i>=gq.res.length){gachaEnd();return}
+ const o=gq.res[gq.i],r=SP[o.h.sp].r,f=gq.fast;
+ let show=r;if(r>=4&&Math.random()<.5)show=Math.max(1,r-1-(Math.random()<.35?1:0));
+ st.innerHTML=`<div class="cap c${show}" id="gcap"><div class="ct"></div><div class="cb"></div></div><p class="gtap">タップしてあける！</p>${gq.res.length>1?`<div class="gnum">${gq.i+1} / ${gq.res.length}</div>`:''}`;
+ const cap=$('gcap');let opened=false;
+ snd(260,.12,'triangle',.12);vib(15);
+ const shake=(t,v)=>gT(()=>{if(opened)return;cap.classList.remove('sh','up');void cap.offsetWidth;cap.classList.add('sh');snd(v,.08,'triangle',.1);vib(10)},t*f);
+ shake(650,500);shake(1050,600);shake(1450,720);
+ if(show<r)gT(()=>{if(opened)return;cap.classList.remove('sh');void cap.offsetWidth;cap.className='cap c'+r+' up';st.insertAdjacentHTML('afterbegin','<div class="gq">！？</div>');
+  [0,1,2].forEach(j=>setTimeout(()=>snd(880*Math.pow(1.26,j),.12,'sine',.14),j*70));vib([30,30,60])},1800*f);
+ const open=()=>{if(opened||!gq)return;opened=true;
+  cap.classList.add('op');
+  st.insertAdjacentHTML('beforeend',`${r>=4?'<div class="grays"></div>':''}<div class="gburst" style="--bc:${CAPC[r]}"></div>`);
+  snd(r>=5?1320:900,.2,'sine',.16);
+  gT(()=>{
+   const sp=SP[o.h.sp],c=document.createElement('canvas');hamIcon(c,o.h,96);
+   st.querySelector('.cap')?.remove();st.querySelector('.gtap')?.remove();st.querySelector('.gq')?.remove();
+   const bx=document.createElement('div');bx.className='gbig';bx.append(c);
+   bx.insertAdjacentHTML('beforeend',`${o.isNew?'<b style="color:#ff5c9a">NEW！</b>':''}${rchip(sp.r)}<b>${sp.n}</b>`);st.append(bx);
+   if(r>=5){const mb=$('gacha').querySelector('.mbox');mb.classList.add('flash');setTimeout(()=>mb.classList.remove('flash'),2200);
+    st.insertAdjacentHTML('afterbegin',`<div class="gq">${r>=7?'💫シークレット！💫':r>=6?'🌟レジェンド！！🌟':'🌈ウルトラレア！🌈'}</div>`);
+    [0,1,2,3,4,5,6].forEach(j=>setTimeout(()=>snd(784*Math.pow(1.12,j),.18,'sine',.14),j*70));vib([40,30,40,30,80])}
+   else if(r>=4){[0,1,2,3].forEach(j=>setTimeout(()=>snd(660*Math.pow(1.19,j),.18,'sine',.14),j*80));vib([30,40,30])}
+   gAddCard(o,gq.i,true);
+   gT(()=>{gq.i++;gNext()},(r>=5?1900:r>=4?1200:800)*f);
+  },420);
+ };
+ cap.onclick=open;gT(open,(show<r?3000:2400)*f);
+}
+function gachaEnd(){
+ if(!gq)return;const res=gq.res;gq.tm.forEach(clearTimeout);gq=null;
+ $('gstage').hidden=true;$('gskip').hidden=true;coinHud();
+ const mr=Math.max(...res.map(o=>SP[o.h.sp].r));
+ if(mr>=5)$('gres').insertAdjacentHTML('afterbegin',`<div class="gban">${mr>=7?'💫シークレットゲット！💫':mr>=6?'🌟レジェンドゲット！🌟':'🌈ウルトラレアゲット！🌈'}</div>`);
+ setTimeout(checkComp,500);setTimeout(checkMany,1400);
+ const mo=res.find(o=>['momo','chin'].includes(SP[o.h.sp].kind));if(mo)setTimeout(()=>momoCheck(mo.h),900);
+}
+$('gskip').onclick=()=>{if(!gq)return;gq.tm.forEach(clearTimeout);gq.tm=[];const shown=$('gres').children.length;gq.res.slice(shown).forEach((o,j)=>gAddCard(o,shown+j,true));snd(900,.1,'sine',.12);gachaEnd()};
+$('gacha').querySelector('.mclose').addEventListener('click',()=>{if(gq)$('gskip').onclick()});
+$('gacha').addEventListener('click',e=>{if(e.target===$('gacha')&&gq)$('gskip').onclick()});
 /* はじめてのひとへ：チュートリアル */
 const TUT=[
  [null,'ようこそ！🐹','「ピッコチャム」は、ハムスターのブロックをならべて消すパズルと、ハムスターのおせわがいっしょになったゲームだよ。'],
