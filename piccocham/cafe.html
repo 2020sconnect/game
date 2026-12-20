@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ハムカフェリズム</title>
+<meta name="claude:search" content="ハムスターのカフェで、ボカロ風のオリジナル曲に合わせてタピオカ・クレープ・ドーナツ・ラテを出すリズムゲーム。上から落ちてくるメニューが線に重なったらボタンをタップ。やさしい・ふつう・むずかしいの3段階。音ゲー、タップゲーム。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f6;--pk:#ff5f9e;--yl:#ffe066;--ink:#4a2338;--wh:#fff;--mint:#9ee6cf}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#ffe3ef,#fff6e0);color:var(--ink);font:16px/1.5 "Zen Maru Gothic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;font-weight:900;border:0;border-radius:999px;cursor:pointer;min-height:48px;padding:0 24px;color:var(--wh);background:var(--pk);box-shadow:0 5px 0 #c93a74}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c93a74}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:auto;padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+#top{display:flex;justify-content:space-between;align-items:center;font-weight:900;padding:0 4px}
+#top b{font-size:26px;color:var(--pk)}
+#combo{font-size:18px;color:#c98a00}
+#bar{height:8px;background:var(--wh);border-radius:9px;overflow:hidden;margin:4px 0 6px}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9ec4,#ffe066)}
+#stage{position:relative;flex:1;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;border-radius:18px}
+#judge{position:absolute;top:44%;left:0;right:0;text-align:center;font-size:36px;font-weight:900;color:var(--pk);text-shadow:0 3px 0 #fff;opacity:0;transition:opacity .3s;pointer-events:none}
+#judge.on{opacity:1;transition:none}
+#pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+#pads button{min-height:72px;padding:0;border-radius:20px;font-size:34px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#pads button small{font-size:10px}
+#pads button:nth-child(1){background:#c98a5a;box-shadow:0 5px 0 #8a5a30}
+#pads button:nth-child(2){background:#ff8fb8;box-shadow:0 5px 0 #d1588a}
+#pads button:nth-child(3){background:#f2b705;box-shadow:0 5px 0 #b38500}
+#pads button:nth-child(4){background:#7cc4a8;box-shadow:0 5px 0 #4a9478}
+#pads button.hit{filter:brightness(1.25);transform:translateY(3px)}
+.cover{position:fixed;inset:0;background:rgba(255,236,244,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;z-index:5}
+.cover h1{font-size:38px;line-height:1.1;margin:0;color:var(--pk);text-shadow:0 4px 0 #fff}
+.cover p{margin:0;max-width:22em}
+.menu{font-size:34px;letter-spacing:6px}
+.lv{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lv button.y{background:#f2b705;box-shadow:0 5px 0 #b38500}
+.lv button.v{background:#8a5cf6;box-shadow:0 5px 0 #5b33b8}
+.big{font-size:56px;font-weight:900;color:var(--pk)}
+.hide{display:none!important}
+.song{font-size:13px;font-weight:900;color:#8a5cf6}
+</style>
+<div id="app">
+  <div id="top"><span>スコア <b id="score">0</b></span><span id="combo"></span><span id="served">☕ 0</span></div>
+  <div id="bar"><i id="prog"></i></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="judge"></div></div>
+  <div id="pads">
+    <button data-k="0">🧋<small>タピオカ</small></button>
+    <button data-k="1">🍓<small>クレープ</small></button>
+    <button data-k="2">🍩<small>ドーナツ</small></button>
+    <button data-k="3">🍵<small>ラテ</small></button>
+  </div>
+</div>
+
+<div class="cover" id="title">
+  <div class="menu">🧋🍓🍩🍵</div>
+  <h1>ハムカフェ<br>リズム</h1>
+  <p class="song">♪ オリジナル曲「チャムチャム☆カフェタイム」</p>
+  <p>上からメニューがおちてくるよ。<br>線にピッタリ重なったら、同じボタンをタップ！<br>おきゃくさんにどんどん出して、カフェをだいはんじょうさせよう</p>
+  <div class="lv">
+    <button data-lv="0">やさしい</button>
+    <button class="y" data-lv="1">ふつう</button>
+    <button class="v" data-lv="2">むずかしい</button>
+  </div>
+</div>
+
+<div class="cover hide" id="result">
+  <h1 id="rTitle">だいはんじょう！</h1>
+  <div class="big" id="rScore">0</div>
+  <p id="rText"></p>
+  <p id="rCoin" style="font-weight:900;color:#c98a00"></p>
+  <button id="again">もういちど</button>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ITEM=['🧋','🍓','🍩','🍵'],ICOL=['#c98a5a','#ff8fb8','#f2b705','#7cc4a8'];
+
+/* ===== 曲：オリジナル「チャムチャム☆カフェタイム」（ボカロ風） ===== */
+// コード進行（王道進行）F G Em Am を C5=72 からの半音で
+const CH=[[5,9,12],[7,11,14],[4,7,11],[9,12,16]];
+const ROOT=[5,7,4,9];
+// メロディ [16分の位置, C5からの半音, 長さ(16分)]
+const VERSE=[
+ [[0,9,2],[2,9,2],[4,7,2],[6,9,2],[8,12,4],[12,9,4]],
+ [[0,7,2],[2,7,2],[4,5,2],[6,7,2],[8,11,4],[12,7,4]],
+ [[0,4,2],[2,7,2],[4,11,2],[6,12,2],[8,11,2],[10,7,2],[12,4,4]],
+ [[0,9,4],[4,7,2],[6,9,2],[8,12,6],[14,14,2]]
+];
+const CHORUS=[
+ [[0,12,2],[2,12,2],[4,14,2],[6,12,2],[8,17,3],[11,16,3],[14,14,2]],
+ [[0,14,2],[2,14,2],[4,16,2],[6,14,2],[8,19,4],[12,17,2],[14,16,2]],
+ [[0,16,2],[2,14,2],[4,12,2],[6,11,2],[8,12,2],[10,14,2],[12,16,4]],
+ [[0,16,2],[2,17,2],[4,16,2],[6,14,2],[8,12,8]]
+];
+// 曲の流れ：イントロ2小節 → Aメロ8 → サビ8 → Aメロ8 → サビ8 → おわり1
+const PLAN=[];
+PLAN.push({type:'intro'},{type:'intro'});
+for(const sec of['v','c','v','c'])for(let b=0;b<8;b++)PLAN.push({type:sec,bar:b%4});
+PLAN.push({type:'end'});
+const BPM=[132,148,164];
+const hz=n=>440*2**((n-69)/12);
+let ac,master,noiseBuf;
+function audio(){
+ if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+ master=ac.createGain();master.gain.value=.85;master.connect(comp).connect(ac.destination);
+ noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(g,t,a,v,d){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g,t,.002,.9,.22);o.connect(g).connect(master);o.start(t);o.stop(t+.25)}
+function noise(t,hp,v,d){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;env(g,t,.001,v,d);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+d+.02)}
+function bass(t,n,d){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=hz(n);f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(300,t+d);env(g,t,.005,.32,d);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+d+.02)}
+function pad(t,ns,d){for(const n of ns){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.08);g.gain.setValueAtTime(.045,t+d-.1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.02)}}
+function pluck(t,n,v=.06){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=hz(n);env(g,t,.002,v,.12);o.connect(g).connect(master);o.start(t);o.stop(t+.14)}
+// 高い声みたいな電子音（フォルマント）：ラ・ラ・ロ…と歌っているように聞こえる
+const VOW=[[800,1200],[800,1200],[500,900],[700,1100]];
+function voice(t,n,d,vi){
+ const o=ac.createOscillator(),o2=ac.createOscillator();o.type='sawtooth';o2.type='square';o.frequency.value=o2.frequency.value=hz(n);o2.detune.value=8;
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=5.8;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(d>.25?9:0,t+Math.min(d,.25));lfo.connect(lg);lg.connect(o.detune);lg.connect(o2.detune);
+ // しゃくり：音の頭を少し下からすべらせる
+ o.frequency.setValueAtTime(hz(n-1),t);o.frequency.exponentialRampToValueAtTime(hz(n),t+.04);
+ const[f1,f2]=VOW[vi%VOW.length],b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain(),mx=ac.createGain();
+ b1.type=b2.type='bandpass';b1.frequency.value=f1;b1.Q.value=5;b2.frequency.value=f2;b2.Q.value=7;lp.type='lowpass';lp.frequency.value=3200;mx.gain.value=.5;
+ o.connect(b1);o.connect(b2);o2.connect(lp);lp.connect(mx);b1.connect(g);b2.connect(g);mx.connect(g);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.34,t+.015);g.gain.setValueAtTime(.3,t+Math.max(.02,d-.05));g.gain.linearRampToValueAtTime(0,t+d);
+ g.connect(master);for(const x of[o,o2,lfo]){x.start(t);x.stop(t+d+.03)}
+}
+function playSong(st,bpm){
+ const s16=60/bpm/4,mel=[];let bar=0,vi=0;
+ for(const P of PLAN){
+  const t0=st+bar*16*s16,c=P.bar??(bar%4);
+  if(P.type==='end'){kick(t0);noise(t0,3000,.25,.6);pad(t0,CH[0].map(n=>n+60),s16*16);bass(t0,ROOT[0]+36,s16*8);break}
+  for(let i=0;i<16;i++){const t=t0+i*s16;
+   if(i%4===0)kick(t);
+   if(P.type!=='intro'&&(i===4||i===12))noise(t,1800,.32,.14);
+   if(i%2===1)noise(t,7000,.08,.04);
+   if(P.type!=='intro'&&i%2===0)bass(t,ROOT[c]+36+(i%4===2?12:0),s16*1.8);
+   if(P.type==='c'||P.type==='intro'){const ch=CH[c];pluck(t,ch[i%3]+84,P.type==='intro'?.05:.035)}
+  }
+  if(P.type!=='intro')pad(t0,CH[c].map(n=>n+60),s16*16);
+  if(P.type==='v'||P.type==='c'){
+   for(const[p,n,l]of(P.type==='v'?VERSE:CHORUS)[c]){const t=t0+p*s16,d=l*s16*.92;voice(t,n+72,d,vi++);mel.push({t:t-st,n,l,p,sec:P.type})}
+  }
+  bar++;
+ }
+ return{mel,end:bar*16*s16+s16*16,s16};
+}
+
+/* ===== ゲーム ===== */
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(size).observe(cv);
+let st,notes,score,combo,maxc,perfect,good,miss,served,run=false,endT=0,lv=0;
+const AP=1.5;
+const cust=[0,1,2].map(i=>({c:['#ffd27a','#fbfbfd','#c4c6d6','#b9a08c','#ffc2d9'][i],hop:0,heart:0,want:i}));
+const flies=[],sparks=[];
+function now(){return ac.currentTime-st}
+function start(l){
+ lv=l;audio();ac.resume();st=ac.currentTime+.8;
+ const song=playSong(st,BPM[l]);endT=song.end;
+ notes=[];let last=-1;
+ for(const m of song.mel){
+  const on8=m.p%2===0,onBeat=m.p%4===0;
+  if(l===0&&!(onBeat||m.l>=4))continue;
+  if(l===1&&!on8)continue;
+  if(l===1&&!onBeat&&Math.random()<.3)continue;
+  let k=((m.n%12)+12)%12%4;if(k===last&&Math.random()<.5)k=(k+1+Math.random()*3|0)%4;last=k;
+  notes.push({t:m.t,k,done:0});
+ }
+ score=combo=maxc=perfect=good=miss=served=0;
+ $('score').textContent=0;$('combo').textContent='';$('served').textContent='☕ 0';
+ $('title').classList.add('hide');$('result').classList.add('hide');
+ run=true;loop();
+}
+function laneX(k){return W*(.125+.25*k)}
+const HIT=()=>H-26;
+function ham(x,y,r,col,opt={}){
+ g.save();g.translate(x,y);g.lineWidth=2;g.strokeStyle='rgba(110,80,90,.35)';
+ for(const s of[-1,1]){g.fillStyle=col;g.beginPath();g.arc(s*r*.62,-r*.72,r*.26,0,7);g.fill();g.stroke();g.fillStyle='#f6c9d2';g.beginPath();g.arc(s*r*.62,-r*.7,r*.13,0,7);g.fill()}
+ g.fillStyle=col;g.beginPath();g.ellipse(0,0,r,r*.9,0,0,7);g.fill();g.stroke();
+ g.fillStyle='#fffdf8';g.beginPath();g.ellipse(0,r*.45,r*.78,r*.45,0,0,7);g.fill();
+ if(opt.happy){g.strokeStyle='#3a1f2b';g.lineWidth=2.4;for(const s of[-1,1]){g.beginPath();g.arc(s*r*.34,-r*.05,r*.12,Math.PI*1.1,Math.PI*1.9);g.stroke()}}
+ else{g.fillStyle='#3a1f2b';for(const s of[-1,1]){g.beginPath();g.arc(s*r*.34,-r*.08,r*.11,0,7);g.fill()}g.fillStyle='#fff';for(const s of[-1,1]){g.beginPath();g.arc(s*r*.34+r*.04,-r*.13,r*.04,0,7);g.fill()}}
+ g.fillStyle='rgba(255,110,160,.5)';for(const s of[-1,1]){g.beginPath();g.ellipse(s*r*.6,r*.18,r*.17,r*.1,0,0,7);g.fill()}
+ g.fillStyle='#ff6f9f';g.beginPath();g.arc(0,r*.1,r*.06,0,7);g.fill();
+ if(opt.apron){g.fillStyle='#ff5f9e';g.beginPath();g.roundRect(-r*.5,r*.35,r,r*.5,6);g.fill();g.fillStyle='#fff';g.font=`900 ${r*.28}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('☕',0,r*.6)}
+ if(opt.cap){g.fillStyle='#ff5f9e';g.beginPath();g.ellipse(0,-r*.78,r*.5,r*.18,0,Math.PI,0);g.fill()}
+ g.restore();
+}
+function draw(t){
+ g.clearRect(0,0,W,H);
+ // カフェのかべとまど
+ const top=Math.min(H*.3,150);
+ g.fillStyle='#fff8ee';g.beginPath();g.roundRect(0,0,W,H,18);g.fill();
+ g.fillStyle='#ffe3ef';for(let x=0;x<W;x+=24)g.fillRect(x,0,12,top);
+ g.fillStyle='#c98a5a';g.fillRect(0,top-14,W,14);g.fillStyle='#e0a878';g.fillRect(0,top-14,W,4);
+ // ビートでゆれるライト
+ const bp=run?((t/(60/BPM[lv]))%1):0;
+ for(let i=0;i<4;i++){const x=W*(.12+.25*i);g.strokeStyle='#c98a5a';g.lineWidth=1.5;g.beginPath();g.moveTo(x,0);g.lineTo(x,14);g.stroke();g.fillStyle=`rgba(255,${200+i*10},80,${.55+.45*(1-bp)})`;g.beginPath();g.arc(x,20,7,0,7);g.fill()}
+ // バリスタのチャム
+ const bob=run?Math.abs(Math.sin(t*Math.PI*BPM[lv]/60))*5:0;
+ ham(W*.18,top-40-bob,30,'#ffd27a',{apron:1,cap:1,happy:combo>=10});
+ // おきゃくさん
+ cust.forEach((c,i)=>{const x=W*(.48+.19*i),hy=c.hop>0?Math.sin(c.hop/20*Math.PI)*12:0;if(c.hop>0)c.hop--;ham(x,top-34-hy,24,c.c,{happy:c.heart>0});
+  g.font='18px sans-serif';g.textAlign='center';g.textBaseline='middle';
+  if(c.heart>0){c.heart--;g.globalAlpha=Math.min(1,c.heart/20);g.fillText('💗',x+18,top-76-(40-c.heart)*.4);g.globalAlpha=1}
+  else{g.fillStyle='#fff';g.beginPath();g.roundRect(x+10,top-90,30,24,10);g.fill();g.fillText(ITEM[c.want],x+25,top-78)}});
+ // レーン
+ for(let k=0;k<4;k++){const x=laneX(k);g.fillStyle=k%2?'rgba(255,227,239,.5)':'rgba(255,246,224,.6)';g.fillRect(x-W*.125,top,W*.25,H-top);
+  g.strokeStyle='rgba(255,143,184,.25)';g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,H);g.stroke()}
+ const hy=HIT();
+ g.strokeStyle='#ff5f9e';g.lineWidth=4;g.beginPath();g.moveTo(6,hy);g.lineTo(W-6,hy);g.stroke();
+ for(let k=0;k<4;k++){g.strokeStyle=ICOL[k];g.lineWidth=3;g.beginPath();g.arc(laneX(k),hy,22,0,7);g.stroke()}
+ // おちてくるメニュー
+ if(notes)for(const n of notes){if(n.done)continue;const d=n.t-t;if(d>AP)continue;
+  const y=hy-(d/AP)*(hy-top-10),x=laneX(n.k),near=Math.abs(d)<.07;
+  g.fillStyle=near?'#ffe066':'#fff';g.strokeStyle=ICOL[n.k];g.lineWidth=3;g.beginPath();g.arc(x,y,21,0,7);g.fill();g.stroke();
+  g.font='24px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ITEM[n.k],x,y+1)}
+ // とんでいくメニュー
+ for(let i=flies.length-1;i>=0;i--){const f=flies[i];f.p+=.05;const e=1-(1-f.p)**2,x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(f.p*Math.PI)*60;
+  g.font=`${26-f.p*8}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(ITEM[f.k],x,y);
+  if(f.p>=1){flies.splice(i,1);const c=cust[f.c];c.hop=20;c.heart=40;c.want=Math.random()*4|0}}
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.2;s.l-=.03;if(s.l<=0){sparks.splice(i,1);continue}g.globalAlpha=s.l;g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,4,0,7);g.fill();g.globalAlpha=1}
+}
+function loop(){
+ const t=run?now():0;
+ if(run){
+  $('prog').style.width=Math.max(0,Math.min(100,t/endT*100))+'%';
+  for(const n of notes)if(!n.done&&n.t-t<-.2){n.done=1;judge(0,n)}
+  if(t>endT){finish()}
+ }
+ draw(t);requestAnimationFrame(loop);
+}
+let looping=false;
+function tap(k){
+ const b=document.querySelectorAll('#pads button')[k];b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),90);
+ if(!run)return;const t=now();let best=null,bd=1;
+ for(const n of notes){if(n.done||n.k!==k)continue;const d=Math.abs(n.t-t);if(d<.2&&d<bd){best=n;bd=d}}
+ if(!best){tick(k);return}
+ best.done=1;judge(bd<.07?2:1,best);
+}
+function tick(k){const t=ac.currentTime,o=ac.createOscillator(),gg=ac.createGain();o.type='sine';o.frequency.value=[880,988,1175,1319][k];env(gg,t,.002,.05,.06);o.connect(gg).connect(master);o.start(t);o.stop(t+.08)}
+function judge(q,n){
+ if(q){combo++;maxc=Math.max(maxc,combo);q===2?perfect++:good++;score+=(q===2?100:50)+combo*2;served++;
+  const x=laneX(n.k),hy=HIT(),ci=Math.random()*3|0;flies.push({k:n.k,p:0,x0:x,y0:hy,x1:W*(.48+.19*ci),y1:Math.min(H*.3,150)-40,c:ci});
+  for(let i=0;i<8;i++)sparks.push({x,y:hy,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,l:1,c:[ICOL[n.k],'#ffe066','#ff8fb8'][i%3]});
+  const t=ac.currentTime,o=ac.createOscillator(),gg=ac.createGain();o.type='sine';o.frequency.value=q===2?1568:1319;env(gg,t,.002,.08,.1);o.connect(gg).connect(master);o.start(t);o.stop(t+.12);
+ }else{combo=0;miss++}
+ $('score').textContent=score;$('combo').textContent=combo>1?combo+' コンボ':'';$('served').textContent='☕ '+served;
+ const j=$('judge');j.textContent=['ざんねん…','おいしい！','かんぺき！'][q];j.style.color=q===2?'#f2b705':q?'#ff5f9e':'#8a7a85';
+ j.classList.add('on');clearTimeout(j._t);j._t=setTimeout(()=>j.classList.remove('on'),250);
+}
+function finish(){
+ run=false;const total=perfect+good+miss||1,rate=(perfect+good*.6)/total;
+ $('rTitle').textContent=rate>.85?'だいはんじょう！':rate>.6?'にぎわってるね！':rate>.3?'もうすこし！':'おきゃくさん かえっちゃった…';
+ $('rScore').textContent=score;
+ $('rCoin').textContent=parent!==window&&score>=100?`🪙${Math.min(50,Math.floor(score/100))} ゲット！`:'';
+ $('rText').textContent=`かんぺき ${perfect}　おいしい ${good}　ざんねん ${miss}　さいだいコンボ ${maxc}　出したメニュー ${served}`;
+ $('result').classList.remove('hide');
+ try{parent.postMessage({t:'hamigaki',score},'*')}catch(e){}
+}
+document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>start(+b.dataset.lv)));
+document.querySelectorAll('#pads button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();tap(+b.dataset.k)}));
+$('again').addEventListener('click',()=>{$('result').classList.add('hide');$('title').classList.remove('hide')});
+const keys='dfjk';addEventListener('keydown',e=>{const k=keys.indexOf(e.key.toLowerCase());if(k>=0&&!e.repeat)tap(k)});
+size();loop();
+}
+</script>
+</body>
+</html>

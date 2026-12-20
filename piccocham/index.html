@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ピッコチャム</title>
-<meta name="claude:search" content="スマホ向けの、ブロックを好きな場所に置くパズルゲーム。下にランダムに出てくる3つのピースを盤面へドラッグして置き、縦か横の列がそろうとポンッと消える。ピースはタップで回転でき、どれも置けなくなるとゲームオーバー。「あきた」で自動連鎖もできる。ブロックはハムスターの顔で、消えるとひまわりが飛ぶ。白・黄色・ピンクのかわいい配色。ミニゲームに、音楽に合わせて歯をタップするはみがきリズムゲームも入っている。">
+<meta name="claude:search" content="スマホ向けの、ブロックを好きな場所に置くパズルゲーム。下にランダムに出てくる3つのピースを盤面へドラッグして置き、縦か横の列がそろうとポンッと消える。ピースはタップで回転でき、どれも置けなくなるとゲームオーバー。「あきた」で自動連鎖もできる。ブロックはハムスターの顔で、消えるとひまわりが飛ぶ。白・黄色・ピンクのかわいい配色。ミニゲームに、音楽に合わせて歯をタップするハムカフェのリズムゲーム（オリジナルのボカロ風の曲）も入っている。">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#5a2140;--sub:#c2577f;--pink:#ff5c9a;--pk2:#ffe3ef;--yel:#ffd93d}
@@ -263,7 +263,7 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
 </style>
 <div id="app">
  <header>
-  <div style="display:flex;align-items:center;gap:6px"><h1>🐹ピッコチャム</h1><button id="tutb" aria-label="あそびかた">？</button><button id="minib" aria-label="ミニゲーム" style="height:28px;padding:0 10px;border-radius:14px;background:#7dd3fc;font-weight:800;font-size:12px;box-shadow:0 2px 0 #3aa8d8;flex:none">🪥ミニゲーム</button></div>
+  <div style="display:flex;align-items:center;gap:6px"><h1>🐹ピッコチャム</h1><button id="tutb" aria-label="あそびかた">？</button><button id="minib" aria-label="ミニゲーム" style="height:28px;padding:0 10px;border-radius:14px;background:#7dd3fc;font-weight:800;font-size:12px;box-shadow:0 2px 0 #3aa8d8;flex:none">☕ミニゲーム</button></div>
   <div class="stats">
    <div class="st"><span>スコア</span><b id="sc">0</b></div>
    <div class="st"><span>ベスト</span><b id="bs">0</b></div>
@@ -463,8 +463,8 @@ button.tr{background:#d9f5d0!important;box-shadow:0 2px 0 #9fd98a!important}
 </div>
 <div id="mini" class="modal" hidden style="padding:0;background:#ffd6e5">
  <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px"><b style="color:#ff5c9a">ミニゲーム：チャムのはみがきリズム</b><button id="minix" style="height:36px;padding:0 14px;border-radius:18px;background:#fff;font-weight:800;box-shadow:0 2px 0 #f3a9c6">もどる</button></div>
-  <iframe id="minif" title="チャムのはみがきリズム" style="flex:1;width:100%;border:0;border-radius:14px;background:#ffd6e5" allow="autoplay"></iframe>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px"><b style="color:#ff5c9a">ミニゲーム：ハムカフェリズム</b><button id="minix" style="height:36px;padding:0 14px;border-radius:18px;background:#fff;font-weight:800;box-shadow:0 2px 0 #f3a9c6">もどる</button></div>
+  <iframe id="minif" title="ハムカフェリズム" style="flex:1;width:100%;border:0;border-radius:14px;background:#ffd6e5" allow="autoplay"></iframe>
  </div>
 </div>
 <div id="tutbg" hidden></div>
@@ -1233,7 +1233,7 @@ function openZukanOld(){
  $('zukan').hidden=false;
 }
 $('zbtn').onclick=openZukan;
-$('minib').onclick=()=>{if(auto)stopAuto();$('minif').src='hamigaki.html';$('mini').hidden=false};
+$('minib').onclick=()=>{if(auto)stopAuto();$('minif').src='cafe.html';$('mini').hidden=false};
 $('minix').onclick=()=>{$('mini').hidden=true;$('minif').src='about:blank'};
 addEventListener('message',e=>{const d=e.data;if(!d||d.t!=='hamigaki'||e.source!==$('minif').contentWindow)return;const k=Math.floor((+d.score||0)/100);if(k>0)addCoins(Math.min(k,50))});
 function checkComp(){
