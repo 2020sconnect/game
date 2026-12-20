@@ -1274,7 +1274,7 @@ function update(dt){
     if(u.kb>0){u.kb-=dt;u.x-=dir*90*dt;u.x=Math.max(ENX+10,Math.min(CATX-10,u.x));continue}
     if(u.burstN>0){u.burstT-=dt;if(u.burstT<=0){u.burstT=.12;u.burstN--;SFX.wave(),waves.push({x:u.x-u.d.size,y:GY,dmg:u.d.multiWave.dmg*u.mm,dist:0,hit:new Set(),base:0,crazy:1})}}
     if(u.stun>0){u.stun-=dt;if(Math.random()<dt*8)fx.push({x:u.x+(Math.random()-.5)*u.d.size,y:GY-u.d.size*(.5+Math.random()*1.3),vx:(Math.random()-.5)*40,vy:-30,life:.3,c:'#ffe066',r:2.5});continue}
-    const foes=units.filter(o=>o.side!==u.side&&o.hp>0&&(o.x-u.x)*dir>=-o.d.size*.5&&(o.x-u.x)*dir<=u.d.range+o.d.size*.5);
+    const foes=units.filter(o=>o.side!==u.side&&o.hp>0&&(o.x-u.x)*dir>=-o.d.size*.5&&(o.x-u.x)*dir<=Math.max(u.d.range+o.d.size*.5,(u.d.size+o.d.size)*1.45+8));
     const bx=u.side==='cat'?ENX:CATX,baseIn=(bx-u.x)*dir<=u.d.range+14;
     if(foes.length||baseIn){
       u.cd-=dt*sl;
