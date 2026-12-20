@@ -30,6 +30,8 @@ html.premium body::after{content:'';position:fixed;inset:0;pointer-events:none;z
 html.premium #pmTag{display:block}`;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const perks=document.currentScript&&document.currentScript.dataset.perks||'';
+ const pos=document.currentScript&&document.currentScript.dataset.pos||'';
+ if(pos==='tr'){const st2=document.createElement('style');st2.textContent='#pmBtn{left:auto;right:4px;top:max(6px,env(safe-area-inset-top));width:32px;height:32px;border-radius:50%;font-size:17px}';document.head.appendChild(st2)}
  function build(){
   const b=document.createElement('button');b.id='pmBtn';b.type='button';b.setAttribute('aria-label','プレミアム');b.textContent='👑';
   const box=document.createElement('div');box.id='pmBox';box.hidden=true;
