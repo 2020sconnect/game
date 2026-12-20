@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぷるんタワー</title>
+<meta name="claude:search" content="左右に動くぷるんブロックをタップで止めて、どこまで高く積めるか挑戦するワンタップゲーム。はみ出た部分は切れて落ち、ぴったり重ねるとパーフェクトでブロックが広がる。スタックゲームのような積み上げゲームで、高くなるほど空が夕焼けや宇宙に変わる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff7a59,#5a2416);--ink:#fff;--ac:#ffe066;--dark:#3a1d12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 24px}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:440px;margin:0 auto;padding:10px 12px 24px}
+h1{font:30px/1.05 "Mochiy Pop One",sans-serif;margin:0 0 8px;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.wrap{position:relative}
+#cv{display:block;width:100%;touch-action:none;border-radius:22px;cursor:pointer}
+.ov{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(58,29,18,.55);border-radius:22px;padding:20px}
+.ov.on{display:grid}
+.ov h2{font:36px/1.1 "Mochiy Pop One",sans-serif;margin:0 0 8px;color:var(--ac);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ov p{margin:0 0 16px;font-size:18px;font-weight:800}
+.go{background:var(--ac);color:var(--dark);font-size:18px}
+.tip{margin:10px 2px 0;font-size:14px}
+</style>
+<main>
+<h1>ぷるんタワー</h1>
+<div class="wrap">
+<canvas id="cv"></canvas>
+<div class="ov on" id="ov"><div><h2 id="ovt">ぷるんタワー</h2><p id="ovp">動くぷるんをタップで止めて<br>高く高く積みあげよう！</p><button class="go" id="ovb">スタート</button></div></div>
+</div>
+<p class="tip">ぴったり重ねるとパーフェクト。3回つづけるとぷるんが広がるよ。スペースキーでも止められます。</p>
+</main>
+<script>
+{
+const W=400,H=640,BH=32,GY=H-30,BASEW=220;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=i=>document.getElementById(i);
+let st,mv,deb=[],parts=[],texts=[],cam=0,camT=0,streak=0,phase='title',best=0,sc=1,ac=null,squish=0,flash=0,stars=[];
+try{best=+localStorage.getItem('purun-tower-best')||0}catch(e){}
+for(let i=0;i<70;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.6+.4]);
+const NOTES=[523,587,659,698,784,880,988,1047,1175,1319,1397,1568];
+function snd(f,d=.15,type='sine',v=.14,up=1){try{ac=ac||new AudioContext();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*up,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const hue=i=>(i*9+340)%360;
+function reset(){st=[{x:(W-BASEW)/2,w:BASEW,i:0}];deb=[];parts=[];texts=[];streak=0;cam=camT=0;spawn()}
+function spawn(){const t=st[st.length-1],n=st.length,fromL=n%2===1,sp=Math.min(6.5,2.3+n*.07);mv={x:fromL?-t.w:W,w:t.w,dir:fromL?1:-1,sp,i:n}}
+function score(){return st.length-1}
+function place(){
+ if(phase!=='play')return;
+ const t=st[st.length-1],m=mv,d=m.x-t.x;
+ if(Math.abs(d)<=5){
+  streak++;let x=t.x,w=t.w;
+  if(streak>=3&&w<BASEW+40){const g=Math.min(10,BASEW+40-w);x-=g/2;w+=g}
+  st.push({x,w,i:m.i});
+  snd(NOTES[Math.min(streak-1,NOTES.length-1)],.25,'triangle',.16,1.01);
+  texts.push({t:streak>1?'パーフェクト ×'+streak:'パーフェクト！',x:W/2,y:yOf(m.i)-30,l:50,s:Math.min(34,20+streak*2)});
+  flash=1;
+  for(let k=0;k<18+streak*2;k++)parts.push({x:x+Math.random()*w,y:yOf(m.i)+BH/2,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,l:40,c:k%2?'#fff':`hsl(${hue(m.i)} 90% 65%)`})
+ }else{
+  const l=Math.max(m.x,t.x),r=Math.min(m.x+m.w,t.x+t.w),ov=r-l;
+  if(ov<=0){deb.push({x:m.x,y:yOf(m.i),w:m.w,i:m.i,vx:m.dir*2,vy:0,a:0,va:m.dir*.05});mv=null;end();return}
+  streak=0;
+  const cx=m.x<t.x?m.x:r,cw=m.w-ov;
+  deb.push({x:cx,y:yOf(m.i),w:cw,i:m.i,vx:(m.x<t.x?-1:1)*1.5,vy:-1,a:0,va:(m.x<t.x?-1:1)*.06});
+  st.push({x:l,w:ov,i:m.i});snd(330+Math.min(st.length,40)*6,.1,'sine',.12,.8);
+ }
+ squish=1;
+ const s=score();
+ if([10,25,50,75,100,150,200].includes(s))texts.push({t:s+'だん！',x:W/2,y:H*.3,l:90,s:46,big:1,cam:1});
+ if(s===best+1&&best>0)texts.push({t:'しんきろく！',x:W/2,y:H*.22,l:80,s:34,big:1,cam:1});
+ camT=Math.max(0,(st.length)*BH-H*.5);
+ spawn()}
+function end(){phase='over';snd(220,.5,'sawtooth',.1,.4);const s=score(),rec=s>best;if(rec){best=s;try{localStorage.setItem('purun-tower-best',best)}catch(e){}}
+ setTimeout(()=>{$('ovt').textContent=rec?'しんきろく！':'ゲームオーバー';$('ovp').innerHTML=`${s} だん<br><small>ベスト ${best} だん</small>`;$('ovb').textContent='もういちど';$('ov').classList.add('on')},900)}
+function yOf(i){return GY-(i+1)*BH}
+function sky(){const s=score(),k=[[0,'#8fd8ff','#e6f8ff'],[20,'#ff9a8b','#ffe0a8'],[45,'#3b3f8f','#ff8f70'],[70,'#141c4a','#33407a'],[100,'#05061a','#141c4a']];
+ let a=k[0],b=k[0];for(let j=0;j<k.length;j++){if(s>=k[j][0]){a=k[j];b=k[j+1]||k[j]}}
+ const f=b===a?0:Math.min(1,(s-a[0])/(b[0]-a[0]));const mix=(c1,c2)=>{const p=c=>[1,3,5].map(o=>parseInt(c.slice(o,o+2),16));const x=p(c1),y=p(c2);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*f)).join(',')})`};
+ return[mix(a[1],b[1]),mix(a[2],b[2]),Math.max(0,Math.min(1,(s-40)/30))]}
+function block(x,y,w,i,top,sq){
+ const h=BH-2;ctx.save();ctx.translate(x+w/2,y+h);ctx.scale(1+sq*.06,1-sq*.12);ctx.translate(-w/2,-h);
+ const r=Math.min(12,w/2,h/2);ctx.fillStyle=`hsl(${hue(i)} 85% 62%)`;ctx.beginPath();ctx.roundRect(0,0,w,h,r);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.roundRect(0,h*.6,w,h*.4,[0,0,r,r]);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.roundRect(6,4,Math.max(0,w*.35),5,3);ctx.fill();
+ if(top&&w>26){const cx=w/2;ctx.fillStyle='#3a1d12';ctx.beginPath();ctx.arc(cx-9,h*.45,3,0,7);ctx.arc(cx+9,h*.45,3,0,7);ctx.fill();ctx.strokeStyle='#3a1d12';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,h*.52,4,.2,Math.PI-.2);ctx.stroke();ctx.fillStyle='rgba(255,80,110,.4)';ctx.beginPath();ctx.ellipse(cx-16,h*.6,4,2.5,0,0,7);ctx.ellipse(cx+16,h*.6,4,2.5,0,0,7);ctx.fill()}
+ ctx.restore()}
+function frame(){
+ if(phase==='play'&&mv){mv.x+=mv.dir*mv.sp;if(mv.x>W-mv.w*.15&&mv.dir>0)mv.dir=-1;if(mv.x<-mv.w*.85&&mv.dir<0)mv.dir=1}
+ cam+=(camT-cam)*.1;squish*=.85;flash*=.88;
+ for(const d of deb){d.vy+=.4;d.x+=d.vx;d.y+=d.vy;d.a+=d.va}deb=deb.filter(d=>d.y<H+cam+200);
+ parts=parts.filter(p=>(p.x+=p.vx,p.y+=p.vy,p.vy+=.2,--p.l>0));
+ texts=texts.filter(p=>(p.y-=p.big?.2:.8,--p.l>0));
+ const d=devicePixelRatio||1;ctx.setTransform(d*sc,0,0,d*sc,0,0);
+ const[c1,c2,night]=sky(),g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ if(night>0){ctx.fillStyle='#fff';for(const[x,y,r]of stars){ctx.globalAlpha=night*(.5+.5*Math.sin(Date.now()/500+x));ctx.beginPath();ctx.arc(x,(y+cam*.2)%H,r,0,7);ctx.fill()}ctx.globalAlpha=1}
+ ctx.save();ctx.translate(0,cam);
+ ctx.fillStyle='#5fbf6a';ctx.fillRect(-10,GY,W+20,400);ctx.fillStyle='#4aa857';ctx.fillRect(-10,GY,W+20,8);
+ st.forEach((b,k)=>block(b.x,yOf(k),b.w,b.i,k===st.length-1&&!mv,k===st.length-1?squish:0));
+ if(mv)block(mv.x,yOf(mv.i),mv.w,mv.i,true,0);
+ if(flash>.05&&st.length>1){const t=st[st.length-1];ctx.strokeStyle=`rgba(255,255,255,${flash})`;ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(t.x-4,yOf(st.length-1)-4,t.w+8,BH+6,12);ctx.stroke()}
+ for(const b of deb){ctx.save();ctx.translate(b.x+b.w/2,b.y+BH/2);ctx.rotate(b.a);block(-b.w/2,-BH/2,b.w,b.i,false,0);ctx.restore()}
+ for(const p of parts){ctx.globalAlpha=Math.min(1,p.l/25);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()}ctx.globalAlpha=1;
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of texts)if(!p.cam)txt(p);
+ ctx.restore();
+ for(const p of texts)if(p.cam)txt(p);
+ if(phase!=='title'){ctx.font='56px "Mochiy Pop One",sans-serif';ctx.lineWidth=8;ctx.strokeStyle='rgba(58,29,18,.35)';ctx.strokeText(score(),W/2,64);ctx.fillStyle='#fff';ctx.fillText(score(),W/2,64);ctx.font='15px "M PLUS Rounded 1c",sans-serif';ctx.fillText('ベスト '+best,W/2,104)}
+ requestAnimationFrame(frame)}
+function txt(p){ctx.globalAlpha=Math.min(1,p.l/20);ctx.font=`${p.s}px "Mochiy Pop One",sans-serif`;ctx.lineWidth=p.big?9:6;ctx.strokeStyle='#3a1d12';ctx.strokeText(p.t,p.x,p.y);ctx.fillStyle=p.big?'#ffe066':'#fff';ctx.fillText(p.t,p.x,p.y);ctx.globalAlpha=1}
+function size(){const w=cv.clientWidth,d=devicePixelRatio||1;sc=w/W;cv.width=w*d;cv.height=H*sc*d;cv.style.height=H*sc+'px'}
+function go(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}$('ov').classList.remove('on');reset();phase='play'}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();place()});
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(phase==='play'){e.preventDefault();place()}}});
+$('ovb').addEventListener('click',go);
+const ro=new ResizeObserver(size);ro.observe(cv);
+reset();size();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

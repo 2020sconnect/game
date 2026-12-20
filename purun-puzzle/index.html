@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぷるんパズル</title>
+<meta name="claude:search" content="となりのぷるんを入れかえて、同じ色を3つ以上そろえて消すパズルゲーム。4つそろえると列を消すしましまぷるん、5つでぜんぶ消すにじいろぷるんができ、連鎖でコンボになる。キャンディクラッシュのようなマッチ3パズルで、ピンクの背景にかわいい顔のぷるんが並ぶ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff8fb1,#5a1f3a);--board:#3b1d4a;--ink:light-dark(#3b1d4a,#ffe8f0);--ac:#ffd93d;--card:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 22px}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:500px;margin:0 auto;padding:14px 12px 28px}
+h1{font:34px/1.05 "Mochiy Pop One",sans-serif;margin:0 0 10px;text-align:center;color:#fff;text-shadow:0 3px 0 #c2366b}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--board);color:#fff;border-radius:20px 20px 0 0;padding:10px 14px}
+.hud b{display:block;font:22px/1.1 "Mochiy Pop One",sans-serif;color:var(--ac)}
+.hud small{font-size:13px;opacity:.8}
+.bar{height:12px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cd17a,#ffd93d);transition:width .3s}
+.wrap{position:relative;background:var(--board);border-radius:0 0 20px 20px;padding:0 8px 8px}
+canvas{display:block;width:100%;touch-action:none;border-radius:14px;background:#2a1236}
+.ov{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(43,14,52,.82);border-radius:0 0 20px 20px;color:#fff;padding:20px}
+.ov.on{display:grid}
+.ov h2{font:32px/1.1 "Mochiy Pop One",sans-serif;margin:0 0 8px;color:var(--ac)}
+.ov p{margin:0 0 16px}
+.go{background:var(--ac);color:#3b1d4a;font-size:18px}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.sub button{background:rgba(255,255,255,.85);color:#3b1d4a;min-height:44px;padding:6px 14px}
+</style>
+<main>
+<h1>ぷるんパズル</h1>
+<div class="hud">
+<div><small>レベル</small><b id="lv">1</b></div>
+<div><small>スコア <span id="sc">0</span> / <span id="tg">0</span></small><div class="bar"><i id="bar"></i></div></div>
+<div style="text-align:right"><small>のこり</small><b id="mv">20</b></div>
+</div>
+<div class="wrap">
+<canvas id="cv"></canvas>
+<div class="ov" id="ov"><div><h2 id="ovt"></h2><p id="ovp"></p><button class="go" id="ovb"></button></div></div>
+</div>
+<div class="sub"><span>となりと入れかえて3つそろえよう。4つでしましま、5つでにじいろ！</span><button id="rs">さいしょから</button></div>
+</main>
+<script>
+{
+const N=8,COL=['#ff5a6e','#ff9f2b','#ffd93d','#4cd17a','#4aa8ff','#b47cff'];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=i=>document.getElementById(i);
+let G,lv,score,moves,target,busy=false,cs=50,parts=[],texts=[],sel=null,ac=null,combo=0;
+const rnd=()=>Math.floor(Math.random()*6);
+const T=(col,r,c,y)=>({c:col,s:0,x:c,y:y??r,vy:0,sc:1,dy:0});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function tgt(l){return 1200+(l-1)*800}
+function fresh(){G=[];for(let r=0;r<N;r++){G[r]=[];for(let c=0;c<N;c++){let k;do{k=rnd()}while((c>1&&G[r][c-1].c===k&&G[r][c-2].c===k)||(r>1&&G[r-1][c].c===k&&G[r-2][c].c===k));G[r][c]=T(k,r,c,r-N-1)}}if(!hasMove())fresh()}
+function newLevel(l){lv=l;score=0;moves=20;target=tgt(l);fresh();hud()}
+function hud(){$('lv').textContent=lv;$('sc').textContent=score;$('tg').textContent=target;$('mv').textContent=moves;$('bar').style.width=Math.min(100,score/target*100)+'%'}
+// sound
+function snd(f,d=.12,type='sine',v=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.6,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+// matching
+function runs(){const out=[];
+ for(let r=0;r<N;r++){let c=0;while(c<N){const t=G[r][c];let e=c+1;if(t&&t.s!==3)while(e<N&&G[r][e]&&G[r][e].s!==3&&G[r][e].c===t.c)e++;if(t&&t.s!==3&&e-c>=3)out.push({h:1,cells:Array.from({length:e-c},(_,i)=>[r,c+i])});c=e}}
+ for(let c=0;c<N;c++){let r=0;while(r<N){const t=G[r][c];let e=r+1;if(t&&t.s!==3)while(e<N&&G[e][c]&&G[e][c].s!==3&&G[e][c].c===t.c)e++;if(t&&t.s!==3&&e-r>=3)out.push({h:0,cells:Array.from({length:e-r},(_,i)=>[r+i,c])});r=e}}
+ return out}
+function swapG(a,b){const t=G[a[0]][a[1]];G[a[0]][a[1]]=G[b[0]][b[1]];G[b[0]][b[1]]=t}
+function hasMove(){for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(G[r][c].s===3)return true;for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;swapG([r,c],[r2,c2]);const ok=runs().length>0;swapG([r,c],[r2,c2]);if(ok)return true}}return false}
+// animation
+function stable(){for(const row of G)for(const t of row)if(t&&(Math.abs(t.x-Math.round(t.x))>.01||t.vy||t.ty!==undefined))return false;return true}
+function settle(){return new Promise(res=>{const f=()=>stable()?res():requestAnimationFrame(f);setTimeout(f,30)})}
+function step(){
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=G[r][c];if(!t)continue;
+  t.x+=(c-t.x)*.3;if(Math.abs(c-t.x)<.01)t.x=c;
+  if(t.y<r-.001){t.vy=Math.min(.5,t.vy+.03);t.y=Math.min(r,t.y+t.vy);if(t.y>=r){t.y=r;t.vy=0;t.sc=.82}}
+  else if(t.y>r){t.y+=(r-t.y)*.3;if(t.y-r<.01)t.y=r}
+  t.ty=Math.abs(t.y-r)>.001||t.vy?1:undefined;
+  if(t.dy)t.sc=Math.max(0,t.sc-.1);else t.sc+=(1-t.sc)*.2}
+ parts=parts.filter(p=>(p.x+=p.vx,p.y+=p.vy,p.vy+=.25,--p.l>0));
+ texts=texts.filter(p=>(p.y-=.8,--p.l>0));
+}
+function blob(t){
+ const x=(t.x+.5)*cs,y=(t.y+.5)*cs,R=cs*.42*t.sc;if(R<=0)return;
+ ctx.save();ctx.translate(x,y);
+ const sq=t.vy?1.08:1;ctx.scale(1/sq,sq);
+ if(t.s===3){const g=ctx.createConicGradient?ctx.createConicGradient(0,0,0):null;if(g){COL.forEach((c,i)=>g.addColorStop(i/6,c));g.addColorStop(1,COL[0])}ctx.fillStyle=g||'#fff';ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,R*.45,0,7);ctx.fill()}
+ else{ctx.fillStyle=COL[t.c];ctx.beginPath();ctx.moveTo(-R,R*.2);ctx.bezierCurveTo(-R,-R*1.15,R,-R*1.15,R,R*.2);ctx.quadraticCurveTo(R,R*.95,0,R*.95);ctx.quadraticCurveTo(-R,R*.95,-R,R*.2);ctx.fill();
+  if(t.s){ctx.save();ctx.clip();ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=R*.18;for(let i=-2;i<=2;i++){ctx.beginPath();if(t.s===1){ctx.moveTo(-R,i*R*.45);ctx.lineTo(R,i*R*.45)}else{ctx.moveTo(i*R*.45,-R);ctx.lineTo(i*R*.45,R)}ctx.stroke()}ctx.restore()}
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(-R*.45,-R*.45,R*.18,R*.11,-.6,0,7);ctx.fill()}
+ ctx.fillStyle='#2a1236';ctx.beginPath();ctx.arc(-R*.3,0,R*.11,0,7);ctx.arc(R*.3,0,R*.11,0,7);ctx.fill();
+ ctx.strokeStyle='#2a1236';ctx.lineWidth=Math.max(1.5,R*.07);ctx.lineCap='round';ctx.beginPath();ctx.arc(0,R*.18,R*.16,.2,Math.PI-.2);ctx.stroke();
+ ctx.fillStyle='rgba(255,120,150,.5)';ctx.beginPath();ctx.arc(-R*.55,R*.22,R*.1,0,7);ctx.arc(R*.55,R*.22,R*.1,0,7);ctx.fill();
+ ctx.restore()}
+function draw(){
+ step();ctx.clearRect(0,0,cv.width,cv.height);
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#331a43':'#3c2050';ctx.fillRect(c*cs,r*cs,cs,cs)}
+ if(sel){ctx.strokeStyle='#ffd93d';ctx.lineWidth=3;ctx.strokeRect(sel[1]*cs+2,sel[0]*cs+2,cs-4,cs-4)}
+ for(const row of G)for(const t of row)if(t)blob(t);
+ for(const p of parts){ctx.fillStyle=p.c;ctx.globalAlpha=p.l/30;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}ctx.globalAlpha=1;
+ ctx.textAlign='center';for(const p of texts){ctx.globalAlpha=Math.min(1,p.l/20);ctx.font=`${p.s}px "Mochiy Pop One",sans-serif`;ctx.lineWidth=6;ctx.strokeStyle='#3b1d4a';ctx.strokeText(p.t,p.x,p.y);ctx.fillStyle=p.col||'#ffd93d';ctx.fillText(p.t,p.x,p.y)}ctx.globalAlpha=1;
+ requestAnimationFrame(draw)}
+function size(){const w=cv.clientWidth,d=devicePixelRatio||1;cv.width=w*d;cv.height=w*d;cv.style.height=w+'px';ctx.setTransform(d,0,0,d,0,0);cs=w/N}
+// clearing
+async function clearCells(set,specials){
+ const q=[...set];
+ for(let i=0;i<q.length;i++){const[r,c]=q[i].split(',').map(Number),t=G[r][c];if(!t||t.s===0||t.used)continue;t.used=1;
+  const add=k=>{if(!set.has(k)){set.add(k);q.push(k)}};
+  if(t.s===1)for(let x=0;x<N;x++)add(r+','+x);
+  if(t.s===2)for(let y=0;y<N;y++)add(y+','+c);
+  if(t.s===3){const k=rnd();for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G[y][x]&&G[y][x].c===k)add(y+','+x)}
+  if(t.s<3)snd(220,.25,'triangle',.12)}
+ for(const k of set){const[r,c]=k.split(',').map(Number),t=G[r][c];if(!t)continue;t.dy=1;
+  for(let i=0;i<6;i++)parts.push({x:(c+.5)*cs,y:(r+.5)*cs,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:30,r:cs*.08+Math.random()*3,c:t.s===3?COL[i]:COL[t.c]})}
+ const pts=set.size*20*combo;score+=pts;hud();
+ snd(440*Math.pow(1.12,combo),.15);
+ await wait(220);
+ for(const k of set){const[r,c]=k.split(',').map(Number);G[r][c]=null}
+ for(const s of specials){const t=T(s.c,s.r,s.cc);t.s=s.s;t.sc=.3;G[s.r][s.cc]=t}
+ for(let c=0;c<N;c++){let w=N-1;for(let r=N-1;r>=0;r--)if(G[r][c]){if(r!==w){G[w][c]=G[r][c];G[r][c]=null}w--}for(let r=w;r>=0;r--)G[r][c]=T(rnd(),r,c,r-(w+1)-.2)}
+ await settle()}
+async function resolve(pos){
+ combo=0;
+ while(true){const rs=runs();if(!rs.length)break;combo++;
+  const set=new Set,specials=[];
+  for(const run of rs){run.cells.forEach(([r,c])=>set.add(r+','+c));
+   if(run.cells.length>=4){let p=run.cells.find(([r,c])=>pos&&pos.some(q=>q[0]===r&&q[1]===c))||run.cells[run.cells.length>>1];
+    if(!specials.some(s=>s.r===p[0]&&s.cc===p[1]))specials.push({r:p[0],cc:p[1],c:G[run.cells[0][0]][run.cells[0][1]].c,s:run.cells.length>=5?3:(run.h?2:1)})}}
+  if(combo>1){const msg=['','','いいね！','すごい！','すばらしい！'][combo]||'さいこう！！';texts.push({t:msg+' ×'+combo,x:cs*4,y:cs*4,l:50,s:Math.min(40,22+combo*4)})}
+  await clearCells(set,specials);pos=null}
+ if(!hasMove()){texts.push({t:'シャッフル！',x:cs*4,y:cs*4,l:50,s:28,col:'#fff'});const all=G.flat().map(t=>t.c);do{all.sort(()=>Math.random()-.5);let i=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++){G[r][c].c=all[i++];G[r][c].s=0}}while(runs().length||!hasMove())}
+}
+async function trySwap(a,b){
+ if(busy)return;busy=true;sel=null;
+ const A=G[a[0]][a[1]],B=G[b[0]][b[1]];
+ swapG(a,b);snd(330,.08,'sine',.08);await settle();
+ if(A.s===3||B.s===3){moves--;hud();combo=1;const set=new Set;
+  if(A.s===3&&B.s===3){for(let r=0;r<N;r++)for(let c=0;c<N;c++)set.add(r+','+c)}
+  else{const R=A.s===3?A:B,O=A.s===3?B:A;R.used=1;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(G[r][c]===R||(G[r][c].c===O.c&&G[r][c].s!==3))set.add(r+','+c)}
+  texts.push({t:'にじいろ！',x:cs*4,y:cs*4,l:50,s:34,col:'#fff'});
+  await clearCells(set,[]);await resolve(null)}
+ else if(!runs().length){swapG(a,b);snd(160,.12,'square',.05);await settle()}
+ else{moves--;hud();await resolve([a,b])}
+ busy=false;check()}
+function check(){
+ if(score>=target){snd(660,.3);setTimeout(()=>snd(880,.4),150);show('クリア！',`スコア ${score}　のこり手数 ${moves}`,'つぎのレベルへ',()=>newLevel(lv+1))}
+ else if(moves<=0)show('ざんねん…',`あと ${target-score} 点でした`,'もういちど',()=>newLevel(lv))}
+function show(t,p,b,fn){$('ovt').textContent=t;$('ovp').textContent=p;$('ovb').textContent=b;$('ov').classList.add('on');$('ovb').onclick=()=>{$('ov').classList.remove('on');fn()}}
+// input
+let down=null;
+const cell=e=>{const b=cv.getBoundingClientRect();return[Math.floor((e.clientY-b.top)/cs),Math.floor((e.clientX-b.left)/cs),e.clientX,e.clientY]};
+cv.addEventListener('pointerdown',e=>{if(busy)return;try{ac=ac||new AudioContext();ac.resume()}catch(x){}const p=cell(e);if(p[0]<0||p[0]>=N||p[1]<0||p[1]>=N)return;down=p;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down[2],dy=e.clientY-down[3];if(Math.max(Math.abs(dx),Math.abs(dy))<cs*.35)return;
+ const b=Math.abs(dx)>Math.abs(dy)?[down[0],down[1]+Math.sign(dx)]:[down[0]+Math.sign(dy),down[1]];const a=[down[0],down[1]];down=null;
+ if(b[0]>=0&&b[0]<N&&b[1]>=0&&b[1]<N)trySwap(a,b)});
+cv.addEventListener('pointerup',()=>{if(!down)return;const p=[down[0],down[1]];down=null;
+ if(sel&&Math.abs(sel[0]-p[0])+Math.abs(sel[1]-p[1])===1)trySwap(sel,p);else sel=sel&&sel[0]===p[0]&&sel[1]===p[1]?null:p});
+$('rs').addEventListener('click',()=>{if(!busy){$('ov').classList.remove('on');newLevel(1)}});
+new ResizeObserver(size).observe(cv);
+function start(d){
+ if(d&&d.g){lv=d.lv;score=d.score;moves=d.moves;target=tgt(lv);G=d.g.map((row,r)=>row.map(([k,s],c)=>{const t=T(k,r,c);t.s=s;return t}));hud();check()}
+ else newLevel(1);
+ size();requestAnimationFrame(draw)}
+window.claude?.hot?.snapshot(()=>({lv,score,moves,g:G.map(row=>row.map(t=>t?[t.c,t.s]:[0,0]))}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
