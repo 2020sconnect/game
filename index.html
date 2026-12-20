@@ -1410,14 +1410,14 @@ document.addEventListener('pointermove',e=>{if(lpT&&Math.hypot(e.clientX-lpX,e.c
 for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{clearTimeout(lpT);lpT=null},true);
 document.addEventListener('click',e=>{if(lpDone){lpDone=false;e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',e=>{if(lpTarget(e.target))e.preventDefault()});
-const DAILY=[{nibo:500},{xp:1000},{nibo:1000},{eye:1},{nibo:2000},{wal:1,can:1},{nibo:5000,eye:2}];
+const DSETS=[{n:'まいにちボーナス',r:[{nibo:500},{xp:1000},{nibo:1000},{eye:1},{nibo:2000},{wal:1,can:1},{nibo:5000,eye:2}]},{n:'おかえりボーナス',r:[{nibo:1500},{xp:3000},{wal:2},{nibo:3000},{eye:1,can:1},{xp:8000},{nibo:8000,eye:2}]},{n:'ふっかつボーナス',r:[{xp:2000},{nibo:2000},{can:2},{eye:1},{nibo:4000},{wal:1,can:1,xp:5000},{nibo:10000,eye:3}]}];
 function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dTxt(r){return [r.nibo?'にぼし'+r.nibo:'',r.xp?'けいけんち'+r.xp:'',r.eye?'ほしのかけら'+r.eye:'',r.wal?'さいふボン'+r.wal:'',r.can?'ほうチャージ'+r.can:''].filter(Boolean).join('<br>')}
 function daily(){const now=new Date(),t=dkey(now);if(G.dLast===t||!$('modal').hidden||!$('battle').hidden)return;const y=new Date(now);y.setDate(y.getDate()-1);
-  const st=G.dLast===dkey(y)?((G.dStreak||0)%7)+1:1;G.dStreak=st;G.dLast=t;const r=DAILY[st-1];
+  const cont=G.dLast===dkey(y),chg=!cont&&!!G.dLast;if(chg)G.dSet=((G.dSet||0)+1)%DSETS.length;const SET=DSETS[G.dSet||0],DAILY=SET.r;const st=cont?((G.dStreak||0)%7)+1:1;G.dStreak=st;G.dLast=t;const r=DAILY[st-1];
   if(r.nibo)G.nibo+=r.nibo;if(r.xp)G.xp+=r.xp;G.it=G.it||{};for(const k of['eye','wal','can'])if(r[k])G.it[k]=it(k)+r[k];save();SFX.rare();
-  $('modal').classList.remove('lr','lr2');$('mT').classList.remove('lrt');$('mT').textContent='まいにちボーナス '+st+'日目！';
-  $('res').innerHTML='<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'+DAILY.map((d,i)=>'<div class="card'+(i+1===st?' r-SSR':'')+'" style="padding:6px 2px;'+(i+1<st?'opacity:.55;':'')+'animation-delay:'+(i*.06)+'s"><b>'+(i+1)+'日目'+(i+1<st?' ✓':i+1===st?' ★':'')+'</b><small>'+dTxt(d)+'</small></div>').join('')+'</div><p style="grid-column:1/-1;color:#fff;margin:0;text-align:center;font-size:13px">きょうは <b style="color:#ffcf33">'+dTxt(r).replace(/<br>/g,'・')+'</b> をゲット！<br>まいにちあそぶと、どんどんよくなるよ。1日でも休むと1日目にもどるよ</p>';
+  $('modal').classList.remove('lr','lr2');$('mT').classList.remove('lrt');$('mT').textContent=SET.n+' '+st+'日目！';
+  $('res').innerHTML='<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'+DAILY.map((d,i)=>'<div class="card'+(i+1===st?' r-SSR':'')+'" style="padding:6px 2px;'+(i+1<st?'opacity:.55;':'')+'animation-delay:'+(i*.06)+'s"><b>'+(i+1)+'日目'+(i+1<st?' ✓':i+1===st?' ★':'')+'</b><small>'+dTxt(d)+'</small></div>').join('')+'</div><p style="grid-column:1/-1;color:#fff;margin:0;text-align:center;font-size:13px">きょうは <b style="color:#ffcf33">'+dTxt(r).replace(/<br>/g,'・')+'</b> をゲット！<br>'+(chg?'<b style="color:#ff8fb8">お休みしたから、ボーナスの中身が変わったよ！</b><br>':'')+'まいにちあそぶと、どんどんよくなるよ。1日でも休むと、中身が変わって1日目からになるよ</p>';
   $('mOk').hidden=false;$('modal').hidden=false;render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
 save();render();requestAnimationFrame(frame);setTimeout(daily,500);
