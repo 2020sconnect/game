@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>あっちむいてどん</title>
+<meta name="claude:search" content="オリジナルのようかい（かっぱ・からかさ・ひとつめ・ざしきわらし・ろくろくび・きつね・たぬき・ちょうちん・てんぐ・ゆきおんな）と遊ぶ「あっちむいてホイ」風のゲーム。じゃんけんでグー・チョキ・パーをえらび、かったら指をさす方向、まけたら顔をむける方向をえらぶ。キャラクターはかわいい声でしゃべり、3ポイント先取で勝ち。じゃんけんゲーム、こども向けゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -363,6 +364,15 @@ E('りんご','a ＿ p l e','p','b','q'),E('ねこ','c ＿ t','a','e','o'),E('�
 E('本','b ＿ ＿ k','oo','ee','ou'),E('学校','s c h ＿ ＿ l','oo','ul','ol'),E('ともだち','f r ＿ e n d','i','e','a'),E('水','w a t ＿ r','e','a','o'),
 E('あか（色）','r ＿ d','e','a','i'),E('月曜日','M ＿ n d a y','o','a','u'),E('1月','J a n u ＿ r y','a','e','o'),E('ありがとう','t h a n k  y ＿ u','o','a','u'),
 E('ぞう','e l e p h ＿ n t','a','e','o'),E('せんせい','t e a c h ＿ r','e','a','o'),E('たまご','e ＿ g','g','q','k'),E('くるま','c ＿ r','a','u','o')];
+const Q_KIDS=[
+['1たす1は？','2','3','1'],['2たす3は？','5','4','6'],['5ひく2は？','3','2','4'],['3たす4は？','7','6','8'],['10ひく5は？','5','4','6'],
+['りんごの いろは？','あか','あお','くろ'],['バナナの いろは？','きいろ','みどり','むらさき'],['はれた そらの いろは？','あお','ちゃいろ','ピンク'],
+['ワンワン となくのは？','いぬ','ねこ','うし'],['ニャー となくのは？','ねこ','いぬ','ぶた'],['モー となくのは？','うし','ひよこ','うま'],
+['はなが ながい どうぶつは？','ぞう','うさぎ','ねずみ'],['くびが ながい どうぶつは？','きりん','かば','たぬき'],['みみが ながい どうぶつは？','うさぎ','くま','さる'],
+['うみに すむのは？','さかな','とり','りす'],['そらを とぶのは？','とり','かめ','かえる'],['あついのは どれ？','たいよう','こおり','ゆき'],['つめたいのは どれ？','こおり','ひ','おふろ'],
+['あめの ひに さすのは？','かさ','ぼうし','くつ'],['はを みがくのは？','はブラシ','スプーン','えんぴつ'],['1しゅうかんは なんにち？','7にち','5にち','10にち'],
+['かたての ゆびは なんぼん？','5ほん','4ほん','6ほん'],['よるに でるのは？','おつきさま','にじ','たいよう'],['くだものは どれ？','いちご','にんじん','たまねぎ'],['やさいは どれ？','にんじん','みかん','ぶどう'],
+['さんかくは どれ？','△','○','□']];
 let qbag=[],curQ=null;
 function askQ(){
   if(!qbag.length)qbag=Q.map((_,i)=>i).sort(()=>Math.random()-.5);
@@ -435,7 +445,11 @@ $('otherB').onclick=()=>{gid++;phase='';view(false)};
 $('backB').onclick=()=>{gid++;phase='';view(false)};
 $('sndB').onclick=()=>{snd=!snd;$('sndB').textContent=snd?'こえ オン':'こえ オフ';$('sndB').setAttribute('aria-pressed',snd);if(!snd)try{speechSynthesis.cancel()}catch(e){}};
 
-grid();
+// keep the match across page reloads
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({id:ch&&!$('game').hidden?ch.id:null,ps,os,mode}));
+function boot(d){if(d&&d.mode){mode=d.mode;for(const x of $('mode').children)x.setAttribute('aria-pressed',x.dataset.m===mode)}grid();const c=d&&d.id&&C.find(x=>x.id===d.id);if(c){ps=d.ps|0;os=d.os|0;startMatch(c,true)}}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
 </body>
