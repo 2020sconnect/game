@@ -156,16 +156,16 @@ h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;flex:1}
 const $=i=>document.getElementById(i);
 const SK='#ffdcbf',INK='#2b2140';
 const C=[
-{id:'haruto',name:'はると',g:'boy',hair:'#3b2a1e',st:'spike',shirt:'#4cc3ff',bg:'#d6f0ff',p:1.6,r:1.15,hi:'ぼく、はると！まけないぞ！',hit:'あたり！やったね！',ouch:'うわっ、やられた！',win:'やったー！ぼくのかち！',lose:'まけちゃった、つよいなあ！'},
-{id:'sota',name:'そうた',g:'boy',hair:'#6b3e1e',st:'cap',cap:'#ff6b6b',shirt:'#ffcf33',bg:'#fff0b3',p:1.75,r:1.2,hi:'そうただよ！いっしょにあそぼう！',hit:'あたったー！',ouch:'あちゃー、ひっかかった！',win:'ぼくのかちー！',lose:'くやしい！もういっかい！'},
-{id:'riku',name:'りく',g:'boy',hair:'#22223a',st:'bowl',glasses:1,shirt:'#4cd98a',bg:'#d8f7e4',p:1.5,r:1.1,hi:'りくです。よろしくね。',hit:'よし、あたり！',ouch:'あれれ、やられた。',win:'ぼくのかちだね！',lose:'まけちゃった。きみ、すごいね！'},
-{id:'hina',name:'ひな',g:'girl',hair:'#7a4a2a',st:'twin',rib:'#ff5d8f',shirt:'#ffb3cf',bg:'#ffd6e3',p:2,r:1.15,hi:'ひなだよ！いっしょにあそぼ！',hit:'あたりー！えへへ！',ouch:'きゃー、やられちゃった！',win:'やったー！ひなのかち！',lose:'まけちゃったー、すごーい！'},
-{id:'yui',name:'ゆい',g:'girl',hair:'#2b2140',st:'bob',rib:'#ffcf33',shirt:'#b86bff',bg:'#ecdcff',p:1.9,r:1.1,hi:'ゆいです！よろしくね！',hit:'あたったよ！',ouch:'あっ、ひっかかっちゃった！',win:'わーい、ゆいのかち！',lose:'まけたー！つぎはまけないよ！'},
-{id:'sakura',name:'さくら',g:'girl',hair:'#c96a3a',st:'long',rib:'#ff8fb8',shirt:'#5b7cff',bg:'#dbe3ff',p:2,r:1.05,hi:'さくらだよ！がんばるね！',hit:'あたりだよー！',ouch:'えーん、やられたー！',win:'やったね、さくらのかち！',lose:'まけちゃった、たのしかった！'},
-{id:'yuki',name:'ゆうき',g:'boy',hair:'#8a5a2a',st:'curly',shirt:'#ff7a45',bg:'#ffe2d1',p:1.7,r:1.2,hi:'ゆうきだよ！げんきいっぱい！',hit:'あたりー！いえーい！',ouch:'わわっ、やられた！',win:'ぼくのかちだー！',lose:'まけたー！きみ、つよいね！'},
-{id:'mei',name:'めい',g:'girl',hair:'#4a2a1a',st:'pony',rib:'#4cc3ff',shirt:'#4cd98a',bg:'#d8f7e4',p:2.05,r:1.15,hi:'めいだよ！たのしみー！',hit:'やったー、あたり！',ouch:'ひゃっ、やられたー！',win:'めいのかちー！',lose:'まけちゃった、もういっかい！'},
-{id:'oji',name:'おうじ',g:'boy',hair:'#e0a020',st:'crown',shirt:'#5b3cc4',bg:'#e6dcff',p:1.4,r:1.0,lock:5,hi:'わたしはおうじ。しょうぶだ！',hit:'みごとに あたりだ！',ouch:'なんと、やられた！',win:'おうじのかちだ！',lose:'まいった。きみはつよいな！'},
-{id:'hime',name:'ひめ',g:'girl',hair:'#f0c040',st:'tiara',rib:'#ff5d8f',shirt:'#ff8fb8',bg:'#ffe0ef',p:2.1,r:1.0,lock:10,hi:'ひめですわ。よろしくね！',hit:'あたりですわ！',ouch:'まあ、やられましたわ！',win:'ひめのかちですわ！',lose:'まけましたわ。すてきね！'}];
+{id:'haruto',yk:'kappa',name:'かっぱ',g:'boy',shirt:'#5fae5a',bg:'#d8f7e4',p:1.7,r:1.2,hi:'かっぱのカパだよ！きゅうり だいすき！',hit:'あたりカパ！',ouch:'うわっ、おさらの みずが こぼれる！',win:'カパパ！ぼくのかち！',lose:'まけたカパ…もういっかい！'},
+{id:'sota',yk:'kasa',name:'からかさ',g:'boy',shirt:'#c98a5a',bg:'#ffe0ef',p:1.8,r:1.25,hi:'からかさおばけだよ！ぴょんぴょん！',hit:'あたりー！べろべろ〜！',ouch:'あちゃー、かさが とじちゃう！',win:'ぴょーん！ぼくのかち！',lose:'まけちゃった、あめの ひに またね！'},
+{id:'riku',yk:'hitotsume',name:'ひとつめ',g:'boy',shirt:'#4c7cff',bg:'#dbe3ff',p:1.6,r:1.1,hi:'ひとつめこぞうだよ。じーっと みてるよ。',hit:'あたり！めが いいでしょ！',ouch:'あれれ、みのがしちゃった。',win:'ぼくのかちだね！',lose:'まけちゃった。きみ、すごいね！'},
+{id:'hina',yk:'zashiki',name:'ざしきわらし',g:'girl',shirt:'#e84a5f',bg:'#ffd6e3',p:2.05,r:1.15,hi:'ざしきわらしだよ！いいこと あるかもね！',hit:'あたりー！えへへ！',ouch:'きゃー、やられちゃった！',win:'わらしの かち！しあわせ わけてあげる！',lose:'まけちゃったー、すごーい！'},
+{id:'yui',yk:'rokuro',name:'ろくろくび',g:'girl',shirt:'#9a6bff',bg:'#ecdcff',p:1.95,r:1.1,hi:'ろくろくびよ。くび、のびちゃうの！',hit:'あたったよ！くびが のびちゃう〜！',ouch:'あっ、くびが からまった！',win:'わーい、ろくろくびの かち！',lose:'まけたー！つぎは まけないよ！'},
+{id:'sakura',yk:'kitsune',name:'きつね',g:'girl',shirt:'#ffffff',bg:'#fff0d6',p:2.05,r:1.05,hi:'きつねだよ！こーん！ばけるの とくいなの！',hit:'こーん！あたりだよ！',ouch:'えーん、しっぽが でちゃった！',win:'こんこん！きつねの かち！',lose:'まけちゃった、こーん…'},
+{id:'yuki',yk:'tanuki',name:'たぬき',g:'boy',shirt:'#b08860',bg:'#f3e3cc',p:1.65,r:1.2,hi:'たぬきだよ！はっぱで どろん！',hit:'あたりー！ぽんぽこぽん！',ouch:'わわっ、ばけの かわが はがれた！',win:'ぽんぽこ！たぬきの かち！',lose:'まけたー！きみ、つよいね！'},
+{id:'mei',yk:'chochin',name:'ちょうちん',g:'girl',shirt:'#ffb347',bg:'#fff0b3',p:2.1,r:1.15,hi:'ちょうちんおばけだよ！よるも あかるいよ！',hit:'やったー、あたり！ぴかー！',ouch:'ひゃっ、ろうそくが きえそう！',win:'ちょうちんの かちー！',lose:'まけちゃった、もういっかい！'},
+{id:'oji',yk:'tengu',name:'てんぐ',g:'boy',shirt:'#f2f0e6',bg:'#ffe2d1',p:1.4,r:1.0,lock:5,hi:'わしは てんぐ！やまで しゅぎょう しておる！',hit:'みごと、あたりじゃ！',ouch:'なんと、はなを へしおられた！',win:'てんぐの かちじゃ！',lose:'まいった。きみは つよいのう！'},
+{id:'hime',yk:'yuki',name:'ゆきおんな',g:'girl',shirt:'#ffffff',bg:'#e3f3ff',p:2.15,r:1.0,lock:10,hi:'ゆきおんなよ。ひんやり しょうぶしましょ。',hit:'あたりよ。こちこちね！',ouch:'まあ、とけちゃいそう！',win:'ゆきおんなの かちよ！',lose:'まけたわ。あたたかい きもちに なったわ。'}];
 const PL={g:'boy',hair:'#5a3a2a',st:'none',shirt:'#ff9f43'};
 
 // ---------- drawing ----------
@@ -202,7 +202,75 @@ function face(c){
   s+=`<ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/>`;
   return s+`<path class="mouth" d="${M.smile}" fill="#c2365a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
 }
-function svg(c){return `<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="${c.shirt}"/><path d="M86 173Q100 188 114 173" fill="none" stroke="#ffffff99" stroke-width="5" stroke-linecap="round"/><g class="head">${hairBack(c)}<circle cx="38" cy="112" r="11" fill="${SK}"/><circle cx="162" cy="112" r="11" fill="${SK}"/><circle cx="100" cy="108" r="62" fill="${SK}"/><g class="face">${face(c)}</g>${hairFront(c)}</g></svg>`}
+
+/* ---------- オリジナルのようかい（むかしばなしの ようかいを もとにした オリジナルデザイン） ---------- */
+function eyes2(){return `<ellipse cx="76" cy="108" rx="7" ry="9" fill="${INK}"/><ellipse cx="124" cy="108" rx="7" ry="9" fill="${INK}"/><circle cx="74" cy="104" r="2.8" fill="#fff"/><circle cx="122" cy="104" r="2.8" fill="#fff"/>`}
+function eye1(y=100,r=17){return `<ellipse cx="100" cy="${y}" rx="${r*1.15}" ry="${r*1.25}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="${y+2}" r="${r*.7}" fill="${INK}"/><circle cx="${100-r*.25}" cy="${y-r*.2}" r="${r*.25}" fill="#fff"/>`}
+const blush=`<ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/>`;
+const lash=`<path d="M69 101l-7 -5M71 98l-4 -7M131 101l7 -5M129 98l4 -7" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+const mth=(f='#c2365a')=>`<path class="mouth" d="${M.smile}" fill="${f}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const tongue=`<path d="M96 140Q100 162 106 140Z" fill="#ff7aa8" stroke="${INK}" stroke-width="2"/>`;
+const kimono=(c,col2='#fff')=>`<path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="${c}"/><path d="M84 174L100 204L116 174" fill="none" stroke="${col2}" stroke-width="7" stroke-linejoin="round"/>`;
+function ykSvg(c){
+ let body='',back='',head='',face='',front='',wrap=['',''];
+ const k=c.yk;
+ if(k==='kappa'){const sk='#9be08f';
+  body=`<path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="#5fae5a"/><ellipse cx="100" cy="222" rx="34" ry="28" fill="#fff2a8"/><path d="M78 206h44M74 222h52M78 238h44" stroke="#e8d470" stroke-width="3"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eyes2()+blush+`<path d="M82 124Q100 114 118 124Q100 132 82 124Z" fill="#ffcf33" stroke="#d9a800" stroke-width="2"/>`+mth('#e0a800');
+  front=`<path d="M40 96Q36 52 60 50L66 38L76 50L86 36L96 48L104 34L114 48L124 36L134 50L144 38L150 52Q166 56 160 96Q148 68 100 66Q52 68 40 96Z" fill="#2f7e46"/><ellipse cx="100" cy="46" rx="34" ry="12" fill="#eafcff" stroke="#8fc8d8" stroke-width="3"/><ellipse cx="92" cy="43" rx="10" ry="3" fill="#fff"/>`}
+ else if(k==='kasa'){
+  body=`<rect x="94" y="132" width="12" height="70" rx="6" fill="#c98a5a"/><path d="M100 196Q92 220 100 232" stroke="#ffdcbf" stroke-width="14" stroke-linecap="round" fill="none"/><rect x="82" y="228" width="36" height="10" rx="4" fill="#8a5a30"/><rect x="88" y="236" width="6" height="4" fill="#5a3a20"/><rect x="106" y="236" width="6" height="4" fill="#5a3a20"/>`;
+  head=`<path d="M22 146L100 22L178 146Q154 134 139 146Q120 134 100 146Q80 134 61 146Q46 134 22 146Z" fill="#c94f7c" stroke="#8a2a52" stroke-width="3" stroke-linejoin="round"/><path d="M100 22L61 146M100 22L139 146M100 22L100 146" stroke="#e98aaf" stroke-width="3"/><circle cx="100" cy="24" r="6" fill="#8a2a52"/>`;
+  face=eye1(98,16)+mth()+tongue}
+ else if(k==='hitotsume'){const sk='#ffdcbf';
+  body=kimono('#4c7cff');
+  head=`<circle cx="38" cy="112" r="11" fill="${sk}"/><circle cx="162" cy="112" r="11" fill="${sk}"/><circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eye1(100,18)+blush+mth()+tongue;
+  front=`<path d="M92 48Q100 32 110 44" stroke="#3b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ else if(k==='zashiki'){const sk='#ffe4d0';
+  body=kimono('#e84a5f','#ffe066')+`<circle cx="70" cy="215" r="6" fill="#ffd6e3"/><circle cx="128" cy="225" r="6" fill="#ffd6e3"/><circle cx="104" cy="232" r="5" fill="#ffe066"/>`;
+  back=`<path d="M36 156Q28 40 100 38Q172 40 164 156Q150 166 140 152V110H60V152Q50 166 36 156Z" fill="#1d1a26"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eyes2()+lash+blush+mth();
+  front=`<path d="M38 100Q36 40 100 40Q164 40 162 100L160 84H40Z" fill="#1d1a26"/><path d="M40 86H160" stroke="#1d1a26" stroke-width="6"/>`+flower(150,52,'#ff5d8f')}
+ else if(k==='rokuro'){const sk='#ffe4d0';
+  body=kimono('#9a6bff','#ffcf33')+`<path d="M100 180Q78 150 104 124Q124 100 100 86" stroke="${sk}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+  wrap=['<g transform="translate(20 -28) scale(.8)">','</g>'];
+  back=`<circle cx="100" cy="38" r="24" fill="#2b2140"/><path d="M34 140Q26 40 100 38Q174 40 166 140Z" fill="#2b2140"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eyes2()+lash+blush+mth();
+  front=`<path d="M40 104Q40 40 100 40Q160 40 160 104Q142 74 122 80Q102 66 82 80Q60 74 40 104Z" fill="#2b2140"/><rect x="118" y="20" width="44" height="6" rx="3" fill="#ffcf33" transform="rotate(-25 140 23)"/><circle cx="160" cy="14" r="6" fill="#ff5d8f"/>`}
+ else if(k==='kitsune'){const sk='#ffe9cf';
+  body=kimono('#ffffff','#e84a5f')+`<path d="M150 236Q190 200 170 170Q160 190 146 200Z" fill="#ff9a3c"/><path d="M168 176Q176 186 170 196" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  back=`<path d="M44 82L52 18L92 58Z" fill="#ff9a3c"/><path d="M156 82L148 18L108 58Z" fill="#ff9a3c"/><path d="M54 66L58 32L80 56Z" fill="#fff"/><path d="M146 66L142 32L120 56Z" fill="#fff"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="#ff9a3c"/><ellipse cx="100" cy="134" rx="46" ry="34" fill="${sk}"/>`;
+  face=eyes2()+lash+`<path d="M58 100l-12 -4M142 100l12 -4" stroke="#e84a5f" stroke-width="4" stroke-linecap="round"/><path d="M95 50l5 10 5 -10" fill="#e84a5f"/><ellipse cx="100" cy="122" rx="6" ry="4" fill="${INK}"/>`+mth()}
+ else if(k==='tanuki'){const sk='#c9a07a';
+  body=`<path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="#b08860"/><ellipse cx="100" cy="226" rx="38" ry="30" fill="#f3e3cc"/>`;
+  back=`<circle cx="50" cy="60" r="20" fill="#7a5a3a"/><circle cx="150" cy="60" r="20" fill="#7a5a3a"/><circle cx="50" cy="60" r="10" fill="#3b2a1e"/><circle cx="150" cy="60" r="10" fill="#3b2a1e"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="${sk}"/><ellipse cx="100" cy="134" rx="40" ry="30" fill="#f3e3cc"/><ellipse cx="74" cy="108" rx="20" ry="16" fill="#5a3f2a" transform="rotate(-15 74 108)"/><ellipse cx="126" cy="108" rx="20" ry="16" fill="#5a3f2a" transform="rotate(15 126 108)"/>`;
+  face=`<ellipse cx="76" cy="108" rx="7" ry="9" fill="#fff"/><ellipse cx="124" cy="108" rx="7" ry="9" fill="#fff"/><circle cx="77" cy="109" r="4.5" fill="${INK}"/><circle cx="125" cy="109" r="4.5" fill="${INK}"/><ellipse cx="100" cy="122" rx="7" ry="5" fill="${INK}"/>`+blush+mth();
+  front=`<path d="M96 46Q120 18 146 30Q126 56 96 46Z" fill="#4cc36a" stroke="#2f8a46" stroke-width="2.5"/><path d="M100 44Q120 34 140 32" stroke="#2f8a46" stroke-width="2" fill="none"/>`}
+ else if(k==='chochin'){
+  body=`<path d="M78 176h44v10H78z" fill="#3b2a1e"/><path d="M80 188Q70 222 92 236Q100 212 110 236Q132 222 120 188Z" fill="#fff" opacity=".7"/>`;
+  head=`<ellipse cx="100" cy="108" rx="66" ry="70" fill="#ffb347" stroke="#e07a2a" stroke-width="3"/>`+[60,80,100,120,140,156].map(y=>{const w=Math.sqrt(Math.max(0,1-((y-108)/70)**2))*66;return `<path d="M${(100-w).toFixed(0)} ${y}Q100 ${y+6} ${(100+w).toFixed(0)} ${y}" stroke="#e07a2a" stroke-width="2.5" fill="none"/>`}).join('')+`<rect x="70" y="34" width="60" height="12" rx="4" fill="#3b2a1e"/><rect x="70" y="170" width="60" height="12" rx="4" fill="#3b2a1e"/><path d="M100 34V14" stroke="#3b2a1e" stroke-width="4"/>`;
+  face=eye1(96,16)+blush+mth()+tongue}
+ else if(k==='tengu'){const sk='#e8584a';
+  body=`<path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="#f2f0e6"/><circle cx="82" cy="196" r="9" fill="#ff9a3c"/><circle cx="100" cy="196" r="9" fill="#ff5d8f"/><circle cx="118" cy="196" r="9" fill="#4cc3ff"/><path d="M150 238L184 168Q194 176 186 186L160 240Z" fill="#4c9a5a"/>`;
+  head=`<circle cx="38" cy="112" r="11" fill="${sk}"/><circle cx="162" cy="112" r="11" fill="${sk}"/><circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eyes2()+`<path d="M62 92l26 6M138 92l-26 6" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`+mth('#8a1f2a')+`<path d="M92 108Q100 100 108 108L104 150Q100 160 96 150Z" fill="#d43f34" stroke="#a0302a" stroke-width="2"/>`;
+  front=`<path d="M80 52L88 34H112L120 52Z" fill="#2b2140"/><path d="M50 70Q100 40 150 70" stroke="#2b2140" stroke-width="4" fill="none"/>`}
+ else if(k==='yuki'){const sk='#eef6ff';
+  body=kimono('#ffffff','#9fd4ff')+`<path d="M60 214l8 8M68 214l-8 8M64 210v16M56 218h16" stroke="#9fd4ff" stroke-width="2"/><path d="M128 226l8 8M136 226l-8 8M132 222v16M124 230h16" stroke="#9fd4ff" stroke-width="2"/>`;
+  back=`<path d="M30 220Q20 40 100 38Q180 40 170 220Q146 228 136 204V110H64V204Q54 228 30 220Z" fill="#2a3a5a"/>`;
+  head=`<circle cx="100" cy="108" r="62" fill="${sk}"/>`;
+  face=eyes2()+lash+`<ellipse cx="62" cy="128" rx="10" ry="6" fill="#bcdcff" opacity=".8"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#bcdcff" opacity=".8"/>`+mth('#7ab8ff');
+  front=`<path d="M40 104Q40 40 100 40Q160 40 160 104Q142 74 122 80Q102 66 82 80Q60 74 40 104Z" fill="#2a3a5a"/><g stroke="#bfe6ff" stroke-width="3" stroke-linecap="round"><path d="M146 44v24M134 56h24M138 48l16 16M154 48l-16 16"/></g>`}
+ return `<svg viewBox="0 0 200 240" aria-hidden="true">${body}<g class="head">${wrap[0]}${back}${head}<g class="face">${face}</g>${front}${wrap[1]}</g></svg>`;
+}
+
+function svg(c){if(c.yk)return ykSvg(c);return `<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M44 240Q44 176 100 172Q156 176 156 240Z" fill="${c.shirt}"/><path d="M86 173Q100 188 114 173" fill="none" stroke="#ffffff99" stroke-width="5" stroke-linecap="round"/><g class="head">${hairBack(c)}<circle cx="38" cy="112" r="11" fill="${SK}"/><circle cx="162" cy="112" r="11" fill="${SK}"/><circle cx="100" cy="108" r="62" fill="${SK}"/><g class="face">${face(c)}</g>${hairFront(c)}</g></svg>`}
 const HC=`fill="${SK}" stroke="#c98d6a" stroke-width="3" stroke-linejoin="round"`;
 const HS=[
 `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="14" width="44" height="38" rx="16" ${HC}/><path d="M19 22v12M30 20v14M41 22v12" stroke="#c98d6a" stroke-width="3" stroke-linecap="round"/></svg>`,
