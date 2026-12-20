@@ -1082,7 +1082,7 @@ addEventListener('pointerdown',()=>{if(!bgm.name&&!bgm.started){bgm.started=1;pl
 function pills(){$('bgmB').textContent=G.bgm===false?'BGM：オフ':'BGM：オン';if(bgm.gain)bgm.gain.gain.value=bgmOn()?1:0;$('snd').textContent=G.snd===false?'おと：オフ':'おと：オン';$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
 function show(id){if(bgm.started)playBGM('home');$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}if(e.target.closest('.bk'))show('base')});
-const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ','Lv30になったら第4けいたいにしんかできるにゃ！','どうぐやのほしのかけらで、レベル上限を上げられるにゃ','バトル中の「はやさ」ボタンで2倍速・3倍速になるにゃ！','まじんねこはこうげき力がすごいけど、体力が少ないにゃ…守ってあげるにゃ','ようかいのもり・きょうりゅうのしま・せいぎのヒーローのガチャができたにゃ！','ガチャをタップすると、そこでしか出ないキャラが見られるにゃ','イベントに「おもちねこ」と「トナカイねこ」の試練がふえたにゃ！'];
+const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ','Lv30になったら第4けいたいにしんかできるにゃ！','どうぐやのほしのかけらで、レベル上限を上げられるにゃ','バトル中の「はやさ」ボタンで2倍速・3倍速になるにゃ！','まじんねこはこうげき力がすごいけど、体力が少ないにゃ…守ってあげるにゃ','ようかいのもり・きょうりゅうのしま・せいぎのヒーローのガチャができたにゃ！','ガチャをタップすると、そこでしか出ないキャラが見られるにゃ','イベントに「おもちねこ」と「トナカイねこ」の試練がふえたにゃ！','まいにちあそぶと、まいにちボーナスがもらえるにゃ！7日目はすごいにゃ'];
 let tipI=0,tipT=0,talkT=0;
 function tip(n){tipI=(tipI+(n||1))%TIPS.length;$('bubble').textContent=TIPS[tipI];tipT=0;talkT=1.2}
 $('bubble').onclick=()=>tip();$('catCv').onclick=()=>tip();$('bubble').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')tip()};
@@ -1410,7 +1410,17 @@ document.addEventListener('pointermove',e=>{if(lpT&&Math.hypot(e.clientX-lpX,e.c
 for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{clearTimeout(lpT);lpT=null},true);
 document.addEventListener('click',e=>{if(lpDone){lpDone=false;e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',e=>{if(lpTarget(e.target))e.preventDefault()});
-save();render();requestAnimationFrame(frame);
+const DAILY=[{nibo:500},{xp:1000},{nibo:1000},{eye:1},{nibo:2000},{wal:1,can:1},{nibo:5000,eye:2}];
+function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dTxt(r){return [r.nibo?'にぼし'+r.nibo:'',r.xp?'けいけんち'+r.xp:'',r.eye?'ほしのかけら'+r.eye:'',r.wal?'さいふボン'+r.wal:'',r.can?'ほうチャージ'+r.can:''].filter(Boolean).join('<br>')}
+function daily(){const now=new Date(),t=dkey(now);if(G.dLast===t||!$('modal').hidden||!$('battle').hidden)return;const y=new Date(now);y.setDate(y.getDate()-1);
+  const st=G.dLast===dkey(y)?((G.dStreak||0)%7)+1:1;G.dStreak=st;G.dLast=t;const r=DAILY[st-1];
+  if(r.nibo)G.nibo+=r.nibo;if(r.xp)G.xp+=r.xp;G.it=G.it||{};for(const k of['eye','wal','can'])if(r[k])G.it[k]=it(k)+r[k];save();SFX.rare();
+  $('modal').classList.remove('lr','lr2');$('mT').classList.remove('lrt');$('mT').textContent='まいにちボーナス '+st+'日目！';
+  $('res').innerHTML='<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'+DAILY.map((d,i)=>'<div class="card'+(i+1===st?' r-SSR':'')+'" style="padding:6px 2px;'+(i+1<st?'opacity:.55;':'')+'animation-delay:'+(i*.06)+'s"><b>'+(i+1)+'日目'+(i+1<st?' ✓':i+1===st?' ★':'')+'</b><small>'+dTxt(d)+'</small></div>').join('')+'</div><p style="grid-column:1/-1;color:#fff;margin:0;text-align:center;font-size:13px">きょうは <b style="color:#ffcf33">'+dTxt(r).replace(/<br>/g,'・')+'</b> をゲット！<br>まいにちあそぶと、どんどんよくなるよ。1日でも休むと1日目にもどるよ</p>';
+  $('mOk').hidden=false;$('modal').hidden=false;render()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
+save();render();requestAnimationFrame(frame);setTimeout(daily,500);
 }
 </script>
 </body>
