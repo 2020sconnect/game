@@ -859,7 +859,7 @@ function loveHud(){
  $('lgp').textContent=ok?(gv()>=100?'ドキドキ！':(gv()|0)+'%'):'Lv3の♂♀で';
  lb.classList.toggle('off',!ok);lb.classList.toggle('full',ok&&gv()>=100);
 }
-function addCoins(k){if(!k)return;H.coins+=k;hsave();coinHud();try{$('coin').animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],350)}catch(e){}}
+function addCoins(k){if(!k)return;if(window.PREMIUM)k*=2;H.coins+=k;hsave();coinHud();try{$('coin').animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],350)}catch(e){}}
 function rollSp(min=1){const y=Math.random();{let acc=0;for(const[kd,p]of[['m1',1/200],['m2',1/300],['m3',1/250],['m4',1/250],['star',1/250],['m6',1/300],['hari',1/250],['okojo',1/250],['chin',.01],['kinka',1/150],['momo',1/75],['gold',.1]]){acc+=p;if(y<acc)return SP.findIndex(s=>s.kind===kd)}}const x=Math.random()*100;let r=x<2?5:x<10?4:x<30?3:x<60?2:1;r=Math.max(r,min);const l=SP.map((s,i)=>i).filter(i=>SP[i].r===r&&!SP[i].mix&&!SP[i].kind);return l[Math.random()*l.length|0]}
 function newHam(sp,baby){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),sp,sex:Math.random()<.5?'m':'f',name:NAMES[Math.random()*NAMES.length|0],lv:1,exp:0,love:0,baby:!!baby}}
 function drawHam(g,x,y,s,h,fly){
@@ -2895,5 +2895,6 @@ setTimeout(()=>maybeLetter(Math.random()<.4),5000);
 setTimeout(maybeDaily,1700);
 }
 </script>
+<script src="premium.js" data-perks="もらえる コインが 2ばい"></script>
 </body>
 </html>

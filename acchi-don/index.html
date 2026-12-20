@@ -526,7 +526,7 @@ function confetti(){const cs=['#ff5d8f','#ffcf33','#4cc3ff','#4cd98a','#b86bff']
 let filt='all',mode='jk';
 function grid(){
   $('stat').textContent=`⭐ スタンプ ${meta.st}こ ・ れんしょう ${meta.cur} ・ さいこう ${meta.best}`;
-  $('grid').innerHTML=C.filter(c=>filt==='all'||c.g===filt).map(c=>c.lock&&meta.st<c.lock?`<button class="card lock" disabled><span class="pic"><span class="q">？</span></span><b>ひみつ</b><small>スタンプ${c.lock}こで でてくるよ</small></button>`:`<button class="card" data-id="${c.id}"><span class="pic" style="background:${c.bg}">${svg(c)}</span><b>${c.name}</b><small>${c.g==='girl'?'おんなのこ':'おとこのこ'}${rec[c.id]?' ・ かち '+rec[c.id]+'かい':''}</small></button>`).join('');
+  $('grid').innerHTML=C.filter(c=>filt==='all'||c.g===filt).map(c=>c.lock&&meta.st<c.lock&&!window.PREMIUM?`<button class="card lock" disabled><span class="pic"><span class="q">？</span></span><b>ひみつ</b><small>スタンプ${c.lock}こで でてくるよ</small></button>`:`<button class="card" data-id="${c.id}"><span class="pic" style="background:${c.bg}">${svg(c)}</span><b>${c.name}</b><small>${c.g==='girl'?'おんなのこ':'おとこのこ'}${rec[c.id]?' ・ かち '+rec[c.id]+'かい':''}</small></button>`).join('');
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);grid()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)startMatch(C.find(c=>c.id===b.dataset.id))});
@@ -668,5 +668,7 @@ function boot(d){if(d&&d.mode){mode=d.mode;for(const x of $('mode').children)x.s
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
+<script>addEventListener("premiumchange",()=>{try{grid()}catch(e){}})</script>
+<script src="premium.js" data-perks="ひみつのキャラが ぜんぶ でてくる"></script>
 </body>
 </html>
