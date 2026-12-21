@@ -126,6 +126,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
           <button data-go="tNibo" style="background:#7fd0ff"><svg viewBox="0 0 48 48"><path d="M6 24c8-10 22-12 32-4l6-6v20l-6-6c-10 8-24 6-32-4z" fill="#c9d6e3" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="22" r="2.5" fill="#2b2140"/></svg>にぼし</button>
         </div>
         <button data-go="tShop" style="min-height:52px;background:linear-gradient(#d6ffd6,#4cd98a);border-radius:18px">🛒 どうぐや<small style="display:block;font-size:12px;font-weight:500">ほしのかけら・バトルアイテム</small></button>
+        <button id="admBtn" data-go="tAdmin" hidden style="min-height:52px;background:linear-gradient(#e8eef5,#a8b4c4);border-radius:18px">🔧 かんりしゃメニュー</button>
         <button id="codeBtn" data-go="tCode" style="min-height:52px;background:#fff;border-radius:18px"><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px;margin-right:6px"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ff5d8f" stroke="#2b2140" stroke-width="2"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff8fb8" stroke="#2b2140" stroke-width="2"/><path d="M12 6v15" stroke="#ffcf33" stroke-width="3"/><path d="M12 6c-2-4-7-3-5 0M12 6c2-4 7-3 5 0" fill="none" stroke="#2b2140" stroke-width="2"/></svg>プレゼントコード</button>
       </div>
     </div>
@@ -211,6 +212,19 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
       <p>にぼしでアイテムを買えるよ。バトルアイテムは、バトル中に1回ずつ使える。ほしのかけらはステージに勝つともらえることもあるよ。</p>
       <div id="shop" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
+    <div id="tAdmin" class="panel tab" hidden>
+      <div class="backbar"><button class="bk">もどる</button><h2>🔧 かんりしゃメニュー</h2></div>
+      <p>このスマホ・パソコンのデータだけに使えるよ。友だちのデータは変わらないよ。</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <button data-adm="nibo">にぼし +100万</button><button data-adm="xp">けいけんち +100万</button>
+        <button data-adm="eye">ほしのかけら +10</button><button data-adm="items">バトルアイテム ぜんぶ+10</button>
+        <button data-adm="all">ぜんぶのキャラを手に入れる</button><button data-adm="lv30">ぜんぶLv30にする</button>
+        <button data-adm="lv100">ぜんぶLv100にする</button><button data-adm="evo">ぜんぶ第4けいたいにする</button>
+        <button data-adm="stage">ぜんぶのステージを解放</button><button data-adm="off" style="background:#ffd1d6">かんりしゃモードをやめる</button>
+      </div>
+      <p>バトル中は「城をこわす」「ボスを出す」「おかねMAX」ボタンも出るよ。</p>
+      <p id="admMsg" role="status" style="font-weight:800;text-align:center;min-height:1.4em;color:#2a8f4a"></p>
+    </div>
     <div id="tEvent" class="panel tab" hidden>
       <div class="backbar"><button class="bk">もどる</button><h2>イベントステージ</h2></div>
       <p>勝つと50%の確率で、そのステージのとくべつなキャラが手に入る！ もう持っていたらレベルアップ。ぜんぶ最初からちょうせんできるよ。</p>
@@ -285,6 +299,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
       <button id="cannon">ねこほう<br><span id="cs">じゅうでん中</span><i></i></button>
     </div>
     <div id="items" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px"><button id="iW" style="min-height:44px;font-size:12px;background:#fff1b8"></button><button id="iC" style="min-height:44px;font-size:12px;background:#ffe0e3"></button><button id="iH" style="min-height:44px;font-size:12px;background:#ffd1e6"></button></div>
+    <div id="admBar" hidden style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px"><button id="aW" style="min-height:40px;font-size:12px;background:#e8eef5">🔧城をこわす</button><button id="aB" style="min-height:40px;font-size:12px;background:#e8eef5">🔧ボスを出す</button><button id="aM" style="min-height:40px;font-size:12px;background:#e8eef5">🔧おかねMAX</button></div>
     <div id="units"></div>
   </section>
 </div>
@@ -1117,7 +1132,7 @@ const ccx=$('catCv').getContext('2d');
 function drawBaseCat(dt){tipT+=dt;talkT=Math.max(0,talkT-dt);if(tipT>7)tip();ccx.clearRect(0,0,300,240);ccx.save();ccx.translate(170,232);ccx.scale(-1,1);drawCatShape(ccx,BYID.neko,72,last/1000*.4,talkT>0?Math.abs(Math.sin(last/90))*.0:0,false);ccx.restore()}
 function card(d,extra){const l=lv(d.id);return'<div class="card r-'+d.r+(extra||'')+'" data-id="'+d.id+'"><span class="rar">'+d.r+'</span><canvas width="128" height="128" data-id="'+d.id+'"></canvas><b>'+dName(d.id)+'</b><small>'+(l?'Lv'+l:'？？？')+'</small><span class="eic">'+eIcons(d)+'</span></div>'}
 function render(){
-  pills();$('eyeN').textContent='（ほしのかけら '+it('eye')+'こ）';renderShop();renderEdex();$('rk').textContent=Object.values(G.own).reduce((a,b)=>a+b,0)+(G.res||0)+(G.wal||0);
+  pills();$('admBtn').hidden=!G.admin;$('eyeN').textContent='（ほしのかけら '+it('eye')+'こ）';renderShop();renderEdex();$('rk').textContent=Object.values(G.own).reduce((a,b)=>a+b,0)+(G.res||0)+(G.wal||0);
   $('stList').innerHTML=STAGES.map((s,i)=>'<button class="stage" data-s="'+i+'"'+(i<G.clear?'':' disabled')+'><span>'+(i+1)+'. '+s.name+'<small>'+(i<G.clear-1?'クリアずみ':i<G.clear?'ちょうせん中':'まだ行けない')+'</small><small>てき：'+[...new Set(s.wave.map(w=>ENEMIES[w[0]].name).concat('おじさん'))].join('・')+'　ボス：'+ENEMIES[s.boss].name+'</small></span><span>てきのしろ '+s.base+'</span></button>').join('');
   const xc=G.xclear||0;
   $('xpList').innerHTML=XST.map((x,i)=>{const l=i+1,open=l<=xc+1;return'<button class="xps" data-x="'+l+'"'+(open?'':' disabled')+'><b>Lv'+l+'</b><span class="st">'+'★'.repeat(l)+'</span><small>けいけんち '+(l*1000)+'</small><small>'+(l<=xc?'クリアずみ':open?'はじめて：にぼし1000':'まだ行けない')+'</small></button>'}).join('');
@@ -1186,8 +1201,10 @@ function evolve(id){setTimeout(()=>SFX.evolve(),50);const e=evMax(id);if(e>=3||l
   setTimeout(()=>{$('mT').textContent=dName(id)+' に しんかした！';$('res').innerHTML=card(BYID[id]).replace('<small>','<small class="tag">'+EVF[ev(id)]+'</small><small>');paintIcons($('res'));$('mOk').hidden=false},950);render()}
 // ---------- present code ----------
 const CODES={'565644':{nibo:100000000},'676767':{nibo:100000},'117072':{xp:100000},'310013':{cat:'otasuke'},'112535':{cat:'bukko'},'181818':{xp:1000000}};
-$('codeIn').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,6);if(v!==e.target.value)e.target.value=v;$('codeMsg').textContent=''});
+const fnv=t=>{let h=0x811c9dc5;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h},AH6=1711333092,AH8=3275171010;
+$('codeIn').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'');const mx=v.length>=6&&fnv(v.slice(0,6))===AH6?8:6;v=v.slice(0,mx);e.target.maxLength=mx;if(v!==e.target.value)e.target.value=v;$('codeMsg').textContent=''});
 $('codeF').addEventListener('submit',e=>{e.preventDefault();const v=$('codeIn').value,m=$('codeMsg');
+  if(v.length===8){$('codeIn').value='';$('codeIn').maxLength=6;if(fnv(v)===AH8){G.admin=true;save();render();SFX.rare();m.style.color='#2a8f4a';m.textContent='かんりしゃモード オン！ 基地に🔧ボタンが出たよ'}else{m.style.color='#e63946';m.textContent='そのコードは見つからないよ'}return}
   if(!/^\d{6}$/.test(v)){m.style.color='#e63946';m.textContent='6けたの数字を入れてね';return}
   const c=CODES[v];if(!c){m.style.color='#e63946';m.textContent='そのコードは見つからないよ';return}
   G.codes=G.codes||[];if(G.codes.includes(v)){m.style.color='#e63946';m.textContent='このコードはもう使ったよ';return}
@@ -1232,6 +1249,18 @@ function buildUnits(){
   line.forEach((id,i)=>{if(id)$('u'+i).onclick=()=>spawnCat(i)});
 }
 $('wallet').onclick=()=>{if(wl<WAL.cost.length&&money>=WAL.cost[wl]){money-=WAL.cost[wl];wl++;hud()}};
+$('aW').onclick=()=>{if(run&&G.admin)enB.hp=0};
+$('aB').onclick=()=>{if(run&&G.admin&&!boss)enB.hp=Math.min(enB.hp,enB.max*.59)};
+$('aM').onclick=()=>{if(run&&G.admin){money=WAL.max[wl];can=1;hud()}};
+$('tAdmin').addEventListener('click',e=>{const b=e.target.closest('[data-adm]');if(!b||!G.admin)return;const k=b.dataset.adm;G.it=G.it||{};
+  if(k==='off'){G.admin=false;save();show('base');return}
+  if(k==='nibo')G.nibo+=1000000;if(k==='xp')G.xp+=1000000;if(k==='eye')G.it.eye=it('eye')+10;if(k==='items')for(const x of['wal','can','heal'])G.it[x]=it(x)+10;
+  if(k==='all')CATS.forEach(d=>{if(!lv(d.id))G.own[d.id]=1});
+  if(k==='lv30')CATS.forEach(d=>{if(lv(d.id))G.own[d.id]=Math.max(lv(d.id),30)});
+  if(k==='lv100'){G.cap=G.cap||{};CATS.forEach(d=>{if(lv(d.id)){G.cap[d.id]=EYEMAX-MAXLV;G.own[d.id]=EYEMAX}})}
+  if(k==='evo'){G.evo=G.evo||{};G.form=G.form||{};CATS.forEach(d=>{if(lv(d.id)){G.evo[d.id]=3;G.form[d.id]=3}})}
+  if(k==='stage'){G.clear=STAGES.length;G.xclear=10;G.nclear=10}
+  SFX.rare();save();render();$('admMsg').textContent=b.textContent+'：できたよ！'});
 let itUsed={};
 function itemsUI(){[['iW','wal','さいふボン'],['iC','can','ほうチャージ'],['iH','heal','かいふく']].forEach(([b,k,n])=>{const el=$(b);el.innerHTML=n+'<br><small>'+(itUsed[k]?'つかった':'のこり '+it(k))+'</small>';el.disabled=!run||!!itUsed[k]||it(k)<1})}
 function useIt(k){if(!run||itUsed[k]||it(k)<1)return;G.it[k]--;itUsed[k]=1;save();SFX.up();if(k==='wal')money=WAL.max[wl];if(k==='can')can=1;if(k==='heal')catB.hp=Math.min(catB.max,catB.hp+catB.max*.5);fx.push({txt:{wal:'おかねMAX！',can:'ねこほうチャージ！',heal:'城がかいふく！'}[k],x:WW/2,y:80,vx:0,vy:-20,life:1.2,max:1.2,c:'#ffcf33'});itemsUI();hud()}
@@ -1260,7 +1289,7 @@ function start(s,xl,k){bgm.started=1;playBGM('battle');
   xpLv=xl||0;sKind=k||'x';st=xpLv?-1:s;CUR=xpLv?(sKind==='e'?EVST:sKind==='n'?NST:XST)[xpLv-1]:STAGES[s];const S=CUR;units=[];fx=[];waves=[];money=0;wl=Math.min(G.wal||0,WAL.cost.length);earnN=0;cds=G.line.map(()=>0);can=0;beam=0;boss=false;elapsed=0;earn=0;ojiT=14+Math.random()*10;
   {const ch=Math.round(3000+600*S.m);catB={hp:ch,max:ch}}enB={hp:S.base,max:S.base};timers=S.wave.map(w=>w[1]*.6);
   $('home').hidden=true;$('battle').hidden=false;$('ov').hidden=true;buildUnits();size();itUsed={};
-  $('stg').textContent=xpLv?S.name:'ステージ'+(st+1)+' '+S.name;run=true;itemsUI();spdUI();hitUI();hud();scrollTo(0,0);
+  $('stg').textContent=xpLv?S.name:'ステージ'+(st+1)+' '+S.name;run=true;itemsUI();spdUI();hitUI();$('admBar').hidden=!G.admin;hud();scrollTo(0,0);
 }
 function endGame(win){stopBGM();SFX[win?'win':'lose']();
   run=false;itemsUI();const eyeG=win?(xpLv?(Math.random()<.4?1:0):1):0;if(eyeG){G.it=G.it||{};G.it.eye=it('eye')+eyeG}Promise.resolve().then(()=>{if(eyeG)$('ovP').textContent+=' ／ ほしのかけら+'+eyeG});
