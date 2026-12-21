@@ -91,6 +91,13 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
 .tr .bt{display:flex;flex-direction:column;gap:8px}
 .evo{background:linear-gradient(#ffe36b,#ff9f43);animation:pulse .8s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.15)}}
+.fbar{display:flex;flex-direction:column;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px}
+.fbar .row{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.fbar button{min-height:34px;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap;box-shadow:0 2px 0 var(--ink);flex:none}
+.fbar button[aria-pressed=true]{background:var(--ink);color:#ffcf33}
+.fbar .top{display:flex;gap:6px;align-items:center}
+.fbar input{flex:1;font:800 15px "M PLUS Rounded 1c",sans-serif;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;min-width:0}
+.fbar .cnt{font-size:12px;font-weight:800;white-space:nowrap}
 .tr .bars{display:flex;gap:0 10px;font-size:12px;flex-wrap:wrap}
 </style>
 <div id="wrap">
@@ -128,11 +135,13 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
       <div class="backbar"><button class="bk">もどる</button><h2>へんせい（10スロット）</h2></div>
       <div id="slots"></div>
       <p>下のキャラをタップで入れる・はずす。上のスロットをタップでもはずせるよ。長押しでせつめいが見られるよ。</p>
+      <div class="fbar"></div>
       <div id="owned" class="grid"></div>
     </div>
     <div id="tTrain" class="panel tab" hidden>
       <div class="backbar"><button class="bk">もどる</button><h2>パワーアップ</h2></div>
       <p>けいけんちでレベルアップ。レベルが上がると体力とこうげき力がアップ！ ガチャでかぶってもレベル+1。Lv30より上は、ほしのかけらでレベル上限を10ずつのばせる（最大Lv100）。Lv30で第4けいたいにしんかできる！ <b id="eyeN"></b></p>
+      <div class="fbar"></div>
       <div id="train" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
     <div id="tGacha" class="panel tab" hidden>
@@ -210,6 +219,7 @@ header h1{color:#ffcf33;text-shadow:0 2px 0 #2b2140;font-size:22px}
       <p>ガチャで出るキャラ。まだ持っていないキャラは「？？？」。長押しでせつめい。</p>
       <button data-go="tForms" style="background:linear-gradient(90deg,#ffe36b,#ff9f43)">けいたいずかん（第1〜第4形態を見る）</button>
       <button data-go="tEdex" style="background:linear-gradient(90deg,#ff8fa0,#e63946);color:#fff">てきずかん（敵のしゅるいと属性）</button>
+      <div class="fbar"></div>
       <div id="dex" class="grid"></div>
     </div>
     <div id="tEdex" class="panel tab" hidden>
@@ -1094,7 +1104,7 @@ function playBGM(name){if(bgm.name===name)return;bgm.name=name;bgm.step=0;const 
 function stopBGM(){bgm.name=null}
 addEventListener('pointerdown',()=>{if(!bgm.name&&!bgm.started){bgm.started=1;playBGM($('battle').hidden?'home':(boss?'boss':'battle'))}},true);
 function pills(){$('bgmB').textContent=G.bgm===false?'BGM：オフ':'BGM：オン';if(bgm.gain)bgm.gain.gain.value=bgmOn()?1:0;$('snd').textContent=G.snd===false?'おと：オフ':'おと：オン';$('pN').textContent='にぼし '+G.nibo;$('pX').textContent='けいけんち '+G.xp}
-function show(id){if(bgm.started)playBGM('home');$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
+function show(id){if(bgm.started)playBGM('home');FL={r:'',a:'',q:''};$('base').hidden=id!=='base';document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==id);render();scrollTo(0,0)}
 $('home').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}if(e.target.closest('.bk'))show('base')});
 const TIPS=['お財布レベルを上げると、バトルのはじめからおかねがたまりやすいにゃ！','研究力を上げると、ねこを出しなおすまでの時間が短くなるにゃ','10かいガチャは、スーパーレア以上がかならず1体出るにゃ！','敵の城を半分くらいこわすと、ボスが出てくるにゃ…','かべねこで敵を止めて、うしろからゆみねこでうつのがおすすめにゃ','敵をたおすと、にぼしももらえるにゃ。ガチャをまわすにゃ！','くねくねおじさんには気をつけるにゃ…ムフフって言ってるにゃ','キャラを長押しすると、せつめいが見られるにゃ！','Lv10でしんか、Lv20でもう一回しんかできるにゃ！ パワーアップ画面を見るにゃ','ふしぎどうぶつガチャには、新しいSSRがいるにゃ！','うちゅうたんけんガチャとおまつりガチャもあるにゃ！','1%でレジェンドレアが出るにゃ…！','イベントステージでは、とくべつなキャラが手に入るにゃ！','しんかねこは、しんかするたびに新しい力にめざめるにゃ！ノーマルガチャで出るにゃ','にぼしステージで、にぼしをためてガチャをまわすにゃ！','けいけんちステージで、けいけんちをたくさんかせぐにゃ！','勇者ガチャには、人型のSSRキャラがいるにゃ！','パワーアップでキャラのレベルを上げると、体力とこうげき力が上がるにゃ','Lv30になったら第4けいたいにしんかできるにゃ！','どうぐやのほしのかけらで、レベル上限を上げられるにゃ','バトル中の「はやさ」ボタンで2倍速・3倍速になるにゃ！','まじんねこはこうげき力がすごいけど、体力が少ないにゃ…守ってあげるにゃ','ようかいのもり・きょうりゅうのしま・せいぎのヒーローのガチャができたにゃ！','ガチャをタップすると、そこでしか出ないキャラが見られるにゃ','イベントに「おもちねこ」と「トナカイねこ」の試練がふえたにゃ！','まいにちあそぶと、まいにちボーナスがもらえるにゃ！7日目はすごいにゃ','てきずかんで、敵の属性をチェックするにゃ！','メタルの敵には、会心の一撃がきくにゃ','ゾンビの敵は、ゾンビキラーのキャラでたおすにゃ','バリアの敵は、バリアやぶりのキャラにまかせるにゃ'];
 let tipI=0,tipT=0,talkT=0;
@@ -1113,20 +1123,21 @@ function render(){
   const nc=G.nclear||0;
   $('nbList').innerHTML=NST.map((x,i)=>{const l=i+1,open=l<=nc+1;return'<button class="xps nbs" data-n="'+l+'"'+(open?'':' disabled')+'><b>Lv'+l+'</b><span class="st">'+'★'.repeat(l)+'</span><small>にぼし '+(l*600)+'</small><small>'+(l<=nc?'クリアずみ':open?'はじめて：ボーナス+1500':'まだ行けない')+'</small></button>'}).join('');
   $('slots').innerHTML=G.line.map((id,i)=>'<button class="slot'+(id?' f':'')+'" data-i="'+i+'" aria-label="スロット'+(i+1)+'">'+(id?'<canvas width="128" height="128" data-id="'+id+'"></canvas>':'<span>'+(i+1)+'</span>')+'</button>').join('');
-  $('owned').innerHTML=CATS.filter(d=>lv(d.id)).map(d=>card(d,G.line.includes(d.id)?' on':'')).join('');
+  $('owned').innerHTML=CATS.filter(d=>lv(d.id)&&fok(d)).map(d=>card(d,G.line.includes(d.id)?' on':'')).join('');
   const rl=G.res||0,wlv=G.wal||0,rc=300*(rl+1),wc=400*(wlv+1);
   $('train').innerHTML='<div class="tr"><canvas width="128" height="128" data-sp="res"></canvas><div><b>研究力 <small style="display:inline">Lv'+rl+' / 10</small></b><small>ねこの再生産時間が '+rl+'% はやくなる（最大10%）</small></div><button data-up="res"'+(rl>=10||G.xp<rc?' disabled':'')+'>'+(rl>=10?'MAX':'レベルアップ<br><small>'+rc+'XP</small>')+'</button></div>'
    +'<div class="tr"><canvas width="128" height="128" data-sp="wal"></canvas><div><b>お財布レベル <small style="display:inline">Lv'+wlv+' / '+WAL.cost.length+'</small></b><small>バトル開始時、さいふが Lv'+(wlv+1)+' からスタート</small></div><button data-up="wal"'+(wlv>=WAL.cost.length||G.xp<wc?' disabled':'')+'>'+(wlv>=WAL.cost.length?'MAX':'レベルアップ<br><small>'+wc+'XP</small>')+'</button></div>'
-   +CATS.filter(d=>lv(d.id)).map(d=>{const l=lv(d.id),cost=XPB[d.r]*l,m=pw(d.id,l),e=ev(d.id),em=evMax(d.id),canE=em<3&&l>=EVLV[em];return'<div class="tr"><canvas width="128" height="128" data-id="'+d.id+'"></canvas><div><b>'+dName(d.id)+' <small style="display:inline">Lv'+l+' / '+capOf(d.id)+'</small></b><small>'+RNAME[d.r]+' ・ '+d.cost+'円 ・ '+EVF[e]+(em<3?'（Lv'+EVLV[em]+'でしんか）':'')+'</small><div class="bars"><span>たいりょく '+Math.round(d.hp*m)+'</span><span>こうげき '+Math.round(d.atk*m)+'</span><span>しゃてい '+d.range+'</span></div></div><div class="bt"><button data-up="'+d.id+'"'+(l>=capOf(d.id)||G.xp<cost?' disabled':'')+'>'+(l>=capOf(d.id)?'MAX':'レベルアップ<br><small>'+cost+'XP</small>')+'</button>'+(l>=capOf(d.id)&&capOf(d.id)<EYEMAX?'<button data-eye="'+d.id+'" style="background:linear-gradient(#d6ffd6,#4cd98a)"'+(it('eye')<1?' disabled':'')+'>ほしのかけら<br><small>上限+10</small></button>':'')+(canE?'<button class="evo" data-evo="'+d.id+'"'+(G.nibo<EVC[em]?' disabled':'')+'>しんか！<br><small>にぼし'+EVC[em]+'</small></button>':'')+(em>0?'<button class="fsw" data-form="'+d.id+'">けいたい<br>切りかえ</button>':'')+'</div></div>'}).join('');
+   +CATS.filter(d=>lv(d.id)&&fok(d)).map(d=>{const l=lv(d.id),cost=XPB[d.r]*l,m=pw(d.id,l),e=ev(d.id),em=evMax(d.id),canE=em<3&&l>=EVLV[em];return'<div class="tr"><canvas width="128" height="128" data-id="'+d.id+'"></canvas><div><b>'+dName(d.id)+' <small style="display:inline">Lv'+l+' / '+capOf(d.id)+'</small></b><small>'+RNAME[d.r]+' ・ '+d.cost+'円 ・ '+EVF[e]+(em<3?'（Lv'+EVLV[em]+'でしんか）':'')+'</small><div class="bars"><span>たいりょく '+Math.round(d.hp*m)+'</span><span>こうげき '+Math.round(d.atk*m)+'</span><span>しゃてい '+d.range+'</span></div></div><div class="bt"><button data-up="'+d.id+'"'+(l>=capOf(d.id)||G.xp<cost?' disabled':'')+'>'+(l>=capOf(d.id)?'MAX':'レベルアップ<br><small>'+cost+'XP</small>')+'</button>'+(l>=capOf(d.id)&&capOf(d.id)<EYEMAX?'<button data-eye="'+d.id+'" style="background:linear-gradient(#d6ffd6,#4cd98a)"'+(it('eye')<1?' disabled':'')+'>ほしのかけら<br><small>上限+10</small></button>':'')+(canE?'<button class="evo" data-evo="'+d.id+'"'+(G.nibo<EVC[em]?' disabled':'')+'>しんか！<br><small>にぼし'+EVC[em]+'</small></button>':'')+(em>0?'<button class="fsw" data-form="'+d.id+'">けいたい<br>切りかえ</button>':'')+'</div></div>'}).join('');
   if(!$('tForms').hidden&&!$('forms').childElementCount){
     $('forms').innerHTML=CATS.map(d=>'<div class="fr"><b>'+d.name+' <small style="font-weight:500">'+RNAME[d.r]+'</small></b><div class="fc">'+[0,1,2,3].map(e=>'<div><canvas width="160" height="124" data-f="'+d.id+'" data-e="'+e+'"></canvas><small>'+['第1','第2','第3','第4'][e]+'<br>'+fName(d.id,e)+'</small></div>').join('')+'</div></div>').join('');
     $('forms').querySelectorAll('canvas[data-f]').forEach(cn=>{const d=BYID[cn.dataset.f],e=+cn.dataset.e,c=cn.getContext('2d');c.save();const r=d.hu?30:d.id==='oji'?19:d.id==='purun'?30:d.id==='big'||d.id==='omikoshi'||d.id==='ryujin'?23:29;c.translate(d.id==='oji'?72:86,118);drawCat2(c,d,r,.3,0,false,e);c.restore()});
   }
-  $('dex').innerHTML=CATS.filter(d=>d.r!=='N').map(d=>card(d,lv(d.id)?'':' locked')).join('');
+  $('dex').innerHTML=CATS.filter(d=>d.r!=='N'&&fok(d)).map(d=>card(d,lv(d.id)?'':' locked')).join('');
   const B=BAN[ban];$('g1').innerHTML='1かい<br><small>'+B.c1+'にぼし</small>';$('g10').innerHTML='10かい<br><small>'+B.c10+'にぼし</small>';$('g1').disabled=G.nibo<B.c1;$('g10').disabled=G.nibo<B.c10;
   $('banP').textContent=B.name+'：'+B.txt+'（10かいはスーパーレア以上かくてい）';
   {const ex=(B.lr||[]).concat(B.ssr||[]);$('banC').innerHTML=ex.length?'<p style="font-weight:800;text-align:center;margin:0">このガチャにしか出ないキャラ（長押しでせつめい）</p><div class="grid">'+ex.map(id=>card(BYID[id],lv(id)?'':' nohave')).join('')+'</div>':'<p style="text-align:center;margin:0">ノーマルガチャには、ここだけのキャラはいないよ。レア〜ウルトラレアのねこが出るよ。</p>'}
   $('rates').innerHTML=B.rates.map(([k,p])=>'<span style="background:'+(k==='LR'?'linear-gradient(90deg,#2b2140,#b86bff)':k==='SSR'?'linear-gradient(90deg,#ff5d8f,#ffa800)':'var(--'+k+')')+'">'+RNAME[k]+' '+Math.round(p*100)+'%</span>').join('');
+  {const ow=CATS.filter(d=>lv(d.id)),cs={owned:[ow,ow.filter(fok)],train:[ow,ow.filter(fok)],dex:[CATS.filter(d=>d.r!=='N'),CATS.filter(d=>d.r!=='N'&&fok(d))]};for(const[k,[a,b]]of Object.entries(cs)){const el=$(k),fb=el.previousElementSibling;if(fb&&fb.classList.contains('fbar'))fb.querySelector('.cnt').textContent=b.length+' / '+a.length+'体';if(!b.length&&a.length)el.insertAdjacentHTML('beforeend','<p style="grid-column:1/-1;text-align:center;font-weight:800">あてはまるキャラがいないよ</p>')}}fbSync();
   paintIcons(document);
   document.querySelectorAll('canvas[data-sp]').forEach(cn=>{const c=cn.getContext('2d');c.clearRect(0,0,128,128);c.lineWidth=6;c.strokeStyle='#2b2140';
     if(cn.dataset.sp==='res'){c.fillStyle='#d8f1ff';c.beginPath();c.moveTo(48,20);c.lineTo(80,20);c.moveTo(54,20);c.lineTo(54,58);c.lineTo(24,108);c.lineTo(104,108);c.lineTo(74,58);c.lineTo(74,20);c.stroke();c.fillStyle='#4cd98a';c.beginPath();c.moveTo(38,86);c.lineTo(90,86);c.lineTo(100,104);c.lineTo(28,104);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(56,94,5,0,7);c.arc(72,90,3,0,7);c.fill()}
@@ -1156,6 +1167,14 @@ function renderEdex(){if($('tEdex').hidden)return;G.seen=G.seen||{};G.seen.oji=1
   $('edex').querySelectorAll('canvas[data-en]').forEach(cn=>{const k=cn.dataset.en,d=ENEMIES[k],c=cn.getContext('2d'),sn=G.seen&&G.seen[k];c.clearRect(0,0,128,128);c.save();const rr=d===ENEMIES.oji?16:d.kind==='tori'?22:d===ENEMIES.hebi?28:d.kind==='alien'&&d.boss?24:27;c.translate(58,d.kind==='tori'?126:122);if(!sn)c.filter='brightness(0) opacity(.35)';drawEnemyShape(c,d,rr,0,0);c.restore()})}
 function renderShop(){$('shop').innerHTML=SHOP.map(s=>'<div class="tr"><canvas width="128" height="128" data-it="'+s.k+'"></canvas><div><b>'+s.n+' <small style="display:inline">もっている '+it(s.k)+'こ</small></b><small>'+s.t+'</small></div><button data-buy="'+s.k+'"'+(G.nibo<s.p?' disabled':'')+'>かう<br><small>'+s.p+'にぼし</small></button></div>').join('');$('shop').querySelectorAll('canvas[data-it]').forEach(drawItem)}
 $('shop').addEventListener('click',e=>{const b=e.target.closest('button[data-buy]');if(!b)return;const s=SHOP.find(x=>x.k===b.dataset.buy);if(!s||G.nibo<s.p)return;G.nibo-=s.p;G.it=G.it||{};G.it[s.k]=it(s.k)+1;SFX.get();save();render()});
+let FL={r:'',a:'',q:''};
+const FR=[['N','ノーマル'],['R','レア'],['SR','スーパーレア'],['UR','ウルトラレア'],['SSR','SSR'],['LR','レジェンド'],['EV','イベント'],['LIM','限定']];
+const FA=[['area','範囲攻撃',d=>d.area],['far','遠くまでとどく',d=>d.range>=120],['wave','波動',d=>d.wave!=null],['crit','会心の一撃',d=>d.crit],['kb','ふっとばし',d=>d.kb],['slow','おそくする',d=>d.slow],['stun','止める',d=>d.stun],['bbrk','バリアやぶり',d=>d.bbrk],['shield','シールド',d=>d.shield],['warp','ワープ',d=>d.warp],['ikari','いかり',d=>d.ikari],['zk','ゾンビキラー',d=>d.zk],['revive','ふっかつ',d=>d.revive],['summon','しょうかん',d=>d.summon],['aka','赤い敵に強い',d=>d.strong&&d.strong.includes('aka')],['kuro','黒い敵に強い',d=>d.strong&&d.strong.includes('kuro')],['uku','浮いてる敵に強い',d=>d.strong&&d.strong.includes('uku')],['hard','かたい',d=>d.hp>=3500],['fast','足が速い',d=>d.spd>=55]];
+function effD(id){let d=BYID[id];if(d.fx&&ev(id)){const D=Object.assign({},d);for(let k=1;k<=ev(id);k++)if(d.fx[k])Object.assign(D,d.fx[k]);d=D}return d}
+function fok(d){if(FL.r&&d.r!==FL.r)return false;if(FL.a){const a=FA.find(x=>x[0]===FL.a);if(a&&!a[2](effD(d.id)))return false}if(FL.q){const q=FL.q.trim();if(q&&!(d.name+fName(d.id,1)+fName(d.id,2)+fName(d.id,3)).includes(q))return false}return true}
+function fbInit(){document.querySelectorAll('.fbar').forEach(el=>{el.innerHTML='<div class="top"><input type="search" placeholder="なまえでさがす" aria-label="なまえでさがす"><span class="cnt"></span><button data-fclr="1">リセット</button></div><div class="row">'+FR.map(([k,n])=>'<button data-fr="'+k+'">'+n+'</button>').join('')+'</div><div class="row">'+FA.map(([k,n])=>'<button data-fa="'+k+'">'+n+'</button>').join('')+'</div>';el.querySelector('input').addEventListener('input',e=>{FL.q=e.target.value;render()})})}
+function fbSync(){document.querySelectorAll('.fbar').forEach(el=>{el.querySelectorAll('[data-fr]').forEach(b=>b.setAttribute('aria-pressed',FL.r===b.dataset.fr));el.querySelectorAll('[data-fa]').forEach(b=>b.setAttribute('aria-pressed',FL.a===b.dataset.fa));const i=el.querySelector('input');if(i&&document.activeElement!==i)i.value=FL.q})}
+document.addEventListener('click',e=>{const b=e.target.closest('.fbar button');if(!b)return;if(b.dataset.fr)FL.r=FL.r===b.dataset.fr?'':b.dataset.fr;if(b.dataset.fa)FL.a=FL.a===b.dataset.fa?'':b.dataset.fa;if(b.dataset.fclr)FL={r:'',a:'',q:''};render()});
 function evolve(id){setTimeout(()=>SFX.evolve(),50);const e=evMax(id);if(e>=3||lv(id)<EVLV[e]||G.nibo<EVC[e])return;G.nibo-=EVC[e];G.evo=G.evo||{};G.evo[id]=e+1;G.form=G.form||{};G.form[id]=e+1;save();
   $('mT').textContent='しんか！';$('mOk').hidden=true;$('res').innerHTML='<div class="cap" style="--cc:#ffcf33;margin:20px auto;grid-column:1/-1"></div>';$('modal').hidden=false;
   setTimeout(()=>{$('mT').textContent=dName(id)+' に しんかした！';$('res').innerHTML=card(BYID[id]).replace('<small>','<small class="tag">'+EVF[ev(id)]+'</small><small>');paintIcons($('res'));$('mOk').hidden=false},950);render()}
@@ -1455,7 +1474,7 @@ function daily(){const now=new Date(),t=dkey(now);if(G.dLast===t||!$('modal').hi
   $('res').innerHTML='<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'+DAILY.map((d,i)=>'<div class="card'+(i+1===st?' r-SSR':'')+'" style="padding:6px 2px;'+(i+1<st?'opacity:.55;':'')+'animation-delay:'+(i*.06)+'s"><b>'+(i+1)+'日目'+(i+1<st?' ✓':i+1===st?' ★':'')+'</b><small>'+dTxt(d)+'</small></div>').join('')+'</div><p style="grid-column:1/-1;color:#fff;margin:0;text-align:center;font-size:13px">きょうは <b style="color:#ffcf33">'+dTxt(r).replace(/<br>/g,'・')+'</b> をゲット！<br>'+(chg?'<b style="color:#ff8fb8">お休みしたから、ボーナスの中身が変わったよ！</b><br>':'')+'まいにちあそぶと、どんどんよくなるよ。1日でも休むと、中身が変わって1日目からになるよ</p>';
   $('mOk').hidden=false;$('modal').hidden=false;render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
-save();render();requestAnimationFrame(frame);setTimeout(daily,500);
+fbInit();save();render();requestAnimationFrame(frame);setTimeout(daily,500);
 }
 </script>
 <script src="premium.js"></script>
